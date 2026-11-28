@@ -74,7 +74,7 @@
 
   <header class="tool post-head">
     <p class="call"><b>Read</b>(posts/ADCS-Attacks-with-Certipy.md)</p>
-    <p class="result">Read 1538 lines</p>
+    <p class="result">Read 1539 lines</p>
   </header>
 
   <div class="say">
@@ -352,11 +352,11 @@
 </tr>
 <tr>
 <td><code>KDC_ERR_PADATA_TYPE_NOSUPP</code></td>
-<td>the DC has no certificate for smart card logon, so it cannot do PKINIT at all. Use the certificate over LDAP with <a href="#LDAP-Shell">LDAP Shell</a> or <a href="#Pass-The-Cert">Pass The Cert</a></td>
+<td>misleading name, the request is fine. The KDC has no valid Domain Controller or Domain Controller Authentication certificate of its own (missing, expired, or the CA cannot be reached), so it rejects PKINIT even with a valid certificate. Use the certificate over LDAP with <a href="#LDAP-Shell">LDAP Shell</a> or <a href="#Pass-The-Cert">Pass The Cert</a></td>
 </tr>
 <tr>
 <td><code>KDC_ERROR_CLIENT_NOT_TRUSTED</code></td>
-<td>the DC does not trust the issuing CA for logon, common with forged certificates. Use <a href="#Pass-The-Cert">Pass The Cert</a></td>
+<td>the certificate does not chain to a CA in the NTAuth store of that DC, common with forged certificates and across forests. Use <a href="#Pass-The-Cert">Pass The Cert</a></td>
 </tr>
 <tr>
 <td><code>KDC_ERR_CLIENT_REVOKED</code></td>
@@ -713,6 +713,7 @@
 <li><a target="_blank" rel="noopener" href="https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-4/">https://www.blackhillsinfosec.com/abusing-active-directory-certificate-services-part-4/</a></li>
 <li><a target="_blank" rel="noopener" href="https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9">https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9</a></li>
 <li><a target="_blank" rel="noopener" href="https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9#4a82">https://posts.specterops.io/adcs-esc14-abuse-technique-333a004dc2b9#4a82</a></li>
+<li><a target="_blank" rel="noopener" href="https://sensepost.com/blog/2025/diving-into-ad-cs-exploring-some-common-error-messages/">https://sensepost.com/blog/2025/diving-into-ad-cs-exploring-some-common-error-messages/</a></li>
 <li><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/">https://0xdf.gitlab.io/</a></li>
 </ul>
 <h2 id="Practice"><a href="#Practice" class="headerlink" title="Practice"></a>Practice</h2><p>Machines used for the examples in this cheatsheet:</p>
