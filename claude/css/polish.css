@@ -1,0 +1,90 @@
+/* Readability tweaks on top of Butterfly, injected from _config.butterfly.yml. */
+
+:root {
+  --polish-rule: rgba(0, 0, 0, .08);
+  --polish-head-bg: rgba(0, 0, 0, .03);
+}
+[data-theme="dark"] {
+  --polish-rule: rgba(255, 255, 255, .09);
+  --polish-head-bg: rgba(255, 255, 255, .04);
+}
+
+/* Body text: 1.7 instead of the theme's double spacing */
+#article-container {
+  line-height: 1.7;
+}
+#article-container p,
+#article-container ul,
+#article-container ol {
+  margin-bottom: .9em;
+}
+
+/* Tables: left aligned header, horizontal rules only; on phones they scroll sideways */
+#article-container .table-wrap table {
+  border: 1px solid var(--polish-rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#article-container .table-wrap thead {
+  background: var(--polish-head-bg);
+}
+#article-container .table-wrap th,
+#article-container .table-wrap td {
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--polish-rule);
+  line-height: 1.5;
+  vertical-align: top;
+}
+#article-container .table-wrap th {
+  text-align: left;
+}
+#article-container .table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 768px) {
+  #article-container .table-wrap table {
+    min-width: 600px;
+  }
+}
+
+/* Terminal blocks: green prompt, bright command and output */
+figure.highlight.terminal .prompt { color: #7ec699; }
+figure.highlight.terminal .line.cmd { color: rgba(255, 255, 255, .9); }
+figure.highlight.terminal .line.out { color: rgba(255, 255, 255, .9); }
+[data-theme="light"] figure.highlight.terminal .prompt { color: #c3e88d; }
+[data-theme="light"] figure.highlight.terminal .line.cmd { color: #e4e7fb; }
+[data-theme="light"] figure.highlight.terminal .line.out { color: #e4e7fb; }
+
+/* Inline code in dark mode: lighter coral on a faint chip */
+[data-theme="dark"] #article-container :not(pre) > code {
+  color: #f2a491;
+  background: rgba(255, 255, 255, .06);
+  border-radius: 4px;
+}
+
+/* Home page cards: three tags as chips on their own line, "+N" added by scripts/post-card-tags.js */
+.recent-post-item .article-meta.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.recent-post-item .article-meta.tags .article-meta-separator,
+.recent-post-item .article-meta.tags .fa-tag,
+.recent-post-item .article-meta.tags .article-meta-link,
+.recent-post-item .article-meta.tags a.article-meta__tags:nth-of-type(n+4) {
+  display: none;
+}
+.recent-post-item .article-meta.tags a.article-meta__tags,
+.recent-post-item .article-meta.tags .tags-more {
+  font-size: 12px;
+  line-height: 1.8;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--polish-head-bg);
+}
+.recent-post-item .article-meta.tags .tags-more {
+  background: none;
+  padding-left: 2px;
+}
