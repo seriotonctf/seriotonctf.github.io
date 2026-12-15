@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+<meta charset="utf-8"><script>(function(){try{var T={"butterfly":"/","claude":"/claude/","loaf":"/loaf/"},here="claude",root=T[here],L=location,p=L.pathname;var q=new URLSearchParams(L.search),want=q.get("theme"),picked=want&&T[want]!==undefined;if(picked){localStorage.setItem("blog-theme",want);q.delete("theme")}else{want=localStorage.getItem("blog-theme")}var s=q.toString();s=s?"?"+s:"";var lost=p.indexOf(root)!==0;for(var k in T){if(k!==here&&T[k].length>root.length&&p.indexOf(T[k])===0)lost=true}if(want&&want!==here&&T[want]!==undefined&&!lost){L.replace(T[want]+p.slice(root.length)+s+L.hash);return}if(picked){history.replaceState(null,"",p+s+L.hash);var st=document.createElement("style");st.textContent="@view-transition{navigation:auto}";document.head.appendChild(st)}}catch(e){}})()</script><style>.tsw{position:relative}.tsw summary{list-style:none;cursor:pointer;user-select:none}.tsw summary::-webkit-details-marker{display:none}.tsw-menu{position:absolute;right:0;top:calc(100% + .4rem);z-index:50;display:grid;min-width:9.5rem;padding:.3rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);box-shadow:0 6px 24px rgba(0,0,0,.18)}.tsw-menu a{display:block;padding:.35rem .6rem;border-radius:5px;color:var(--fg);text-decoration:none;white-space:nowrap;box-shadow:none}.tsw-menu a:hover{background:var(--surface)}.tsw-menu a[aria-current]{color:var(--accent)}.tsw-menu a[aria-current]::after{content:" ✓"}@media print{.tsw{display:none}}.nav .tsw summary{color:var(--muted)}.nav .tsw summary:hover,.nav .tsw[open] summary{color:var(--accent)}.nav .tsw-menu a{color:var(--fg)}@media (max-width:40rem){.site-header{position:relative}.nav .tsw{position:static}.nav .tsw-menu{top:100%}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackTheBox AD Machines · serioton</title>
+
+<meta name="description" content="Every Active Directory machine on HackTheBox, by difficulty, with writeup links">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HackTheBox AD Machines">
+<meta property="og:url" content="https://seriotonctf.github.io/claude/HackTheBox-AD-Machines/">
+<meta property="og:site_name" content="serioton">
+<meta property="og:description" content="Every Active Directory machine on HackTheBox, by difficulty, with writeup links">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://seriotonctf.github.io/img/thumbnails/hackthebox-ad-machines.png">
+<meta property="article:published_time" content="2026-12-14T13:51:24.000Z">
+<meta property="article:modified_time" content="2026-12-14T16:08:45.000Z">
+<meta property="article:author" content="serioton">
+<meta property="article:tag" content="active directory">
+<meta property="article:tag" content="vulnlab">
+<meta property="article:tag" content="hackthebox">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seriotonctf.github.io/img/thumbnails/hackthebox-ad-machines.png">
+<link rel="canonical" href="https://seriotonctf.github.io/HackTheBox-AD-Machines/">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1e1d" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="/claude/img/favicon.png">
+
+
+<link rel="alternate" type="application/atom+xml" title="serioton" href="/claude/atom.xml">
+
+<link rel="preload" as="font" type="font/woff2" href="/claude/fonts/iosevka-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/claude/css/claude.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+
+<meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+<header class="site-header wrap">
+  <a class="brand" href="/claude/"><span class="spark" aria-hidden="true">✻</span> serioton</a>
+  <nav class="nav" aria-label="main">
+    
+    <a href="/claude/archives/">/archives</a>
+    
+    <a href="/claude/categories/">/categories</a>
+    
+    <a href="/claude/tags/">/tags</a>
+    
+    <a href="/claude/about/">/about</a>
+    
+    <details class="tsw"><summary title="switch the blog theme">/skin</summary><div class="tsw-menu"><a data-switch="butterfly" href="/?theme=butterfly">Butterfly</a><a data-switch="claude" href="/claude/?theme=claude" aria-current="true">Claude Code</a><a data-switch="loaf" href="/loaf/?theme=loaf">Loaf</a></div></details>
+    <button type="button" data-theme-toggle title="switch between light and dark">/theme</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+
+
+
+<article class="post" data-post="HackTheBox AD Machines">
+  <p class="you"><span aria-hidden="true">&gt;</span> cat posts/HackTheBox-AD-Machines.md</p>
+
+  <header class="tool post-head">
+    <p class="call"><b>Read</b>(posts/HackTheBox-AD-Machines.md)</p>
+    <p class="result">Read 189 lines</p>
+  </header>
+
+  <div class="say">
+    <h1>HackTheBox AD Machines</h1>
+    <p class="lede">Every Active Directory machine on HackTheBox, by difficulty, with writeup links</p>
+    <div class="meta">
+      <time datetime="2026-12-14T13:51:24.000Z">2026-12-14</time>
+      <a href="/claude/categories/notes/">notes</a>
+      
+      <a href="/claude/tags/active-directory/" rel="tag">#active directory</a><a href="/claude/tags/vulnlab/" rel="tag">#vulnlab</a><a href="/claude/tags/hackthebox/" rel="tag">#hackthebox</a>
+    </div>
+  </div>
+
+  
+
+  <div class="post-body">
+    
+    <nav class="todos" aria-label="table of contents">
+      <details>
+        <summary><b>Update Todos</b></summary>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Overview"><span class="toc-text">Overview</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#HackTheBox"><span class="toc-text">HackTheBox</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Easy"><span class="toc-text">Easy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Medium"><span class="toc-text">Medium</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Hard"><span class="toc-text">Hard</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Insane"><span class="toc-text">Insane</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Vulnlab"><span class="toc-text">Vulnlab</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Machines"><span class="toc-text">Machines</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Chains"><span class="toc-text">Chains</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Red-Team-Labs"><span class="toc-text">Red Team Labs</span></a></li></ol></li></ol>
+      </details>
+    </nav>
+    
+    
+    <div class="prose">
+      <p>Every Active Directory machine on HackTheBox, grouped by difficulty and sorted newest first, with links to IppSec’s videos and 0xdf’s writeups. The Vulnlab machines, chains and Red Team Labs that moved to HackTheBox are at the end.</p>
+<ul>
+<li><strong>GitHub:</strong> <a target="_blank" rel="noopener" href="https://github.com/seriotonctf/hackthebox-ad-machines">https://github.com/seriotonctf/hackthebox-ad-machines</a></li>
+</ul>
+<p><strong>Jump to:</strong> <a href="#Easy">Easy</a> · <a href="#Medium">Medium</a> · <a href="#Hard">Hard</a> · <a href="#Insane">Insane</a> · <a href="#Vulnlab">Vulnlab</a> · <a href="#Chains">Chains</a> · <a href="#Red-Team-Labs">Red Team Labs</a></p>
+<h2 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h2><table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th align="right">HackTheBox</th>
+<th align="right">Vulnlab</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#Easy">Easy</a></td>
+<td align="right">11</td>
+<td align="right">3</td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td><a href="#Medium">Medium</a></td>
+<td align="right">20</td>
+<td align="right">6</td>
+<td align="right">26</td>
+</tr>
+<tr>
+<td><a href="#Hard">Hard</a></td>
+<td align="right">25</td>
+<td align="right">3</td>
+<td align="right">28</td>
+</tr>
+<tr>
+<td><a href="#Insane">Insane</a></td>
+<td align="right">21</td>
+<td align="right">0</td>
+<td align="right">21</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>77</strong></td>
+<td align="right"><strong>12</strong></td>
+<td align="right"><strong>89</strong></td>
+</tr>
+</tbody></table>
+<h2 id="HackTheBox"><a href="#HackTheBox" class="headerlink" title="HackTheBox"></a>HackTheBox</h2><h3 id="Easy"><a href="#Easy" class="headerlink" title="Easy"></a>Easy</h3><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Released</th>
+<th>Writeups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/Darkness">Darkness</a></td>
+<td>12 Dec 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/805">Eighteen</a></td>
+<td>15 Nov 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=C9IYXphO7CI">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/04/11/htb-eighteen.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/662">Fluffy</a></td>
+<td>24 May 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=KvUC7bakm-E">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/09/20/htb-fluffy.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/642">EscapeTwo</a></td>
+<td>11 Jan 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=fE6BYs4P1t4">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/05/24/htb-escapetwo.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/627">Cicada</a></td>
+<td>28 Sep 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=21Z_byocGhI">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/02/15/htb-cicada.html">0xdf</a> · <a href="https://seriotonctf.github.io/HTB-Solving-Cicada-Using-Only-NetExec/">Blog</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/484">Support</a></td>
+<td>30 Jul 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=iIveZ-raTTQ">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/12/17/htb-support.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/452">Timelapse</a></td>
+<td>26 Mar 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=gWTGGfl9ajQ">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/08/20/htb-timelapse.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/401">Return</a></td>
+<td>27 Sep 2021</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/05/05/htb-return.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/229">Sauna</a></td>
+<td>15 Feb 2020</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=uLNpR3AnE-Y">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/07/18/htb-sauna.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/212">Forest</a></td>
+<td>12 Oct 2019</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=H9FcE_FMZio">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/03/21/htb-forest.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/148">Active</a></td>
+<td>28 Jul 2018</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=jUc1J31DNdw">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2018/12/08/htb-active.html">0xdf</a></td>
+</tr>
+</tbody></table>
+<h3 id="Medium"><a href="#Medium" class="headerlink" title="Medium"></a>Medium</h3><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Released</th>
+<th>Writeups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/936">DanglingTree</a></td>
+<td>08 Aug 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/909">Checkpoint</a></td>
+<td>13 Jun 2026</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=c_ioEqX7NFE">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/888">Logging</a></td>
+<td>18 Apr 2026</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-SLJWkn1tzo">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/07/18/htb-logging.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/826">Overwatch</a></td>
+<td>24 Jan 2026</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zOK_EzOyMN0">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/05/09/htb-overwatch.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/775">Signed</a></td>
+<td>11 Oct 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=d7FCnR6YS_E">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/02/07/htb-signed.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/670">Voleur</a></td>
+<td>05 Jul 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=G7FOSfZMC1I">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/11/01/htb-voleur.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/664">TombWatcher</a></td>
+<td>07 Jun 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=um8b-TN76bY">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/10/11/htb-tombwatcher.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/661">Puppy</a></td>
+<td>17 May 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QZQ-IjsI5Qk">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/09/27/htb-puppy.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/652">TheFrizz</a></td>
+<td>15 Mar 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=1fCOHQE6A6c">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/08/23/htb-thefrizz.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/634">Administrator</a></td>
+<td>09 Nov 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Miam4nw9pmE">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/04/19/htb-administrator.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/633">Certified</a></td>
+<td>02 Nov 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=edW9sOyAS9Q">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/03/15/htb-certified.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/572">Manager</a></td>
+<td>21 Oct 2023</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lT2Tv0m4k7M">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2024/03/16/htb-manager.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/553">Authority</a></td>
+<td>15 Jul 2023</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=7AF5riqLy-8">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2023/12/09/htb-authority.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/531">Escape</a></td>
+<td>25 Feb 2023</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=PS2duvVcjws">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2023/06/17/htb-escape.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/476">Scrambled</a></td>
+<td>11 Jun 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=_8FE3JZIPfo">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/10/01/htb-scrambled.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/474">StreamIO</a></td>
+<td>04 Jun 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=qKcUKlwoGw8">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/09/17/htb-streamio.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/357">Intelligence</a></td>
+<td>03 Jul 2021</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Jg_BjkxdtsE">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2021/11/27/htb-intelligence.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/235">Cascade</a></td>
+<td>28 Mar 2020</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=mr-fsVLoQGw">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/07/25/htb-cascade.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/223">Monteverde</a></td>
+<td>11 Jan 2020</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=HTJjPZvOtJ4">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/06/13/htb-monteverde.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/220">Resolute</a></td>
+<td>07 Dec 2019</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=8KJebvmd1Fk">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/05/30/htb-resolute.html">0xdf</a></td>
+</tr>
+</tbody></table>
+<h3 id="Hard"><a href="#Hard" class="headerlink" title="Hard"></a>Hard</h3><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Released</th>
+<th>Writeups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/1014">RedEye</a></td>
+<td>14 Nov 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/978">Scaffold</a></td>
+<td>05 Sep 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/930">DarkZeroReturns</a></td>
+<td>25 Jul 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/951">Ghostlink</a></td>
+<td>23 Jun 2026</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/09/15/htb-ghostlink.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/862">Garfield</a></td>
+<td>04 Apr 2026</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=cN4Uez-PZmM">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/11/07/htb-garfield.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/844">Pirate</a></td>
+<td>28 Feb 2026</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-ZWuvykS-QA">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/09/05/htb-pirate.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/808">Fries</a></td>
+<td>22 Nov 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=GZf2Dj6pb0I">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/07/25/htb-fries.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/802">NanoCorp</a></td>
+<td>08 Nov 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=8CjoKTPjbbk">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/06/20/htb-nanocorp.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/754">DarkZero</a></td>
+<td>04 Oct 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=fXPWoLwG3mU">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/04/04/htb-darkzero.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/682">Mirage</a></td>
+<td>19 Jul 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0oSGKL9jbAQ">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/11/22/htb-mirage.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/669">RustyKey</a></td>
+<td>28 Jun 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=vkbIVr4_ZdE">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/11/08/htb-rustykey.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/663">Certificate</a></td>
+<td>31 May 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-4c5QcW3r4Q">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/10/04/htb-certificate.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/657">Scepter</a></td>
+<td>19 Apr 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EEMNIIEzq24">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/07/19/htb-scepter.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/654">Haze</a></td>
+<td>29 Mar 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=XwGwz8alwUU">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/06/28/htb-haze.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/637">Vintage</a></td>
+<td>30 Nov 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=-JM--KfVhpA">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/04/26/htb-vintage.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/604">Freelancer</a></td>
+<td>01 Jun 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=NcicYfFofS4">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2024/10/05/htb-freelancer.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/588">Office</a></td>
+<td>17 Feb 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=RZi77SG5KKg">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2024/06/22/htb-office.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/584">Analysis</a></td>
+<td>20 Jan 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=9U7OFdri73g">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2024/06/01/htb-analysis.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/510">Flight</a></td>
+<td>05 Nov 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=Jor8DNWLmiM">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2023/05/06/htb-flight.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/447">Object</a></td>
+<td>28 Feb 2022</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/02/28/htb-object.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/438">Acute</a></td>
+<td>12 Feb 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=jDYte7xNY1g">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/07/16/htb-acute.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/422">Search</a></td>
+<td>18 Dec 2021</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=c8Qbloh6Lqg">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/04/30/htb-search.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/255">Blackfield</a></td>
+<td>06 Jun 2020</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IfCysW0Od8w">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/10/03/htb-blackfield.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/143">Reel</a></td>
+<td>23 Jun 2018</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ob9SgtFm6_g">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2018/11/10/htb-reel.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/98">Mantis</a></td>
+<td>16 Sep 2017</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=VVZZgqIyD0Q">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/09/03/htb-mantis.html">0xdf</a></td>
+</tr>
+</tbody></table>
+<h3 id="Insane"><a href="#Insane" class="headerlink" title="Insane"></a>Insane</h3><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Released</th>
+<th>Writeups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/1017">Handler</a></td>
+<td>21 Nov 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/993">Autopilot</a></td>
+<td>17 Oct 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/963">TrustFall</a></td>
+<td>15 Aug 2026</td>
+<td>Active</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/954">Odyssey</a></td>
+<td>23 Jun 2026</td>
+<td>None yet</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/891">PingPong</a></td>
+<td>25 Apr 2026</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=w2A52-dhO9E">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/11/21/htb-pingpong.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/778">Hercules</a></td>
+<td>18 Oct 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/09/21/htb-hercules.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/647">DarkCorp</a></td>
+<td>08 Feb 2025</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=miOE_yYh1JY">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/10/18/htb-darkcorp.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/632">University</a></td>
+<td>26 Oct 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=q9ms9k02fUM">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/08/09/htb-university.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/623">Infiltrator</a></td>
+<td>31 Aug 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YD8uatymgLk">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/06/14/htb-infiltrator.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/616">Ghost</a></td>
+<td>13 Jul 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=4dEmocjKnZg">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/04/05/htb-ghost.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/595">Mist</a></td>
+<td>30 Mar 2024</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5osU3Igzv_Y">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2024/10/26/htb-mist.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/560">Rebound</a></td>
+<td>09 Sep 2023</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=oUIoH4yBT3k">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2024/03/30/htb-rebound.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/536">Coder</a></td>
+<td>01 Apr 2023</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=uZiEKiG96VI">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2023/12/16/htb-coder.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/498">Absolute</a></td>
+<td>24 Sep 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rfAmMQV_wss">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2023/05/27/htb-absolute.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/459">Hathor</a></td>
+<td>16 Apr 2022</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=yweDaXZdt4s">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/11/19/htb-hathor.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/371">Anubis</a></td>
+<td>14 Aug 2021</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tEwH1FeH1mw">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/01/29/htb-anubis.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/345">PivotAPI</a></td>
+<td>08 May 2021</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=FbTxPz_GA4o">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2021/11/06/htb-pivotapi.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/296">APT</a></td>
+<td>31 Oct 2020</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=eRnqtXwCZVs">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2021/04/10/htb-apt.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/232">Multimaster</a></td>
+<td>07 Mar 2020</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=iwR746pfTEc">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2020/09/19/htb-multimaster.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/169">Sizzle</a></td>
+<td>12 Jan 2019</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YVhlfUvsqYc">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2019/06/01/htb-sizzle.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/133">Rabbit</a></td>
+<td>31 Mar 2018</td>
+<td><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5nnJq_IWJog">IppSec</a> · <a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2022/04/28/htb-rabbit.html">0xdf</a></td>
+</tr>
+</tbody></table>
+<h2 id="Vulnlab"><a href="#Vulnlab" class="headerlink" title="Vulnlab"></a>Vulnlab</h2><p>Vulnlab is now part of HackTheBox, and its machines were re-released there in 2025.</p>
+<h3 id="Machines"><a href="#Machines" class="headerlink" title="Machines"></a>Machines</h3><table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Difficulty</th>
+<th>Released</th>
+<th>Writeups</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/739">Baby</a></td>
+<td>Easy</td>
+<td>18 Sep 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/09/19/htb-baby.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/685">RetroTwo</a></td>
+<td>Easy</td>
+<td>22 Jul 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/07/22/htb-retrotwo.html">0xdf</a> · <a href="https://seriotonctf.github.io/Retro2-Vulnlab/">Blog</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/671">Retro</a></td>
+<td>Easy</td>
+<td>24 Jun 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/06/24/htb-retro.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/766">Breach</a></td>
+<td>Medium</td>
+<td>09 Oct 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2026/02/10/htb-breach.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/746">BabyTwo</a></td>
+<td>Medium</td>
+<td>25 Sep 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/09/26/htb-babytwo.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/724">Delegate</a></td>
+<td>Medium</td>
+<td>11 Sep 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/09/12/htb-delegate.html">0xdf</a> · <a href="https://seriotonctf.github.io/Abusing-Unconstrained-Delegation/">Blog</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/712">Sendai</a></td>
+<td>Medium</td>
+<td>28 Aug 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/08/28/htb-sendai.html">0xdf</a> · <a href="https://seriotonctf.github.io/Sendai-Vulnlab/">Blog</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/697">Phantom</a></td>
+<td>Medium</td>
+<td>19 Aug 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/08/19/htb-phantom.html">0xdf</a> · <a href="https://seriotonctf.github.io/Phantom-Vulnlab/">Blog</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/677">VulnCicada</a></td>
+<td>Medium</td>
+<td>03 Jul 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/07/03/htb-vulncicada.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/688">LustrousTwo</a></td>
+<td>Hard</td>
+<td>31 Jul 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/07/31/htb-lustroustwo.html">0xdf</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/681">Redelegate</a></td>
+<td>Hard</td>
+<td>17 Jul 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/07/17/htb-redelegate.html">0xdf</a> · <a href="https://seriotonctf.github.io/Redelegate-Vulnlab/">Blog</a></td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/machines/667">Shibuya</a></td>
+<td>Hard</td>
+<td>19 Jun 2025</td>
+<td><a target="_blank" rel="noopener" href="https://0xdf.gitlab.io/2025/06/19/htb-shibuya.html">0xdf</a> · <a href="https://seriotonctf.github.io/Shibuya-Vulnlab/">Blog</a></td>
+</tr>
+</tbody></table>
+<h3 id="Chains"><a href="#Chains" class="headerlink" title="Chains"></a>Chains</h3><p>Chains are mini Pro Labs: a few machines in one network.</p>
+<table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/67">Reflection</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/70">Trusted</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/52">Sidecar</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/55">Push</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/61">Intercept</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/25">Mythical</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/22">Puppet</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/46">Kaiju</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/43">Tea</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/34">Klendathu</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/40">Tengu</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/31">Heron</a></td>
+<td>Advanced</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/37">Unintended</a></td>
+<td>Intermediate</td>
+</tr>
+</tbody></table>
+<h3 id="Red-Team-Labs"><a href="#Red-Team-Labs" class="headerlink" title="Red Team Labs"></a>Red Team Labs</h3><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/ifrit">Ifrit</a></td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/wutai">Wutai</a></td>
+<td>Intermediate</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener" href="https://app.hackthebox.com/prolabs/shinra">Shinra</a></td>
+<td>Intermediate</td>
+</tr>
+</tbody></table>
+
+    </div>
+  </div>
+
+  <footer class="post-foot">
+    
+    <div class="tool">
+      <p class="call"><b>Search</b>(related: "HackTheBox-AD-Machines.md")</p>
+      <p class="result">Found 3 posts</p>
+      <ul class="list">
+        
+        <li><time datetime="2025-06-15T16:22:03.000Z">2025-06-15</time><a href="/claude/Pwning-Reflection-Using-NTLM-Reflection/">Pwning Reflection Using NTLM Reflection</a></li>
+        
+        <li><time datetime="2025-04-07T22:25:48.000Z">2025-04-07</time><a href="/claude/Shibuya-Vulnlab/">Shibuya - Vulnlab</a></li>
+        
+        <li><time datetime="2025-02-15T13:54:52.000Z">2025-02-15</time><a href="/claude/HTB-Solving-Cicada-Using-Only-NetExec/">HTB: Solving Cicada Using Only NetExec</a></li>
+        
+      </ul>
+    </div>
+    
+    
+    <nav class="neighbors" aria-label="more posts">
+      <a class="older" href="/claude/TicketTak-Kenolab/" rel="next"><small>← older</small>TicketTak - Kenolab</a>
+      
+    </nav>
+    
+  </footer>
+</article>
+
+</main>
+<footer class="site-footer wrap">
+  
+  <p><span class="spark" aria-hidden="true">✻</span> © 2023–2026 serioton · <a href="/claude/atom.xml">rss</a></p>
+</footer>
+
+
+<div class="bar" data-index="/claude/search.xml">
+  <div class="wrap">
+    <div class="ask">
+      <div class="panel" hidden>
+        <div class="panel-head"></div>
+        <ol class="panel-list" role="listbox" aria-label="results"></ol>
+        <p class="panel-note" aria-live="polite"></p>
+      </div>
+      <label class="input">
+        <span aria-hidden="true">&gt;</span>
+        <input type="text" placeholder='Try "kerberos" or /help' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="search posts or type a command">
+      </label>
+    </div>
+    <div class="status">
+      <button type="button" class="mode" data-mode-cycle title="shift+tab to cycle modes"><span data-mode-label>? for shortcuts</span></button>
+      <span class="status-right">
+        <button type="button" data-run="model" title="/model"><span data-model>Mythos 5.2</span></button>
+        <button type="button" data-run="effort" title="/effort"><span data-effort>high</span><span class="ctx-word"> effort</span></button>
+        <button type="button" class="ctx" data-run="context" title="/context"><span class="meter" aria-hidden="true"><i></i></span><span data-ctx>0%</span><span class="ctx-word"> context</span></button>
+      </span>
+    </div>
+  </div>
+  <script type="application/json" class="commands">[{"name":"/home","hint":"list all posts","url":"/claude/"},{"name":"/archives","hint":"open archives","url":"/claude/archives/"},{"name":"/categories","hint":"open categories","url":"/claude/categories/"},{"name":"/tags","hint":"open tags","url":"/claude/tags/"},{"name":"/about","hint":"open about","url":"/claude/about/"},{"name":"/rss","hint":"subscribe to the feed","url":"/claude/atom.xml"},{"name":"/resume","hint":"go back to a post you were reading","run":"resume"},{"name":"/random","hint":"read a random post","run":"random"},{"name":"/context","hint":"how much of the context window this page takes","run":"context"},{"name":"/compact","hint":"hide command output in code blocks, or bring it back","run":"compact"},{"name":"/model","hint":"pick the model shown in the status line","run":"model"},{"name":"/effort","hint":"set how hard the model thinks","run":"effort"},{"name":"/permissions","hint":"sites you allowed links to open without asking","run":"permissions"},{"name":"/status","hint":"current model, mode and setup","run":"status"},{"name":"/theme","hint":"switch between light and dark","run":"theme"},{"name":"/butterfly","hint":"switch the blog to the Butterfly theme","url":"/?theme=butterfly"},{"name":"/loaf","hint":"switch the blog to the Loaf theme","url":"/loaf/?theme=loaf"},{"name":"/export","hint":"print this page or save it as a PDF","run":"export"},{"name":"/clear","hint":"reset the mode, filters and prompt","run":"clear"},{"name":"/top","hint":"scroll to the top","run":"top"},{"name":"/help","hint":"list commands and shortcuts","run":"help"}]</script><script>(function(){var s=document.currentScript.previousElementSibling,T={"butterfly":"/","claude":"/claude/","loaf":"/loaf/"},root="/claude/",p=location.pathname,rel=p.indexOf(root)===0?p.slice(root.length):"";try{var c=JSON.parse(s.textContent);c.forEach(function(x){var m=/\?theme=([\w-]+)$/.exec(x.url||"");if(m&&T[m[1]]!==undefined)x.url=T[m[1]]+rel+"?theme="+m[1]});s.textContent=JSON.stringify(c)}catch(e){}})()</script>
+  <script type="application/json" class="session">{"models":[{"name":"Mythos 5.2","id":"claude-mythos-5-2","hint":"most capable"},{"name":"Fable 5.2","id":"claude-fable-5-2","hint":"most capable, with added safeguards"},{"name":"Opus 5.5","id":"claude-opus-5-5","hint":"for complex work"},{"name":"Sonnet 5.5","id":"claude-sonnet-5-5","hint":"best for everyday tasks"},{"name":"Haiku 5.5","id":"claude-haiku-5-5","hint":"fastest"}],"window":200000,"permissions":true,"posts":27}</script>
+</div>
+
+<script src="/claude/js/claude.js" defer></script>
+<script>(function(){var T={"butterfly":"/","claude":"/claude/","loaf":"/loaf/"},here="claude",root=T[here],p=location.pathname;var rel=p.indexOf(root)===0?p.slice(root.length):"";for(var k in T){if(k!==here&&T[k].length>root.length&&p.indexOf(T[k])===0)rel=""}var links=document.querySelectorAll("a[data-switch]");function place(){if(scrollY<200)return"";var h=document.querySelectorAll("h1[id],h2[id],h3[id],h4[id]"),id="";for(var i=0;i<h.length;i++){if(h[i].getBoundingClientRect().top<160)id=h[i].id;else break}return id?"#"+encodeURIComponent(id):""}function url(a){return T[a.dataset.switch]+rel+"?theme="+a.dataset.switch}function warm(a){if(a.dataset.warm)return;a.dataset.warm=1;var l=document.createElement("link");l.rel="prefetch";l.href=url(a);document.head.appendChild(l)}links.forEach(function(a){a.href=url(a);a.addEventListener("pointerenter",function(){warm(a)});a.addEventListener("focus",function(){warm(a)});a.addEventListener("touchstart",function(){warm(a)},{passive:true});a.addEventListener("click",function(){try{localStorage.setItem("blog-theme",a.dataset.switch)}catch(e){}var st=document.createElement("style");st.textContent="@view-transition{navigation:auto}";document.head.appendChild(st);a.href=url(a)+place()})});document.querySelectorAll("details.tsw").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)links.forEach(warm)});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})});})()</script></body>
+</html>
