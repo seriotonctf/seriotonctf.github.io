@@ -88,3 +88,34 @@ figure.highlight.terminal .line.out { color: rgba(255, 255, 255, .9); }
   background: none;
   padding-left: 2px;
 }
+
+/* Butterfly cheatsheet index */
+.cheatsheets h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  font-size: 1.23em;
+  line-height: 1.45;
+}
+.cheatsheets small {
+  font-size: 14px;
+  font-weight: 400;
+}
+.cheatsheets a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 0;
+  border-top: 1px solid var(--polish-rule);
+  color: inherit;
+  line-height: 1.45;
+}
+.cheatsheets strong { font-size: 1.25em; }
+.cheatsheets a small,
+.cheatsheets a span { opacity: .78; }
+.cheatsheets a:hover strong,
+.cheatsheets a:focus-visible strong {
+  color: var(--theme-color);
+  text-decoration: underline;
+}
