@@ -359,9 +359,9 @@
     
     <category term="dcsync" scheme="https://seriotonctf.github.io/claude/tags/dcsync/"/>
     
-    <category term="delegation" scheme="https://seriotonctf.github.io/claude/tags/delegation/"/>
-    
     <category term="vulnlab" scheme="https://seriotonctf.github.io/claude/tags/vulnlab/"/>
+    
+    <category term="delegation" scheme="https://seriotonctf.github.io/claude/tags/delegation/"/>
     
     <category term="constrained delegation" scheme="https://seriotonctf.github.io/claude/tags/constrained-delegation/"/>
     

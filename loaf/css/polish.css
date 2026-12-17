@@ -48,13 +48,26 @@
   }
 }
 
-/* Terminal blocks: green prompt, bright command and output */
-figure.highlight.terminal .prompt { color: #7ec699; }
-figure.highlight.terminal .line.cmd { color: rgba(255, 255, 255, .9); }
-figure.highlight.terminal .line.out { color: rgba(255, 255, 255, .9); }
-[data-theme="light"] figure.highlight.terminal .prompt { color: #c3e88d; }
-[data-theme="light"] figure.highlight.terminal .line.cmd { color: #e4e7fb; }
-[data-theme="light"] figure.highlight.terminal .line.out { color: #e4e7fb; }
+/* Command lines, one palette (marks from scripts/code-blocks.js): bright text and output,
+   green prompt, blue -arguments, purple 'strings', amber $placeholders. The blue, purple
+   and amber are Pale Night's, the code theme of the other languages on the blog. */
+figure.highlight {
+  --cmd-text: rgba(255, 255, 255, .9);
+  --cmd-prompt: #7ec699;
+  --cmd-arg: #82aaff;
+  --cmd-str: #c792ea;
+  --cmd-var: #ffcb6b;
+}
+[data-theme="light"] figure.highlight {
+  --cmd-text: #e4e7fb;
+  --cmd-prompt: #c3e88d;
+}
+figure.highlight.terminal .line,
+figure.highlight.commands .line { color: var(--cmd-text); }
+figure.highlight.terminal .prompt { color: var(--cmd-prompt); }
+figure.highlight .arg { color: var(--cmd-arg); }
+figure.highlight .str { color: var(--cmd-str); }
+figure.highlight .var { color: var(--cmd-var); }
 
 /* Inline code in dark mode: lighter coral on a faint chip */
 [data-theme="dark"] #article-container :not(pre) > code {
