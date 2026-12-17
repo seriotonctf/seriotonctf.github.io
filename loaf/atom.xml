@@ -62,9 +62,9 @@
     
     <category term="shadow credentials" scheme="https://seriotonctf.github.io/loaf/tags/shadow-credentials/"/>
     
-    <category term="kenolab" scheme="https://seriotonctf.github.io/loaf/tags/kenolab/"/>
-    
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/loaf/tags/ntlm-relay/"/>
+    
+    <category term="kenolab" scheme="https://seriotonctf.github.io/loaf/tags/kenolab/"/>
     
     <category term="adidns" scheme="https://seriotonctf.github.io/loaf/tags/adidns/"/>
     
@@ -97,15 +97,15 @@
     
     <category term="acl abuse" scheme="https://seriotonctf.github.io/loaf/tags/acl-abuse/"/>
     
+    <category term="dpapi" scheme="https://seriotonctf.github.io/loaf/tags/dpapi/"/>
+    
+    <category term="kerberoasting" scheme="https://seriotonctf.github.io/loaf/tags/kerberoasting/"/>
+    
     <category term="kenolab" scheme="https://seriotonctf.github.io/loaf/tags/kenolab/"/>
     
     <category term="sql injection" scheme="https://seriotonctf.github.io/loaf/tags/sql-injection/"/>
     
     <category term="as-rep roasting" scheme="https://seriotonctf.github.io/loaf/tags/as-rep-roasting/"/>
-    
-    <category term="kerberoasting" scheme="https://seriotonctf.github.io/loaf/tags/kerberoasting/"/>
-    
-    <category term="dpapi" scheme="https://seriotonctf.github.io/loaf/tags/dpapi/"/>
     
   </entry>
   
@@ -134,11 +134,11 @@
     
     <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/loaf/tags/hack-lu-ctf/"/>
     
-    <category term="dpapi" scheme="https://seriotonctf.github.io/loaf/tags/dpapi/"/>
-    
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/loaf/tags/ntlm-relay/"/>
     
     <category term="coercion" scheme="https://seriotonctf.github.io/loaf/tags/coercion/"/>
+    
+    <category term="dpapi" scheme="https://seriotonctf.github.io/loaf/tags/dpapi/"/>
     
   </entry>
   
@@ -194,11 +194,11 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/loaf/tags/active-directory/"/>
     
-    <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
-    
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/loaf/tags/ntlm-relay/"/>
     
     <category term="coercion" scheme="https://seriotonctf.github.io/loaf/tags/coercion/"/>
+    
+    <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
     
     <category term="ntlm reflection" scheme="https://seriotonctf.github.io/loaf/tags/ntlm-reflection/"/>
     
@@ -260,9 +260,9 @@
     
     <category term="netexec" scheme="https://seriotonctf.github.io/loaf/tags/netexec/"/>
     
-    <category term="hackthebox" scheme="https://seriotonctf.github.io/loaf/tags/hackthebox/"/>
-    
     <category term="password spraying" scheme="https://seriotonctf.github.io/loaf/tags/password-spraying/"/>
+    
+    <category term="hackthebox" scheme="https://seriotonctf.github.io/loaf/tags/hackthebox/"/>
     
     <category term="backup operators" scheme="https://seriotonctf.github.io/loaf/tags/backup-operators/"/>
     
@@ -454,9 +454,9 @@
     
     <category term="rbcd" scheme="https://seriotonctf.github.io/loaf/tags/rbcd/"/>
     
-    <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
-    
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/loaf/tags/ntlm-relay/"/>
+    
+    <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
     
     <category term="mssql" scheme="https://seriotonctf.github.io/loaf/tags/mssql/"/>
     

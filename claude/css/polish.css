@@ -13,6 +13,13 @@
 #article-container {
   line-height: 1.7;
 }
+/* Dark mode post text near full white instead of the theme's 70% */
+[data-theme="dark"] #article-container {
+  color: rgba(255, 255, 255, .92);
+}
+[data-theme="dark"] #article-container :is(h1, h2, h3, h4, h5, h6) {
+  color: #fff;
+}
 #article-container p,
 #article-container ul,
 #article-container ol {
@@ -48,12 +55,12 @@
   }
 }
 
-/* Distinguish cheatsheet subsections from body text without recoloring H2s. */
-#article-container.cheatsheet h3 {
-  color: #225e91;
+/* Cheatsheet sections are separated by space, not color: blue headings read as links. */
+#article-container.cheatsheet h2 {
+  margin-top: 1.8em;
 }
-[data-theme="dark"] #article-container.cheatsheet h3 {
-  color: #91caff;
+#article-container.cheatsheet h3 {
+  margin-top: 1.6em;
 }
 
 /* Commands, arguments and output stay bright. Only prompts, quoted strings

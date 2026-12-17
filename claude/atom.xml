@@ -483,9 +483,9 @@
     
     <category term="windows" scheme="https://seriotonctf.github.io/claude/tags/windows/"/>
     
-    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/claude/tags/seimpersonateprivilege/"/>
-    
     <category term="backup operators" scheme="https://seriotonctf.github.io/claude/tags/backup-operators/"/>
+    
+    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/claude/tags/seimpersonateprivilege/"/>
     
     <category term="privilege escalation" scheme="https://seriotonctf.github.io/claude/tags/privilege-escalation/"/>
     
@@ -605,6 +605,8 @@
     
     <category term="esc1" scheme="https://seriotonctf.github.io/claude/tags/esc1/"/>
     
+    <category term="ntlm relay" scheme="https://seriotonctf.github.io/claude/tags/ntlm-relay/"/>
+    
     <category term="certipy" scheme="https://seriotonctf.github.io/claude/tags/certipy/"/>
     
     <category term="certificate templates" scheme="https://seriotonctf.github.io/claude/tags/certificate-templates/"/>
@@ -614,8 +616,6 @@
     <category term="esc16" scheme="https://seriotonctf.github.io/claude/tags/esc16/"/>
     
     <category term="golden certificate" scheme="https://seriotonctf.github.io/claude/tags/golden-certificate/"/>
-    
-    <category term="ntlm relay" scheme="https://seriotonctf.github.io/claude/tags/ntlm-relay/"/>
     
     <category term="pkinit" scheme="https://seriotonctf.github.io/claude/tags/pkinit/"/>
     
