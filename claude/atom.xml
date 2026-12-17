@@ -601,11 +601,11 @@
     
     <category term="shadow credentials" scheme="https://seriotonctf.github.io/claude/tags/shadow-credentials/"/>
     
+    <category term="ntlm relay" scheme="https://seriotonctf.github.io/claude/tags/ntlm-relay/"/>
+    
     <category term="adcs" scheme="https://seriotonctf.github.io/claude/tags/adcs/"/>
     
     <category term="esc1" scheme="https://seriotonctf.github.io/claude/tags/esc1/"/>
-    
-    <category term="ntlm relay" scheme="https://seriotonctf.github.io/claude/tags/ntlm-relay/"/>
     
     <category term="certipy" scheme="https://seriotonctf.github.io/claude/tags/certipy/"/>
     

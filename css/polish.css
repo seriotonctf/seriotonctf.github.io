@@ -146,24 +146,35 @@ figure.highlight .var { color: var(--cmd-var); }
   text-decoration: underline;
 }
 
-/* Summer sky and bay. Keep the title in the opening between the clouds. */
-#page-header[style*="site-header.webp"] {
-  background-position: center 48%;
-  background-attachment: scroll;
+/* One fixed Summer Sky scene behind the header, content and footer. */
+#page-header[style*="site-header.webp"],
+#footer {
+  background: transparent !important;
 }
-#page-header[style*="site-header.webp"]:not(.not-top-img)::before {
-  background: linear-gradient(180deg, #07142b99, rgba(7, 14, 38, .26) 30%, rgba(5, 12, 28, .42) 60%, #11182840);
+#page-header[style*="site-header.webp"]:not(.not-top-img)::before,
+#footer::before {
+  background: none;
 }
-#page-header[style*="site-header.webp"] :is(#site-title, #site-subtitle) {
-  color: #fff;
-  text-shadow: 0 1px 6px #05081d;
+#page-header :is(#site-title, #site-subtitle, #post-info),
+#footer * {
+  color: white;
+  text-shadow: 0 1px 5px #020916, 0 0 16px #06162a;
 }
 #web_bg::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgba(22, 35, 69, .24);
+  background: linear-gradient(180deg, #050e2799, #0b153730 34%, #08153547 62%, #060b22ae);
 }
 [data-theme="dark"] #web_bg::before {
-  background-color: rgba(8, 16, 35, .66);
+  background: linear-gradient(180deg, #070e2399, #08132b45 32%, #07152a80 58%, #04091acc);
+}
+
+/* Let the shade follow the content as the header scrolls away. */
+#body-wrap {
+  --reading-shade: rgba(5, 14, 36, .12);
+  background-image: linear-gradient(transparent 240px, var(--reading-shade) 450px);
+}
+[data-theme="dark"] #body-wrap {
+  --reading-shade: rgba(5, 14, 36, .20);
 }

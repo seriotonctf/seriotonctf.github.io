@@ -99,13 +99,13 @@
     
     <category term="dpapi" scheme="https://seriotonctf.github.io/loaf/tags/dpapi/"/>
     
-    <category term="kerberoasting" scheme="https://seriotonctf.github.io/loaf/tags/kerberoasting/"/>
-    
     <category term="kenolab" scheme="https://seriotonctf.github.io/loaf/tags/kenolab/"/>
     
     <category term="sql injection" scheme="https://seriotonctf.github.io/loaf/tags/sql-injection/"/>
     
     <category term="as-rep roasting" scheme="https://seriotonctf.github.io/loaf/tags/as-rep-roasting/"/>
+    
+    <category term="kerberoasting" scheme="https://seriotonctf.github.io/loaf/tags/kerberoasting/"/>
     
   </entry>
   
@@ -260,9 +260,9 @@
     
     <category term="netexec" scheme="https://seriotonctf.github.io/loaf/tags/netexec/"/>
     
-    <category term="password spraying" scheme="https://seriotonctf.github.io/loaf/tags/password-spraying/"/>
-    
     <category term="hackthebox" scheme="https://seriotonctf.github.io/loaf/tags/hackthebox/"/>
+    
+    <category term="password spraying" scheme="https://seriotonctf.github.io/loaf/tags/password-spraying/"/>
     
     <category term="backup operators" scheme="https://seriotonctf.github.io/loaf/tags/backup-operators/"/>
     
