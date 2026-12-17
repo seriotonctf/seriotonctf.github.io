@@ -483,9 +483,9 @@
     
     <category term="windows" scheme="https://seriotonctf.github.io/loaf/tags/windows/"/>
     
-    <category term="backup operators" scheme="https://seriotonctf.github.io/loaf/tags/backup-operators/"/>
-    
     <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/loaf/tags/seimpersonateprivilege/"/>
+    
+    <category term="backup operators" scheme="https://seriotonctf.github.io/loaf/tags/backup-operators/"/>
     
     <category term="privilege escalation" scheme="https://seriotonctf.github.io/loaf/tags/privilege-escalation/"/>
     
@@ -549,9 +549,9 @@
     
     <category term="password spraying" scheme="https://seriotonctf.github.io/loaf/tags/password-spraying/"/>
     
-    <category term="spn-less rbcd" scheme="https://seriotonctf.github.io/loaf/tags/spn-less-rbcd/"/>
-    
     <category term="veracrypt" scheme="https://seriotonctf.github.io/loaf/tags/veracrypt/"/>
+    
+    <category term="spn-less rbcd" scheme="https://seriotonctf.github.io/loaf/tags/spn-less-rbcd/"/>
     
   </entry>
   

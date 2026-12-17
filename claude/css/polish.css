@@ -48,13 +48,19 @@
   }
 }
 
-/* Command lines, one palette (marks from scripts/code-blocks.js): bright text and output,
-   green prompt, blue -arguments, purple 'strings', amber $placeholders. The blue, purple
-   and amber are Pale Night's, the code theme of the other languages on the blog. */
+/* Distinguish cheatsheet subsections from body text without recoloring H2s. */
+#article-container.cheatsheet h3 {
+  color: #225e91;
+}
+[data-theme="dark"] #article-container.cheatsheet h3 {
+  color: #91caff;
+}
+
+/* Commands, arguments and output stay bright. Only prompts, quoted strings
+   and placeholders get accent colors (see scripts/code-blocks.js). */
 figure.highlight {
   --cmd-text: rgba(255, 255, 255, .9);
   --cmd-prompt: #7ec699;
-  --cmd-arg: #82aaff;
   --cmd-str: #c792ea;
   --cmd-var: #ffcb6b;
 }
@@ -65,7 +71,7 @@ figure.highlight {
 figure.highlight.terminal .line,
 figure.highlight.commands .line { color: var(--cmd-text); }
 figure.highlight.terminal .prompt { color: var(--cmd-prompt); }
-figure.highlight .arg { color: var(--cmd-arg); }
+figure.highlight .arg { color: inherit; }
 figure.highlight .str { color: var(--cmd-str); }
 figure.highlight .var { color: var(--cmd-var); }
 
@@ -131,4 +137,16 @@ figure.highlight .var { color: var(--cmd-var); }
 .cheatsheets a:focus-visible strong {
   color: var(--theme-color);
   text-decoration: underline;
+}
+
+/* Keep the stars visible behind the navigation and darken the title area. */
+#page-header[style*="site-header.webp"]:not(.not-top-img)::before {
+  background: linear-gradient(180deg, rgba(5, 11, 27, .38), rgba(5, 11, 27, .14) 32%, rgba(5, 11, 27, .36) 62%, rgba(5, 11, 27, .12));
+}
+#page-header[style*="site-header.webp"] :is(#site-title, #site-subtitle) {
+  color: #fff;
+  text-shadow: 0 1px 5px #070e20;
+}
+[data-theme="dark"] #web_bg::before {
+  background-color: rgba(4, 11, 23, .39);
 }
