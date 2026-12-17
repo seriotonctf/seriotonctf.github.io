@@ -139,14 +139,24 @@ figure.highlight .var { color: var(--cmd-var); }
   text-decoration: underline;
 }
 
-/* Keep the stars visible behind the navigation and darken the title area. */
+/* Summer sky and bay. Keep the title in the opening between the clouds. */
+#page-header[style*="site-header.webp"] {
+  background-position: center 48%;
+  background-attachment: scroll;
+}
 #page-header[style*="site-header.webp"]:not(.not-top-img)::before {
-  background: linear-gradient(180deg, rgba(5, 11, 27, .38), rgba(5, 11, 27, .14) 32%, rgba(5, 11, 27, .36) 62%, rgba(5, 11, 27, .12));
+  background: linear-gradient(180deg, #07142b99, rgba(7, 14, 38, .26) 30%, rgba(5, 12, 28, .42) 60%, #11182840);
 }
 #page-header[style*="site-header.webp"] :is(#site-title, #site-subtitle) {
   color: #fff;
-  text-shadow: 0 1px 5px #070e20;
+  text-shadow: 0 1px 6px #05081d;
+}
+#web_bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(22, 35, 69, .24);
 }
 [data-theme="dark"] #web_bg::before {
-  background-color: rgba(4, 11, 23, .39);
+  background-color: rgba(8, 16, 35, .66);
 }
