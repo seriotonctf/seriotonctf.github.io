@@ -187,9 +187,9 @@
     
     
     
-    <category term="notes" scheme="https://seriotonctf.github.io/loaf/categories/notes/"/>
-    
     <category term="writeups" scheme="https://seriotonctf.github.io/loaf/categories/writeups/"/>
+    
+    <category term="notes" scheme="https://seriotonctf.github.io/loaf/categories/notes/"/>
     
     
     <category term="active directory" scheme="https://seriotonctf.github.io/loaf/tags/active-directory/"/>
@@ -225,11 +225,11 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/loaf/tags/active-directory/"/>
     
-    <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
-    
     <category term="adcs" scheme="https://seriotonctf.github.io/loaf/tags/adcs/"/>
     
     <category term="esc1" scheme="https://seriotonctf.github.io/loaf/tags/esc1/"/>
+    
+    <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
     
     <category term="pre-windows 2000 computers" scheme="https://seriotonctf.github.io/loaf/tags/pre-windows-2000-computers/"/>
     
@@ -260,9 +260,9 @@
     
     <category term="netexec" scheme="https://seriotonctf.github.io/loaf/tags/netexec/"/>
     
-    <category term="hackthebox" scheme="https://seriotonctf.github.io/loaf/tags/hackthebox/"/>
-    
     <category term="password spraying" scheme="https://seriotonctf.github.io/loaf/tags/password-spraying/"/>
+    
+    <category term="hackthebox" scheme="https://seriotonctf.github.io/loaf/tags/hackthebox/"/>
     
     <category term="backup operators" scheme="https://seriotonctf.github.io/loaf/tags/backup-operators/"/>
     
@@ -359,9 +359,9 @@
     
     <category term="dcsync" scheme="https://seriotonctf.github.io/loaf/tags/dcsync/"/>
     
-    <category term="delegation" scheme="https://seriotonctf.github.io/loaf/tags/delegation/"/>
-    
     <category term="vulnlab" scheme="https://seriotonctf.github.io/loaf/tags/vulnlab/"/>
+    
+    <category term="delegation" scheme="https://seriotonctf.github.io/loaf/tags/delegation/"/>
     
     <category term="constrained delegation" scheme="https://seriotonctf.github.io/loaf/tags/constrained-delegation/"/>
     
@@ -483,9 +483,9 @@
     
     <category term="windows" scheme="https://seriotonctf.github.io/loaf/tags/windows/"/>
     
-    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/loaf/tags/seimpersonateprivilege/"/>
-    
     <category term="backup operators" scheme="https://seriotonctf.github.io/loaf/tags/backup-operators/"/>
+    
+    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/loaf/tags/seimpersonateprivilege/"/>
     
     <category term="privilege escalation" scheme="https://seriotonctf.github.io/loaf/tags/privilege-escalation/"/>
     

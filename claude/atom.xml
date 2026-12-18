@@ -231,11 +231,11 @@
     
     <category term="vulnlab" scheme="https://seriotonctf.github.io/claude/tags/vulnlab/"/>
     
-    <category term="pre-windows 2000 computers" scheme="https://seriotonctf.github.io/claude/tags/pre-windows-2000-computers/"/>
-    
     <category term="cross-session relay" scheme="https://seriotonctf.github.io/claude/tags/cross-session-relay/"/>
     
     <category term="remotepotato0" scheme="https://seriotonctf.github.io/claude/tags/remotepotato0/"/>
+    
+    <category term="pre-windows 2000 computers" scheme="https://seriotonctf.github.io/claude/tags/pre-windows-2000-computers/"/>
     
   </entry>
   
