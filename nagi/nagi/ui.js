@@ -126,7 +126,7 @@
   }
   document.addEventListener('keydown', (e) => {
     if (
-      dialog?.open ||
+      document.querySelector('dialog[open]') ||
       e.ctrlKey ||
       e.metaKey ||
       e.altKey ||
@@ -152,6 +152,63 @@
     }
   })
   if (!text) return
+
+  // One lightbox per article. Leave linked images and inline table icons alone.
+  const pictures = all('img:not(a img, button img, table img)', text)
+  if (pictures.length && window.HTMLDialogElement) {
+    const viewer = document.createElement('dialog')
+    viewer.className = 'image-viewer'
+    viewer.setAttribute('aria-label', 'Image preview')
+    viewer.innerHTML = `
+      <div class="tools">
+        <button type="button" aria-pressed="false">Zoom in</button>
+        <button type="button" autofocus>Close</button>
+      </div>
+      <div class="canvas"><img alt=""></div>`
+    document.body.append(viewer)
+    const [zoom, close] = all('button', viewer)
+    const canvas = one('.canvas', viewer)
+    const preview = one('img', viewer)
+    let source
+    function magnify(on) {
+      if (on) {
+        const width = Math.max(preview.clientWidth * 2, preview.naturalWidth)
+        preview.style.setProperty('--zoom-width', width + 'px')
+      }
+      canvas.classList.toggle('enlarged', on)
+      zoom.textContent = on ? 'Fit image' : 'Zoom in'
+      zoom.setAttribute('aria-pressed', String(on))
+      canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2
+      canvas.scrollTop = (canvas.scrollHeight - canvas.clientHeight) / 2
+    }
+    zoom.onclick = preview.onclick = () => magnify(!canvas.classList.contains('enlarged'))
+    viewer.onclick = (event) => {
+      if (event.target === close || !event.target.closest('img,button')) viewer.close()
+    }
+    viewer.onclose = () => {
+      magnify(false)
+      preview.removeAttribute('src')
+      source.focus({preventScroll: true})
+    }
+    for (const img of pictures) {
+      img.tabIndex = 0
+      img.setAttribute('role', 'button')
+      img.setAttribute('aria-haspopup', 'dialog')
+      img.setAttribute('aria-label', img.alt ? 'Enlarge ' + img.alt : 'Enlarge image')
+      img.onclick = () => {
+        source = img
+        preview.alt = img.alt
+        preview.src = img.currentSrc || img.src
+        viewer.showModal()
+      }
+      img.onkeydown = (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          img.click()
+        }
+      }
+    }
+  }
 
   if (controls) {
     controls.hidden = false

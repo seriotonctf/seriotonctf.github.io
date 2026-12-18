@@ -650,6 +650,76 @@ aside li:has(> ol[hidden] a[aria-current]) > a {
 .prose img {
   border-radius: 9px;
 }
+.prose img:not(a img, button img, table img) {
+  display: block;
+  margin: 1.35em auto;
+}
+/* Hexo can place line breaks on both sides of a screenshot inside a paragraph. */
+.prose br:has(+ img),
+.prose img + br {
+  display: none;
+}
+.prose img[aria-haspopup="dialog"] {
+  cursor: zoom-in;
+}
+.image-viewer {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.image-viewer::backdrop {
+  background: #030811e6;
+}
+.image-viewer .tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px 16px;
+}
+.image-viewer button {
+  background: #242d3c;
+  color: white;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+}
+.image-viewer button:hover {
+  background: #38475e;
+}
+.image-viewer .canvas {
+  display: flex;
+  height: calc(100% - 64px);
+  padding: 0 2vw 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.image-viewer img {
+  flex: none;
+  max-height: 100%;
+  margin: auto;
+  cursor: zoom-in;
+}
+.image-viewer .enlarged img {
+  max-height: none;
+  max-width: none;
+  width: var(--zoom-width);
+  cursor: zoom-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .image-viewer[open] img {
+    animation: nagi-open .18s ease-out;
+  }
+  @keyframes nagi-open {
+    from { opacity: .35; transform: scale(.96); }
+  }
+}
 .prose table {
   display: block;
   max-width: 100%;
