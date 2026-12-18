@@ -99,13 +99,13 @@
     
     <category term="dpapi" scheme="https://seriotonctf.github.io/tags/dpapi/"/>
     
-    <category term="kerberoasting" scheme="https://seriotonctf.github.io/tags/kerberoasting/"/>
-    
     <category term="kenolab" scheme="https://seriotonctf.github.io/tags/kenolab/"/>
     
     <category term="sql injection" scheme="https://seriotonctf.github.io/tags/sql-injection/"/>
     
     <category term="as-rep roasting" scheme="https://seriotonctf.github.io/tags/as-rep-roasting/"/>
+    
+    <category term="kerberoasting" scheme="https://seriotonctf.github.io/tags/kerberoasting/"/>
     
   </entry>
   
@@ -359,9 +359,9 @@
     
     <category term="dcsync" scheme="https://seriotonctf.github.io/tags/dcsync/"/>
     
-    <category term="delegation" scheme="https://seriotonctf.github.io/tags/delegation/"/>
-    
     <category term="vulnlab" scheme="https://seriotonctf.github.io/tags/vulnlab/"/>
+    
+    <category term="delegation" scheme="https://seriotonctf.github.io/tags/delegation/"/>
     
     <category term="constrained delegation" scheme="https://seriotonctf.github.io/tags/constrained-delegation/"/>
     
@@ -483,9 +483,9 @@
     
     <category term="windows" scheme="https://seriotonctf.github.io/tags/windows/"/>
     
-    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/tags/seimpersonateprivilege/"/>
-    
     <category term="backup operators" scheme="https://seriotonctf.github.io/tags/backup-operators/"/>
+    
+    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/tags/seimpersonateprivilege/"/>
     
     <category term="privilege escalation" scheme="https://seriotonctf.github.io/tags/privilege-escalation/"/>
     

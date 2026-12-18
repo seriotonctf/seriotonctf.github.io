@@ -549,9 +549,9 @@
     
     <category term="password spraying" scheme="https://seriotonctf.github.io/loaf/tags/password-spraying/"/>
     
-    <category term="veracrypt" scheme="https://seriotonctf.github.io/loaf/tags/veracrypt/"/>
-    
     <category term="spn-less rbcd" scheme="https://seriotonctf.github.io/loaf/tags/spn-less-rbcd/"/>
+    
+    <category term="veracrypt" scheme="https://seriotonctf.github.io/loaf/tags/veracrypt/"/>
     
   </entry>
   

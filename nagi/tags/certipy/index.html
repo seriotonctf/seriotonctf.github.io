@@ -1,0 +1,102 @@
+<!doctype html>
+<html class="no-js" lang="en" data-default="dark" data-font="system" style="--night:#96d9c3;--day:#136a60;--size:17px;--measure:750px">
+<head>
+<meta charset="utf-8"><script>(function(){try{var T={"butterfly":"/","claude":"/claude/","loaf":"/loaf/","nagi":"/nagi/"},here="nagi",root=T[here],L=location,p=L.pathname;var q=new URLSearchParams(L.search),want=q.get("theme"),picked=want&&T[want]!==undefined;if(picked){localStorage.setItem("blog-theme",want);q.delete("theme")}else{want=localStorage.getItem("blog-theme")}var s=q.toString();s=s?"?"+s:"";var lost=p.indexOf(root)!==0;for(var k in T){if(k!==here&&T[k].length>root.length&&p.indexOf(T[k])===0)lost=true}if(want&&want!==here&&T[want]!==undefined&&!lost){L.replace(T[want]+p.slice(root.length)+s+L.hash);return}if(picked){history.replaceState(null,"",p+s+L.hash);var st=document.createElement("style");st.textContent="@view-transition{navigation:auto}";document.head.appendChild(st)}}catch(e){}})()</script><style>.tsw{position:relative}.tsw summary{list-style:none;cursor:pointer;user-select:none}.tsw summary::-webkit-details-marker{display:none}.tsw-menu{position:absolute;right:0;top:calc(100% + .4rem);z-index:50;display:grid;min-width:9.5rem;padding:.3rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);box-shadow:0 6px 24px rgba(0,0,0,.18)}.tsw-menu a{display:block;padding:.35rem .6rem;border-radius:5px;color:var(--fg);text-decoration:none;white-space:nowrap;box-shadow:none}.tsw-menu a:hover{background:var(--surface)}.tsw-menu a[aria-current]{color:var(--accent)}.tsw-menu a[aria-current]::after{content:" ✓"}@media print{.tsw{display:none}}.actions .tsw{--fg:var(--text);--surface:var(--panel)}.actions .tsw summary{display:grid;place-items:center;width:32px;height:38px;color:var(--muted)}.actions .tsw summary:hover,.actions .tsw[open] summary{color:var(--accent)}.actions .tsw svg{width:19px;height:19px}.actions .tsw-menu a{font-size:14px;padding:9px 12px}@media(max-width:780px){.actions .tsw summary{width:40px;height:44px}.actions .tsw-menu a{padding-block:12px}}@media(max-width:360px){.bar .actions{gap:0}.bar .actions button,.bar .actions .tsw summary,.bar .actions #find{width:34px}.bar{gap:6px}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#certipy | serioton</title>
+<meta name="description" content="Active Directory cheat sheets and CTF writeups.">
+<meta property="og:title" content="#certipy">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Active Directory cheat sheets and CTF writeups.">
+<meta property="og:image" content="https://seriotonctf.github.io/nagi/nagi/night.png">
+<link rel="canonical" href="https://seriotonctf.github.io/tags/certipy/">
+<link rel="icon" href="/nagi/nagi/cat.svg">
+<script>
+{
+ const root=document.documentElement
+ root.classList.remove('no-js')
+ let mode=root.dataset.default
+ root.dataset.size=parseFloat(root.style.getPropertyValue("--size"))
+ try { mode=localStorage.getItem('nagi.mode')||mode
+ const size=Number(localStorage.getItem('nagi.size'))
+ if(size>=14 && size<=23) root.style.setProperty('--size',size+'px')
+ } catch {}
+ root.dataset.mode=mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode
+}
+</script>
+
+<link rel="stylesheet" href="/nagi/nagi/main.css">
+
+
+<script defer src="/nagi/nagi/ui.js"></script>
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/nagi/atom.xml" title="serioton" type="application/atom+xml">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
+<body data-root="/nagi/">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/nagi/"><img width="32" height="32" alt="" src="/nagi/nagi/cat.svg">serioton</a>
+<nav id="menu" aria-label="Main">
+
+<a href="/nagi/" >Home</a>
+
+<a href="/nagi/categories/cheatsheet/" >Cheatsheets</a>
+
+<a href="/nagi/archives/" >Archives</a>
+
+<a href="/nagi/about/" >About</a>
+
+</nav>
+<div class="actions">
+<button id="find" aria-label="Search posts"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><span>Search</span><kbd>/</kbd></button>
+<details class="tsw"><summary class="icon-btn" aria-label="switch the blog theme" title="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="currentColor"/></svg></summary><div class="tsw-menu"><a data-switch="butterfly" href="/?theme=butterfly">Butterfly</a><a data-switch="claude" href="/claude/?theme=claude">Claude Code</a><a data-switch="loaf" href="/loaf/?theme=loaf">Loaf</a><a data-switch="nagi" href="/nagi/?theme=nagi" aria-current="true">Nagi</a></div></details><button id="mode" aria-label="Switch color mode"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
+<button id="toggle" aria-label="Navigation menu" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main class="wrap" id="main">
+<div class="listing inner">
+<h1>#certipy</h1>
+
+<ul class="rows">
+
+<li data-group="cheatsheet">
+<a href="/nagi/ADCS-Attacks-with-Certipy/">
+
+<span class="mark book"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>
+<span class="entry"><strong>ADCS Attacks with Certipy</strong>
+<span class="description">Abusing ADCS with Certipy, from ESC1 to ESC17</span>
+</span>
+<time datetime="2024-06-26T15:42:13.000Z">26 Jun 2024</time>
+</a></li>
+</ul>
+
+
+</div>
+</main>
+<footer class="wrap bottom"><span>© 2026 serioton</span>
+<a href="/nagi/tags/">Tags</a><a href="/nagi/categories/">Categories</a><a href="/nagi/atom.xml">RSS</a><a target="_blank" rel="noopener" href="https://github.com/seriotonctf">GitHub</a>
+<a href="#main" aria-label="Back to top">↑</a></footer>
+
+<dialog id="search" aria-label="Search posts">
+<form method="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input autofocus autocomplete="off" type="search" placeholder="Search titles, summaries and tags" aria-label="Search posts"><button aria-label="Close search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+<div class="results" aria-live="polite"></div>
+</dialog>
+
+<script>(function(){var T={"butterfly":"/","claude":"/claude/","loaf":"/loaf/","nagi":"/nagi/"},here="nagi",root=T[here],p=location.pathname;var rel=p.indexOf(root)===0?p.slice(root.length):"";for(var k in T){if(k!==here&&T[k].length>root.length&&p.indexOf(T[k])===0)rel=""}var links=document.querySelectorAll("a[data-switch]");function place(){if(scrollY<200)return"";var h=document.querySelectorAll("h1[id],h2[id],h3[id],h4[id]"),id="";for(var i=0;i<h.length;i++){if(h[i].getBoundingClientRect().top<160)id=h[i].id;else break}return id?"#"+encodeURIComponent(id):""}function url(a){return T[a.dataset.switch]+rel+"?theme="+a.dataset.switch}function warm(a){if(a.dataset.warm)return;a.dataset.warm=1;var l=document.createElement("link");l.rel="prefetch";l.href=url(a);document.head.appendChild(l)}links.forEach(function(a){a.href=url(a);a.addEventListener("pointerenter",function(){warm(a)});a.addEventListener("focus",function(){warm(a)});a.addEventListener("touchstart",function(){warm(a)},{passive:true});a.addEventListener("click",function(){try{localStorage.setItem("blog-theme",a.dataset.switch)}catch(e){}var st=document.createElement("style");st.textContent="@view-transition{navigation:auto}";document.head.appendChild(st);a.href=url(a)+place()})});document.querySelectorAll("details.tsw").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)links.forEach(warm)});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")d.open=false})});})()</script><script>
+    (() => {
+      const hash = location.hash;
+      if (!hash) return;
+      let heading;
+      try { heading = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+      if (!heading) return;
+      const events = ['pointerdown', 'wheel', 'keydown', 'touchstart'];
+      let moved = false;
+      const cancel = () => { moved = true; };
+      events.forEach(type => addEventListener(type, cancel, { passive: true }));
+      addEventListener('load', async () => {
+        await document.fonts.ready;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          events.forEach(type => removeEventListener(type, cancel));
+          if (!moved && hash === location.hash) heading.scrollIntoView();
+        }));
+      }, { once: true });
+    })();
+  </script></body></html>
