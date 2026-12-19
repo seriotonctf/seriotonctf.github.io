@@ -178,3 +178,8 @@ figure.highlight .var { color: var(--cmd-var); }
 [data-theme="dark"] #body-wrap {
   --reading-shade: rgba(5, 14, 36, .20);
 }
+
+/* Keep the full circular cover visible in landscape cards. */
+#recent-posts .recent-post-item img.post-bg[src$="/sugarcrash-kenolab.png"] {
+  object-fit: contain;
+}

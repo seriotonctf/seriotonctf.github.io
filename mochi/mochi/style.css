@@ -849,3 +849,8 @@ input {
 [data-mode='dark'] .thumb.t1 {
   background: #ffdbab;
 }
+
+.prose p > img:only-child[src*="/SugarCrash-Kenolab/"] {
+  display: block;
+  margin-inline: auto;
+}
