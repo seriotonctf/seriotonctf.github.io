@@ -65,7 +65,7 @@ field.onkeydown = (event) => {
 }
 document.addEventListener('keydown', (event) => {
   if (
-    !dialog.open &&
+    !dialog.open && !document.querySelector(".fancybox__container") &&
     event.key === '/' &&
     !event.target.closest('input,textarea,[contenteditable]')
   ) {
@@ -135,3 +135,5 @@ dialog.onclick = (event) => {
   )
     dialog.close()
 }
+
+$('#lost-search')?.addEventListener('click', () => $('#find').click())

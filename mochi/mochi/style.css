@@ -854,3 +854,48 @@ input {
   display: block;
   margin-inline: auto;
 }
+
+.prose a[data-fancybox="mochi"] { cursor: zoom-in; }
+.prose a[data-fancybox="mochi"]:focus-visible img { outline: 3px solid var(--pop); }
+.lost {
+  text-align: center;
+  padding: clamp(34px, 6vh, 78px) 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background-color: var(--sky);
+  background-image: linear-gradient(90deg, #fff2 50%, transparent 50%),
+    linear-gradient(#fff2 50%, transparent 50%);
+  background-size: 36px 36px;
+}
+[data-mode='dark'] .lost {
+  background-image: linear-gradient(90deg, #ffffff08 50%, transparent 50%),
+    linear-gradient(#ffffff08 50%, transparent 50%);
+}
+.lost img { display: block; width: min(620px, 100%); margin: 0 auto 18px; }
+.lost h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 52px); }
+.lost p { font-size: clamp(16px, 2vw, 19px); }
+.lost-actions { display: flex; justify-content: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.lost-actions > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 19px;
+  font-weight: 850;
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 4px 0 #103f7121;
+}
+.lost-actions a { background: #175da9; color: white; }
+.lost-actions > :hover { transform: translateY(-2px); }
+@media (max-width: 450px) {
+  .lost-actions > * { padding: 11px 12px; font-size: 14px; }
+}
+/* Keep navigation off the text in wide screenshots on phones. */
+@media (max-width: 640px) {
+  .fancybox__container .is-horizontal .f-button.is-arrow:is(.is-prev, .is-next) {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+}

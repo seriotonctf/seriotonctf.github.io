@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 296" fill="#fffaf1" stroke="#203955" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="four" fill-rule="evenodd" d="M118 186H43Q12 185 28 153L106 44Q116 29 137 29Q165 29 165 55V145H179Q200 145 200 166Q200 186 179 186H165V214Q165 237 141 237Q118 237 118 214ZM118 145V96L84 145Z"/>
+    <g id="digit">
+      <use xlink:href="#four" y="9" fill="#468fd7"/>
+      <use xlink:href="#four" fill="#fffdf7"/>
+      <path d="M47 152L112 61" stroke="#badfff" stroke-width="8"/>
+    </g>
+    <path id="star" d="M0-16Q2-3 13 0Q2 3 0 16Q-2 3-13 0Q-2-3 0-16Z" fill="#ffd165" stroke-width="3"/>
+    <g id="paw">
+      <path d="M-22 0C-22-22 22-22 22 0V7C22 26-22 26-22 7Z"/>
+      <path d="M-7 17V9M7 17V9" stroke-width="3"/>
+    </g>
+  </defs>
+  <g fill="#467fb9" opacity=".23" stroke="none">
+    <ellipse cx="340" cy="270" rx="161" ry="14"/><ellipse cx="112" cy="248" rx="98" ry="8"/><ellipse cx="568" cy="248" rx="98" ry="8"/>
+  </g>
+  <use xlink:href="#digit"/><use xlink:href="#digit" x="457"/>
+  <use xlink:href="#star" x="47" y="62"/><use xlink:href="#star" x="211" y="100"/><use xlink:href="#star" x="479" y="57"/><use xlink:href="#star" x="644" y="72"/>
+  <path d="M190 48v19m-9-10h18M461 104v14m-7-7h14M61 211v15m-7-7h14M661 205v14m-7-7h14" stroke="white"/>
+  <path d="M423 243Q504 251 486 199Q475 176 458 192Q451 199 459 210Q466 225 428 214" fill="#ffa341"/>
+  <path d="M463 215l22-8m-25 17 14 15" stroke="#d77327" stroke-width="7"/>
+  <path d="M239 164L248 265L431 265L441 164Z" fill="#e7a665"/>
+  <path d="M250 160Q208 122 244 86L256 25Q258 12 305 55Q339 42 375 55Q423 13 425 27L435 85Q470 130 425 162Z" fill="#ffa341"/>
+  <path d="M312 55l13 24 1-27m5-1 9 35 10-35m5 1 1 27 13-24" fill="#d97022" stroke="none"/>
+  <path d="M259 74l5-30 23 20M393 64l23-20 5 30" fill="#ffd19e" stroke-width="3"/>
+  <path d="M248 143Q289 161 315 129Q340 97 365 129Q390 160 432 143L418 171H260Z" stroke="none"/>
+  <g fill="#203955"><ellipse cx="295" cy="107" rx="6" ry="9"/><ellipse cx="385" cy="107" rx="6" ry="9"/><path d="M336 123h8l-4 4Z"/></g>
+  <path d="M327 130Q333 139 340 127Q347 139 353 130M266 121l-31-4m31 15-27 7m176-18 29-4m-29 15 26 7" fill="none" stroke-width="4"/>
+  <path d="M279 126h12m98 0h12" stroke="#ffce91" stroke-width="9"/>
+  <path d="M239 163H441L465 207H360L340 163L321 207H215Z" fill="#ffda9e"/>
+  <use xlink:href="#paw" x="282" y="163"/><use xlink:href="#paw" x="398" y="163"/>
+  <g transform="translate(340 237) rotate(-6)">
+    <rect x="-36" y="-18" width="72" height="36" rx="6" stroke-width="3"/>
+    <path d="M-25-6h17m-17 7h24m-24 7h13" stroke-width="3"/>
+    <path d="M15 10Q-6-4 7-9Q12-10 15-4Q22-15 26-5Q29 0 15 10" fill="#438ddb" stroke="none"/>
+  </g>
+</svg>
