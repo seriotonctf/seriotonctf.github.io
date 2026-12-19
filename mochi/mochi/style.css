@@ -14,6 +14,7 @@
   --accent: #175da9;
   --pop: #3985db;
   --apricot: #ffebcf;
+  --code-tint: #d8f4ff;
   --mint: #dcf3ea;
   --sky: #cde8ff;
   --shadow: 0 4px 0 #1e52840b;
@@ -29,6 +30,7 @@
   --accent: #9fd1ff;
   --pop: #74baff;
   --apricot: #533b25;
+  --code-tint: #12435b;
   --mint: #204743;
   --sky: #1a395b;
 }
@@ -136,8 +138,8 @@ nav a,
 .tools,
 .social,
 .heading,
-.meta,
-.meta > *,
+.post-meta,
+.post-meta > *,
 .switch,
 .cats a,
 footer,
@@ -377,17 +379,17 @@ dialog {
 .t4 {
   background: #dbeafc;
 }
-.meta {
+.post-meta {
   gap: 6px 15px;
   color: var(--soft);
   font-size: 14px;
   flex-wrap: wrap;
   font-weight: 750;
 }
-.meta > * {
+.post-meta > * {
   gap: 5px;
 }
-.meta svg {
+.post-meta svg {
   width: 16px;
 }
 .badge,
@@ -551,8 +553,8 @@ footer svg {
   padding: 8px 12px;
 }
 .prose th,
-code {
-  background: var(--apricot);
+.prose :not(pre) > code {
+  background: var(--code-tint);
 }
 code,
 pre {
@@ -595,6 +597,9 @@ pre code {
 .highlight figcaption {
   color: #ffc178;
   font-size: 14px;
+}
+.highlight .prompt_ {
+  color: #7ddcff;
 }
 .highlight .comment {
   color: #acc4da;
@@ -783,14 +788,14 @@ input {
     font-size: 14px;
   }
   .card > svg,
-  .card .meta span {
+  .card .post-meta span {
     display: none;
   }
-  .meta,
+  .post-meta,
   .badge {
     font-size: 12px;
   }
-  .meta {
+  .post-meta {
     gap: 5px 8px;
   }
   .thumb {
