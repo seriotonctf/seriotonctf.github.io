@@ -96,16 +96,38 @@ class LocalSearch {
     }
   }
 
+  // Index section offsets once, keeping the same text used to build snippets.
+  indexArticle (data) {
+    const template = document.createElement('template')
+    template.innerHTML = data.content || ''
+    let content = ''
+    const sections = []
+    const walk = document.createTreeWalker(template.content, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT)
+    while (walk.nextNode()) {
+      const node = walk.currentNode
+      if (node.nodeType === Node.TEXT_NODE) content += node.textContent
+      else if (/^H[1-6]$/.test(node.tagName) && node.id) {
+        content += ' '
+        sections.push({ start: content.length, id: node.id, label: node.textContent.trim() })
+      } else if (/^(P|BR|LI|TD|TH|TR|PRE|DIV|FIGURE)$/.test(node.tagName)) content += ' '
+    }
+    return { title: data.title.trim(), content, sections, url: data.url }
+  }
+
+  escape (text) {
+    return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+  }
+
   // Highlight title and content
   highlightKeyword (val, slice) {
     const parts = []
     let index = slice.start
     for (const { position, length } of slice.hits) {
-      parts.push(val.substring(index, position))
+      parts.push(this.escape(val.substring(index, position)))
       index = position + length
-      parts.push(`<mark class="search-keyword">${val.substring(position, position + length)}</mark>`)
+      parts.push(`<mark class="search-keyword">${this.escape(val.substring(position, position + length))}</mark>`)
     }
-    parts.push(val.substring(index, slice.end))
+    parts.push(this.escape(val.substring(index, slice.end)))
     return parts.join('')
   }
 
@@ -114,7 +136,7 @@ class LocalSearch {
     this._processedKeywords = null
     // Compute highlight param once instead of per-article
     const highlightParam = keywords.join(' ')
-    this.datas.forEach(({ title, content, url }) => {
+    this.datas.forEach(({ title, content, url, sections }) => {
       // The number of different keywords included in the article.
       const [indexOfTitle, keysOfTitle] = this.getIndexByWord(keywords, title)
       const [indexOfContent, keysOfContent] = this.getIndexByWord(keywords, content)
@@ -155,25 +177,35 @@ class LocalSearch {
         slicesOfContent = slicesOfContent.slice(0, upperBound)
       }
 
-      let resultItem = ''
-
-      url = new URL(url, location.origin)
-      url.searchParams.append('highlight', highlightParam)
-
-      if (slicesOfTitle.length !== 0) {
-        resultItem += `<li class="local-search-hit-item"><a href="${url.href}"><span class="search-result-title">${this.highlightKeyword(title, slicesOfTitle[0])}</span>`
-      } else {
-        resultItem += `<li class="local-search-hit-item"><a href="${url.href}"><span class="search-result-title">${title}</span>`
+      const query = keywords.join(' ').toLowerCase()
+      const exactTitle = title.toLowerCase().includes(query)
+      const heading = sections.find(section => section.label.toLowerCase() === query) ||
+        sections.find(section => section.label.toLowerCase().includes(query))
+      if (heading) {
+        const start = heading.start
+        const end = Math.min(content.length, start + Math.max(120, query.length))
+        const [matches] = this.getIndexByWord(keywords, content.slice(start, end))
+        if (matches.length) {
+          matches.forEach(match => { match.position += start })
+          slicesOfContent = [this.mergeIntoSlice(start, end, matches)]
+        }
       }
-
+      const offset = slicesOfContent[0]?.hits[0]?.position
+      const section = heading || (!exactTitle && sections.filter(item => item.start <= offset).pop())
+      url = new URL(url, location.origin)
+      url.searchParams.set('highlight', highlightParam)
+      if (section) url.hash = section.id
+      const label = slicesOfTitle.length ? this.highlightKeyword(title, slicesOfTitle[0]) : this.escape(title)
+      let resultItem = `<li class="local-search-hit-item"><a href="${this.escape(url.href)}"><span class="search-result-title">${label}</span>`
+      if (section) resultItem += `<span class="search-section"> ↳ ${this.escape(section.label)}</span>`
       slicesOfContent.forEach(slice => {
-        resultItem += `<p class="search-result">${this.highlightKeyword(content, slice)}...</p>`
+        resultItem += `<p class="search-result">${this.highlightKeyword(content, slice)}…</p>`
       })
-
       resultItem += '</a></li>'
       resultItems.push({
         item: resultItem,
         id: resultItems.length,
+        priority: exactTitle ? 3 : heading?.label.toLowerCase() === query ? 2 : heading ? 1 : 0,
         hitCount,
         includedCount
       })
@@ -199,12 +231,7 @@ class LocalSearch {
             }))
           : JSON.parse(res)
         // Only match articles with non-empty titles
-        this.datas = this.datas.filter(data => data.title).map(data => {
-          data.title = data.title.trim()
-          data.content = data.content ? data.content.trim().replace(/<[^>]+>/g, '') : ''
-          data.url = decodeURIComponent(data.url).replace(/\/{2,}/g, '/')
-          return data
-        })
+        this.datas = this.datas.filter(data => data.title).map(data => this.indexArticle(data))
         // Remove loading animation
         window.dispatchEvent(new Event('search:loaded'))
       })
@@ -238,8 +265,9 @@ class LocalSearch {
   // Highlight the search words provided in the url in the text
   highlightSearchWords (body) {
     const params = new URL(location.href).searchParams.get('highlight')
-    const keywords = params ? params.split(' ') : []
+    const keywords = params ? params.slice(0, 80).split(' ') : []
     if (!keywords.length || !body) return
+    this._processedKeywords = null
     const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null)
     const allNodes = []
     while (walk.nextNode()) {
@@ -272,7 +300,6 @@ window.addEventListener('load', () => {
   const $results = document.getElementById('local-search-results')
   const $pagination = document.getElementById('local-search-pagination')
   const $paginationList = document.querySelector('#local-search-pagination .ais-Pagination-list')
-  const isXml = !path.endsWith('json')
 
   // Pagination variables (only initialize if pagination is enabled)
   let currentPage = 0
@@ -422,12 +449,11 @@ window.addEventListener('load', () => {
 
   const inputEventFunction = () => {
     if (!localSearch.isfetched) return
-    let searchText = $input.value.trim().toLowerCase()
-    isXml && (searchText = searchText.replace(/</g, '&lt;').replace(/>/g, '&gt;'))
+    const searchText = $input.value.trim().toLowerCase()
 
     if (searchText !== '') $loadingStatus.hidden = false
 
-    const keywords = searchText.split(/[-\s]+/)
+    const keywords = searchText.split(/\s+/).map(word => word.slice(0, 80))
     let resultItems = []
 
     if (searchText.length > 0) {
@@ -443,6 +469,8 @@ window.addEventListener('load', () => {
       resultItems.sort((left, right) => {
         if (left.includedCount !== right.includedCount) {
           return right.includedCount - left.includedCount
+        } else if (left.priority !== right.priority) {
+          return right.priority - left.priority
         } else if (left.hitCount !== right.hitCount) {
           return right.hitCount - left.hitCount
         }
@@ -493,11 +521,14 @@ window.addEventListener('load', () => {
     }
   }
 
+  let returnFocus
   const openSearch = () => {
+    if ($searchDialog.style.display === 'block') return
+    returnFocus = document.activeElement
     btf.overflowPaddingR.add()
     btf.animateIn($searchMask, 'to_show 0.5s')
     btf.animateIn($searchDialog, 'titleScale 0.5s')
-    setTimeout(() => { $input.focus() }, 300)
+    if (localSearch.isfetched) $input.focus()
     if (!loadFlag) {
       !localSearch.isfetched && localSearch.fetchData()
       $input.addEventListener('input', debouncedInputEvent)
@@ -512,12 +543,34 @@ window.addEventListener('load', () => {
 
   const closeSearch = () => {
     btf.overflowPaddingR.remove()
-    btf.animateOut($searchDialog, 'search_close .5s')
-    btf.animateOut($searchMask, 'to_hide 0.5s')
+    for (const panel of [$searchDialog, $searchMask]) {
+      panel.style.display = ''
+      panel.style.animation = ''
+    }
+    $input.blur()
+    if (returnFocus && returnFocus !== document.body) returnFocus.focus({ preventScroll: true })
     document.removeEventListener('keydown', handleEscape)
     window.removeEventListener('resize', onResize)
   }
 
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.repeat ||
+        event.target.closest('input,textarea,select,[contenteditable]')) return
+    const shortcut = (event.key === '/' && !event.ctrlKey && !event.metaKey) ||
+      ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')
+    const trigger = event.target.closest('#search-button .search') && ['Enter', ' '].includes(event.key)
+    if (!shortcut && !trigger) return
+    event.preventDefault()
+    openSearch()
+  })
+  $input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && localSearch.isfetched) {
+      event.preventDefault()
+      clearTimeout(searchTimeout)
+      inputEventFunction()
+      $results.querySelector('a')?.click()
+    }
+  })
   const searchClickFn = () => {
     btf.addEventListenerPjax(document.querySelector('#search-button > .search'), 'click', openSearch)
   }
@@ -553,6 +606,8 @@ window.addEventListener('load', () => {
     const $loadDataItem = document.getElementById('loading-database')
     $loadDataItem.nextElementSibling.style.visibility = 'visible'
     $loadDataItem.remove()
+    if ($searchDialog.getClientRects().length) $input.focus()
+    if ($input.value) inputEventFunction()
   })
 
   searchClickFn()
