@@ -132,9 +132,9 @@
     
     <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
     
-    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
-    
     <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
+    
+    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
     
     <category term="coercion" scheme="https://seriotonctf.github.io/tags/coercion/"/>
     
@@ -161,11 +161,11 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
+    <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
+    
     <category term="adcs" scheme="https://seriotonctf.github.io/tags/adcs/"/>
     
     <category term="esc1" scheme="https://seriotonctf.github.io/tags/esc1/"/>
-    
-    <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
     
     <category term="esc15" scheme="https://seriotonctf.github.io/tags/esc15/"/>
     
@@ -196,9 +196,9 @@
     
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
     
-    <category term="coercion" scheme="https://seriotonctf.github.io/tags/coercion/"/>
-    
     <category term="vulnlab" scheme="https://seriotonctf.github.io/tags/vulnlab/"/>
+    
+    <category term="coercion" scheme="https://seriotonctf.github.io/tags/coercion/"/>
     
     <category term="ntlm reflection" scheme="https://seriotonctf.github.io/tags/ntlm-reflection/"/>
     
@@ -260,9 +260,9 @@
     
     <category term="netexec" scheme="https://seriotonctf.github.io/tags/netexec/"/>
     
-    <category term="hackthebox" scheme="https://seriotonctf.github.io/tags/hackthebox/"/>
-    
     <category term="password spraying" scheme="https://seriotonctf.github.io/tags/password-spraying/"/>
+    
+    <category term="hackthebox" scheme="https://seriotonctf.github.io/tags/hackthebox/"/>
     
     <category term="backup operators" scheme="https://seriotonctf.github.io/tags/backup-operators/"/>
     
@@ -359,9 +359,9 @@
     
     <category term="dcsync" scheme="https://seriotonctf.github.io/tags/dcsync/"/>
     
-    <category term="delegation" scheme="https://seriotonctf.github.io/tags/delegation/"/>
-    
     <category term="vulnlab" scheme="https://seriotonctf.github.io/tags/vulnlab/"/>
+    
+    <category term="delegation" scheme="https://seriotonctf.github.io/tags/delegation/"/>
     
     <category term="constrained delegation" scheme="https://seriotonctf.github.io/tags/constrained-delegation/"/>
     
@@ -483,9 +483,9 @@
     
     <category term="windows" scheme="https://seriotonctf.github.io/tags/windows/"/>
     
-    <category term="backup operators" scheme="https://seriotonctf.github.io/tags/backup-operators/"/>
-    
     <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/tags/seimpersonateprivilege/"/>
+    
+    <category term="backup operators" scheme="https://seriotonctf.github.io/tags/backup-operators/"/>
     
     <category term="privilege escalation" scheme="https://seriotonctf.github.io/tags/privilege-escalation/"/>
     
@@ -603,11 +603,11 @@
     
     <category term="adcs" scheme="https://seriotonctf.github.io/tags/adcs/"/>
     
+    <category term="esc1" scheme="https://seriotonctf.github.io/tags/esc1/"/>
+    
     <category term="certipy" scheme="https://seriotonctf.github.io/tags/certipy/"/>
     
     <category term="certificate templates" scheme="https://seriotonctf.github.io/tags/certificate-templates/"/>
-    
-    <category term="esc1" scheme="https://seriotonctf.github.io/tags/esc1/"/>
     
     <category term="esc8" scheme="https://seriotonctf.github.io/tags/esc8/"/>
     
