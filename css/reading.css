@@ -15,52 +15,65 @@
   opacity: .85;
 }
 #aside-content .author-info-description { margin: 4px auto 12px; line-height: 1.55; }
+/* The one accent: #2577b0 is theme_color in _config.butterfly.yml; the text shade is darker in light mode, lighter in dark. */
+:root {
+  --reader-accent: #1f6ca3;
+  --reader-wash: #edf5fb;
+  --reader-button: #2577b0;
+  --reader-button-hover: #1b5a84;
+}
+[data-theme=dark] {
+  --reader-accent: #82c8f5;
+  --reader-wash: #192e3e;
+}
 #article-container.post-content {
   font-size: 16px;
   line-height: 1.75;
-  --reader-accent: #1878a8;
-  --reader-wash: #edf7fc;
-}
-[data-theme=dark] #article-container.post-content {
-  --reader-accent: #82d4ff;
-  --reader-wash: #192e3e;
 }
 #reading-progress {
   position: fixed;
   inset: 0 0 auto;
   height: 3px;
   z-index: 105;
-  background: linear-gradient(90deg,#60b9fb,#83e8e8);
-  box-shadow: 0 0 5px #247ba670;
+  background: linear-gradient(90deg, var(--reader-button), #82c8f5);
+  box-shadow: 0 0 5px #2577b060;
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
 }
 #article-container :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top: 80px; cursor: pointer; }
-#article-container a.headerlink,
-#article-container .copy-section {
+/* One # per heading: shown on hover (always faintly on touch); a click copies the section link. */
+#article-container a.headerlink {
   position: static;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 1.2em;
   min-height: 1.25em;
+  margin-right: 4px;
+  border-radius: 6px;
   color: var(--reader-accent);
   text-decoration: none;
-  opacity: .76;
+  opacity: 0;
+  transition: opacity .15s, background .15s;
 }
-#article-container .copy-section {
-  font-size: 14px;
-  margin-left: 6px;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  vertical-align: middle;
-  cursor: pointer;
-}
-#article-container :is(.copy-section,.headerlink):is(:hover,:focus-visible) {
+#article-container :is(h1,h2,h3,h4,h5,h6):hover a.headerlink { opacity: .7; }
+#article-container a.headerlink:is(:hover,:focus-visible) {
   opacity: 1;
   background: var(--reader-wash);
+}
+/* With a mouse, the # hangs in the left margin so headings line up with the text. */
+@media (hover: hover) and (min-width: 769px) {
+  #article-container a.headerlink {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    margin-right: 4px;
+    transform: translateY(-50%);
+  }
+}
+@media (hover: none), (max-width: 768px) {
+  #article-container a.headerlink { opacity: .45; }
 }
 .link-status:not(:empty) {
   position: fixed;
@@ -70,7 +83,7 @@
   padding: 9px 18px;
   color: white;
   border-radius: 22px;
-  background: #193549;
+  background: #1b3a52;
   z-index: 110;
 }
 #article-container .next-reads {
@@ -90,42 +103,22 @@
   padding: 11px 16px;
   border-radius: 9px;
 }
-#article-container figure.highlight table, #article-container pre {
-  scrollbar-color: #649dc9 #1e2b3e;
-  scrollbar-width: auto;
+/* Code scrollbars stay visible, so readers can see a command goes on. Chrome and Safari
+   keep a styled ::-webkit-scrollbar on screen; the standard properties would turn it back
+   into a macOS overlay that hides, so only Firefox (no ::-webkit-scrollbar) gets them. */
+@supports not selector(::-webkit-scrollbar) {
+  #article-container figure.highlight table, #article-container pre {
+    scrollbar-color: #4f86b3 transparent;
+    scrollbar-width: thin;
+  }
 }
 #article-container :is(figure.highlight table, pre)::-webkit-scrollbar { height: 9px; width: 9px; }
-#article-container :is(figure.highlight table, pre)::-webkit-scrollbar-thumb { border-radius: 12px; background: #649dc9; }
-#article-container :is(figure.highlight table, pre)::-webkit-scrollbar-track { background: #1e2b3e; }
-#rightside #go-up {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: #246392;
-  box-shadow: 0 3px 10px #10263d30;
-}
-#go-up img { display: block; margin: auto; pointer-events: none; }
-#rightside #go-up:hover { background: #174d78; }
+#article-container :is(figure.highlight table, pre)::-webkit-scrollbar-thumb { border-radius: 12px; background: #4f86b3; }
+#article-container :is(figure.highlight table, pre)::-webkit-scrollbar-track { background: rgba(127, 127, 127, .12); border-radius: 12px; }
 #rightside #rightside-config { margin-left: auto; }
 .read-time { white-space: nowrap; }
 .article-meta-wrap .read-time, .article-sort-item-time .read-time { margin-left: 12px; }
 .article-meta-wrap .read-time { display: inline-block; }
-.revision-badge, .cheatsheets a strong .revision-badge {
-  display: inline-block;
-  padding: 2px 7px;
-  margin-left: 9px;
-  border-radius: 6px;
-  background: #d7f5ed;
-  color: #126153;
-  font: 600 12px/1.4 Iosevka, monospace;
-  text-shadow: none;
-  vertical-align: middle;
-  opacity: 1;
-}
-[data-theme=dark] .revision-badge, [data-theme=dark] .cheatsheets a strong .revision-badge {
-  background: #16423c;
-  color: #a8f2dd;
-}
 #local-search .search-section { color: var(--font-color); font-size: .94em; }
 #local-search mark.search-keyword, #article-container mark.search-keyword {
   color: #112f48;
@@ -157,7 +150,7 @@
     padding: 0 13px;
     border-radius: 22px;
     color: #fff;
-    background: #1b5a84;
+    background: var(--reader-button);
     box-shadow: 0 3px 15px #06163340;
     font-size: 14px;
   }
@@ -208,7 +201,6 @@
   #page-header.full_page { height: 300px; }
   #page-header.full_page #site-info { top: 35%; }
   #article-container.post-content { line-height: 1.68; overflow-wrap: anywhere; }
-  #article-container .copy-section { width: 32px; height: 32px; }
   #article-container .next-reads { padding-bottom: 34px; }
 }
 @media (max-width:370px) {

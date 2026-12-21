@@ -183,3 +183,121 @@ figure.highlight .var { color: var(--cmd-var); }
 #recent-posts .recent-post-item img.post-bg[src$="/sugarcrash-kenolab.png"] {
   object-fit: contain;
 }
+
+/* ------------------------------------------------------------------ */
+/* Code blocks                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Moved from the inline <style> in _config.butterfly.yml: no line-number
+   pseudo elements, a readable copy notice, and on a terminal block the
+   copy button takes only the commands (see scripts/code-blocks.js). */
+.container figure.highlight .line::before { content: none !important; display: none !important; }
+.copy-notice { color: #f0f0f0; }
+figure.highlight.terminal.copy-true .line.out,
+figure.highlight.terminal.copy-true .prompt { display: none; }
+
+/* Dark mode: a bluish block with a hairline edge, so it stands apart from the card. */
+[data-theme="dark"] {
+  --hl-bg: #171b24;
+  --hltools-bg: #1b202a;
+  --hlnumber-bg: #171b24;
+  --hlexpand-bg: linear-gradient(180deg, rgba(23, 27, 36, .6), rgba(23, 27, 36, .95));
+}
+#article-container figure.highlight {
+  border: 1px solid transparent;
+}
+[data-theme="dark"] #article-container figure.highlight {
+  border-color: rgba(255, 255, 255, .07);
+}
+
+/* Toolbar: copy always on the right, a quiet language label for real code only. */
+#article-container .highlight-tools .copy-button { margin-left: auto; }
+#article-container .highlight-tools .code-lang {
+  font-size: .85em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  opacity: .7;
+}
+#article-container figure.highlight:is(.bash, .sh, .shell, .zsh, .console, .shell-session, .shellsession,
+  .powershell, .ps1, .pwsh, .cmd, .bat, .dos, .plaintext, .plain, .text, .txt, .terminal, .commands) .code-lang {
+  visibility: hidden;
+}
+
+/* Short blocks (3 lines or fewer): no toolbar row, a copy button floats in the corner. */
+#article-container figure.highlight.short .highlight-tools {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  height: 100%;
+  max-height: 44px;
+  padding: 0 4px;
+  background: transparent;
+}
+#article-container figure.highlight.short .highlight-tools :is(.expand, .code-lang) { display: none; }
+#article-container figure.highlight.short .code pre { padding-right: 44px; }
+#article-container figure.highlight.short .copy-button {
+  border-radius: 6px;
+  opacity: .45;
+  transition: opacity .2s, background .2s;
+}
+#article-container figure.highlight.short:is(:hover, :focus-within) .copy-button { opacity: 1; }
+#article-container figure.highlight.short .copy-button:hover { background: rgba(255, 255, 255, .08); }
+@media (hover: none) {
+  #article-container figure.highlight.short .copy-button { opacity: .8; }
+}
+
+/* Lines that run off the right edge get a soft fade while there is more to scroll (js/reading.js). */
+#article-container figure.highlight.more-right::after {
+  content: "";
+  position: absolute;
+  top: 2.15em;
+  right: 0;
+  bottom: 10px; /* stays above the scrollbar */
+  width: 48px;
+  background: linear-gradient(90deg, transparent, var(--hl-bg));
+  pointer-events: none;
+  border-radius: 0 6px 6px 0;
+}
+#article-container figure.highlight.short.more-right::after {
+  top: 0;
+  right: 40px;
+  width: 36px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reading                                                             */
+/* ------------------------------------------------------------------ */
+
+/* Links: a thin underline, so they are not told apart by color alone. */
+#article-container :is(p, li, td, th, blockquote) a:not(.headerlink):not(:has(img)) {
+  color: var(--reader-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color .2s;
+}
+#article-container :is(p, li, td, th, blockquote) a:not(.headerlink):not(:has(img)):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* Anchor jumps glide, unless the reader asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Phones: the floating buttons step aside while scrolling down, back on scroll up. */
+@media (max-width: 900px) {
+  #rightside #rightside-config-show > :not(#mobile-toc-button) {
+    transition: opacity .2s, transform .2s;
+  }
+  body:has(#page-header.nav-fixed:not(.nav-visible)) #rightside #rightside-config-show > :not(#mobile-toc-button) {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none !important;
+  }
+}
+
+/* Blocks that scroll sideways: room between the last line and the scrollbar under it. */
+#article-container figure.highlight.scrolls .code pre { padding-bottom: 14px; }

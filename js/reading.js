@@ -45,17 +45,34 @@
     parent.addEventListener('mouseleave', () => open(false))
   }
   if (!article) return
+
+  // Code lines that run off the right edge: fade the edge while there is more to scroll.
+  for (const table of article.querySelectorAll('figure.highlight > table')) {
+    const figure = table.parentElement
+    const check = () => {
+      figure.classList.toggle('scrolls', table.scrollWidth > table.clientWidth + 2)
+      figure.classList.toggle('more-right', table.scrollLeft + table.clientWidth < table.scrollWidth - 2)
+    }
+    check()
+    table.addEventListener('scroll', check, { passive: true })
+    new ResizeObserver(check).observe(table)
+  }
+
+  // Progress bar: at most one layout read per frame.
   const bar = document.getElementById('reading-progress')
+  let frame = 0
   const draw = () => {
+    frame = 0
     const bounds = article.getBoundingClientRect()
     const start = 70
     const distance = Math.max(1, bounds.height - innerHeight + start)
     bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (start - bounds.top) / distance)) + ')'
   }
+  const schedule = () => { frame ||= requestAnimationFrame(draw) }
   draw()
-  addEventListener('scroll', draw, { passive: true })
-  addEventListener('resize', draw)
-  new ResizeObserver(draw).observe(article)
+  addEventListener('scroll', schedule, { passive: true })
+  addEventListener('resize', schedule)
+  new ResizeObserver(schedule).observe(article)
 
   const status = document.createElement('div')
   status.className = 'link-status'
@@ -68,15 +85,11 @@
     if (!anchor.parentNode) heading.prepend(anchor)
     anchor.className = 'headerlink'
     anchor.href = '#' + encodeURIComponent(heading.id)
-    anchor.title = 'Jump to ' + label
+    anchor.title = 'Copy link to ' + label
     anchor.setAttribute('aria-label', anchor.title)
     anchor.textContent = '#'
-    const copy = document.createElement('button')
-    copy.className = 'copy-section'
-    copy.title = 'Copy link to ' + label
-    copy.setAttribute('aria-label', copy.title)
-    copy.innerHTML = '<i class="fas fa-link" aria-hidden="true"></i>'
-    copy.addEventListener('click', async () => {
+    // The # jumps to the section and copies its link.
+    anchor.addEventListener('click', async () => {
       const url = new URL(location.pathname, location.origin)
       url.hash = anchor.hash
       try {
@@ -84,13 +97,11 @@
         status.textContent = 'Section link copied'
         clearTimeout(timeout)
         timeout = setTimeout(() => { status.textContent = '' }, 1800)
-      } catch {
-        window.prompt('Copy this section link', url.href)
-      }
+      } catch {}
     })
-    heading.append(copy)
+    // Clicking the heading text only jumps.
     heading.addEventListener('click', event => {
-      if (!event.target.closest('a,button') && !window.getSelection().toString()) anchor.click()
+      if (!event.target.closest('a,button') && !window.getSelection().toString()) location.hash = anchor.hash
     })
   }
 })()
