@@ -301,3 +301,9 @@ figure.highlight.terminal.copy-true .prompt { display: none; }
 
 /* Blocks that scroll sideways: room between the last line and the scrollbar under it. */
 #article-container figure.highlight.scrolls .code pre { padding-bottom: 14px; }
+
+/* Dark mode: keep images exactly as they are. Butterfly dims them with
+   brightness(.88) contrast(.95), which greys out white screenshots. */
+[data-theme="dark"] img:not(.cover) {
+  filter: none;
+}
