@@ -126,13 +126,13 @@
     
     <category term="dpapi" scheme="https://seriotonctf.github.io/tags/dpapi/"/>
     
+    <category term="kerberoasting" scheme="https://seriotonctf.github.io/tags/kerberoasting/"/>
+    
     <category term="kenolab" scheme="https://seriotonctf.github.io/tags/kenolab/"/>
     
     <category term="sql injection" scheme="https://seriotonctf.github.io/tags/sql-injection/"/>
     
     <category term="as-rep roasting" scheme="https://seriotonctf.github.io/tags/as-rep-roasting/"/>
-    
-    <category term="kerberoasting" scheme="https://seriotonctf.github.io/tags/kerberoasting/"/>
     
   </entry>
   
