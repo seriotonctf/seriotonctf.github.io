@@ -1,6 +1,21 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Page Not Found | serioton</title><meta name="author" content="serioton"><meta name="copyright" content="serioton"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Active Directory cheat sheets and CTF writeups.">
+<!DOCTYPE html>
+<html lang="en" data-appearance="auto" data-view="list">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found · serioton</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="robots" content="noindex">
+  <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
+  
+  <link rel="icon" href="/img/cat-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="serioton" href="/atom.xml">
+  
+  <meta name="description" content="Active Directory cheat sheets and CTF writeups.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="serioton">
+<meta property="og:title" content="Page not found">
 <meta property="og:url" content="https://seriotonctf.github.io/404.html">
 <meta property="og:site_name" content="serioton">
 <meta property="og:description" content="Active Directory cheat sheets and CTF writeups.">
@@ -8,208 +23,235 @@
 <meta property="og:image" content="https://seriotonctf.github.io/img/cat.webp">
 <meta property="article:author" content="serioton">
 <meta property="article:tag" content="ctf,writeups,vulnlab,hackthebox,htb,thm,cheatsheet">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://seriotonctf.github.io/img/cat.webp"><link rel="shortcut icon" href="/img/iconcat.png"><link rel="canonical" href="https://seriotonctf.github.io/404.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css"></noscript><link rel="stylesheet" href="/vendor/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        try {
-          const data = { value }
-
-          if (ttl != null) {
-            data.expiry = Date.now() + ttl * 86400000
-          }
-
-          localStorage.setItem(key, JSON.stringify(data))
-        } catch (e) {
-          console.error(e)
-        }
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
-
-        try {
-          const data = JSON.parse(itemStr)
-
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
-          }
-
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
-        }
-      }
-    }
-
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://seriotonctf.github.io/img/cat.webp">
   
+
+
+
+  <script>
+    (function () {
+      var d = document.documentElement, s = null;
+      d.classList.add('js');
+      try { s = localStorage.getItem('morpho-appearance'); } catch (e) {}
+      var a = s || d.getAttribute('data-appearance');
+      var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      var v = null;
+      try { v = localStorage.getItem('morpho-view'); } catch (e) {}
+      if (v === 'grid' || v === 'list') d.setAttribute('data-view', v);
+      d.setAttribute('data-appearance', a);
+      d.setAttribute('data-theme', dark ? 'dark' : 'light');
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
       
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#ffffff')
-        }
-      }
+    })();
+  </script>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
+  
+<link rel="stylesheet" href="/css/morpho.css">
 
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
+  <style>
+    :root { --accent: #2547d0; }
+    [data-theme="dark"] { --accent: #7d95ff; }
     
-          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
-          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+    @view-transition { navigation: auto; }
+  </style>
+  <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
+  
 
-          if (theme === undefined) {
-            if (mediaQueryLight.matches) activateLightMode()
-            else if (mediaQueryDark.matches) activateDarkMode()
-            else {
-              const hour = new Date().getHours()
-              const start = 6
-              const end = 18
-              const isNight =
-                start < end
-                    ? hour < start || hour >= end
-                    : hour >= start || hour < end
-              isNight ? activateDarkMode() : activateLightMode()
-            }
-            mediaQueryDark.addEventListener('change', e => {
-              if (saveToLocal.get('theme') === undefined) {
-                e.matches ? activateDarkMode() : activateLightMode()
-              }
-            })
-          } else {
-            theme === 'light' ? activateLightMode() : activateDarkMode()
-          }
+
+
+
+<meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
+
+<body class="is-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="serioton">
+      
+<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+  <defs>
+    <linearGradient id="wing-sheen-h" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--sheen-a)"/>
+      <stop offset=".55" stop-color="var(--sheen-b)"/>
+      <stop offset="1" stop-color="var(--sheen-c)"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#wing-sheen-h)">
+    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
+    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
+    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
+    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
+  </g>
+  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
+</svg>
+
+      <span class="brand-name">serioton</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary" data-nav>
+      <ul>
         
+          <li><a href="/">Home</a></li>
+        
+          <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
+        
+          <li><a href="/archives/">Archives</a></li>
+        
+          <li><a href="/tags/">Tags</a></li>
+        
+          <li><a href="/categories/">Categories</a></li>
+        
+          <li><a href="/about/">About</a></li>
+        
+      </ul>
+    </nav>
+    <div class="header-actions">
       
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
+      <button class="search-trigger" type="button" data-search-open>
+        <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+        <span class="search-trigger-label">Search</span>
+        <kbd class="search-trigger-kbd" data-mod-key aria-hidden="true">Ctrl K</kbd>
+      </button>
+      
+      <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
+              data-label-light="Switch to light" data-label-dark="Switch to dark"
+              aria-label="Color scheme">
+        <span class="ap ap-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span>
+        <span class="ap ap-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"
+              data-label-open="Open menu" data-label-close="Close menu">
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" data-progress aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="main" tabindex="-1">
     
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
+    <section class="lost">
   
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: 'Copy Successful',
-    error: 'Copy Failed',
-    noSupport: 'Browser Not Supported'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: 'Just now',
-    min: 'minutes ago',
-    hour: 'hours ago',
-    day: 'days ago',
-    month: 'months ago'
-  },
-  copyright: undefined,
-  lightbox: 'fancybox',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
-    buttonText: 'Load More'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: true
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'Page Not Found',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: '404'
-}</script><script>(function(){var p=location.pathname;if(p.indexOf('/mochi/')===0){try{localStorage.removeItem('blog-theme')}catch(e){}location.replace(p.slice(6)+location.search+location.hash)}})()</script><link rel="preload" as="font" type="font/woff2" href="/fonts/iosevka/iosevka-latin-400-normal.woff2" crossorigin><style>@font-face { font-family: Iosevka; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/iosevka/iosevka-latin-400-normal.woff2') format('woff2'); } @font-face { font-family: Iosevka; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/iosevka/iosevka-latin-700-normal.woff2') format('woff2'); } @font-face { font-family: Iosevka; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/iosevka/iosevka-latin-400-italic.woff2') format('woff2'); } @font-face { font-family: Iosevka; font-style: italic; font-weight: 700; font-display: swap; src: url('/fonts/iosevka/iosevka-latin-700-italic.woff2') format('woff2'); } body, button, input, select, textarea, code, pre, kbd, samp { font-family: Iosevka, monospace; }</style><link rel="preload" as="image" href="/img/site-header.webp" fetchpriority="high"><script defer src="/js/reading.js"></script><link rel="stylesheet" href="/css/polish.css"><link rel="stylesheet" href="/css/reading.css"><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="serioton" type="application/atom+xml">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/site-header.webp);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/cat.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">28</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">84</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/categories/cheatsheet/"><i class="fa-fw fas fa-book"></i><span> Cheatsheets</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-compass"></i><span> Browse</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="page type-404" id="body-wrap"><header class="not-top-img fixed" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/cat.webp" alt="Logo" loading='lazy'><span class="site-name">serioton</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" aria-label="Search articles" aria-keyshortcuts="/ Control+k Meta+k"><i class="fas fa-search fa-fw"></i><span> Search</span><kbd>/</kbd></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/categories/cheatsheet/"><i class="fa-fw fas fa-book"></i><span> Cheatsheets</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-compass"></i><span> Browse</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><h1 class="title-seo">serioton</h1></header><main class="layout hide-aside" id="content-inner"><div class="nc" id="page"><div class="error-content"><div class="error-img"><img src="/img/404-cat.svg" alt="Page not found" loading='lazy'></div><div class="error-info"><h1 class="error_title">404</h1><div class="error_subtitle">The cat knocked this page off the table.</div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2023 - 2026 By serioton</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 6.3.0</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div><div class="footer_custom_text">ฅ^•ﻌ•^ฅ</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script defer src="/js/utils.js?v=5.7.2"></script><script defer src="/js/main.js?v=5.7.2"></script><script defer src="/vendor/fancybox/fancybox.umd.min.js"></script><script src="/vendor/instantpage/instantpage.min.js" type="module"></script><div class="js-pjax"></div><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button" aria-label="Close search"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input aria-label="Search articles and sections" maxlength="80" placeholder="Search articles and sections…" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script defer src="/js/search/local-search.js?v=5.7.2"></script></div></div></body></html>
+  <svg class="lost-art" viewBox="0 0 640 330" role="img" aria-label="404">
+    <defs>
+      <linearGradient id="lost-sheen" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="600" y2="300">
+        <stop offset="0" stop-color="var(--sheen-a)"/><stop offset=".5" stop-color="var(--sheen-b)"/><stop offset="1" stop-color="var(--sheen-c)"/>
+      </linearGradient>
+      <clipPath id="lost-hole"><ellipse cx="320" cy="186" rx="82" ry="98"/><rect x="200" y="0" width="240" height="186"/></clipPath>
+    </defs>
+
+    <g fill="none" stroke="url(#lost-sheen)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M148 80L48 224H192M148 150V292"/>
+      <path d="M548 80L448 224H592M548 150V292"/>
+    </g>
+
+    <g class="lost-tail">
+      <rect x="335" y="265" width="110" height="85" fill-opacity="0"/>
+      <path d="M356 288Q392 296 398 318Q402 334 418 326" fill="none" stroke="#111822" stroke-width="19" stroke-linecap="round"/>
+      <path d="M356 288Q392 296 398 318Q402 334 418 326" fill="none" stroke="#f7f0df" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    <ellipse class="lost-hollow" cx="320" cy="186" rx="82" ry="98"/>
+    <g clip-path="url(#lost-hole)">
+      <path d="M250 300Q246 214 320 206Q394 214 390 300Z" fill="#f7f0df" stroke="#111822" stroke-width="5"/>
+      <g class="lost-head">
+        <rect x="225" y="50" width="190" height="180" fill-opacity="0"/>
+        <path d="M253 176Q241 141 249 75L288 103Q320 94 352 103L391 75Q399 141 387 176Q360 212 320 210Q280 212 253 176Z" fill="#f7f0df" stroke="#111822" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M262 99L281 116L258 128ZM378 99L359 116L382 128Z" fill="#e99fa8"/>
+        <g class="lost-eyes"><ellipse cx="293" cy="152" rx="6" ry="10" fill="#111822"/><ellipse cx="347" cy="152" rx="6" ry="10" fill="#111822"/><circle cx="295" cy="148" r="2.2" fill="#fff"/><circle cx="349" cy="148" r="2.2" fill="#fff"/></g>
+        <path d="M314 168H326L320 175Z" fill="#111822"/>
+        <path d="M320 175Q311 186 304 177M320 175Q329 186 336 177" fill="none" stroke="#111822" stroke-width="3" stroke-linecap="round"/>
+        <path d="M250 163L274 167M253 178L275 175M390 163L366 167M387 178L365 175" stroke="#111822" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+    <ellipse cx="320" cy="186" rx="82" ry="98" fill="none" stroke="url(#lost-sheen)" stroke-width="42" pathLength="100" stroke-dasharray="66 34" stroke-dashoffset="9" stroke-linecap="round"/>
+    <g fill="#f7f0df" stroke="#111822" stroke-width="5">
+      <path d="M262 246Q262 228 280 228Q298 228 298 246V262Q280 272 262 262Z"/>
+      <path d="M274 252V263M286 252V263" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="lost-paw">
+      <rect x="340" y="130" width="100" height="135" fill-opacity="0"/>
+      <path d="M368 236Q400 206 412 160" fill="none" stroke="#111822" stroke-width="34" stroke-linecap="round"/>
+      <path d="M368 236Q400 206 412 160" fill="none" stroke="#f7f0df" stroke-width="25" stroke-linecap="round"/>
+      <path d="M405 153V146M415 154L418 147" stroke="#111822" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g class="lost-fly"><g transform="translate(424 40) rotate(16) scale(2.1)">
+      <g class="wing wing-l" fill="url(#lost-wing)"><path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/><path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/></g>
+      <g class="wing wing-r" fill="url(#lost-wing)"><path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/><path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/></g>
+      <rect x="15.35" y="10.5" width="1.3" height="13" rx=".65" fill="var(--ink)"/>
+      <path d="M15.8 11Q14.6 7.6 12.6 6.8M16.2 11Q17.4 7.6 19.4 6.8" fill="none" stroke="var(--ink)" stroke-width=".7" stroke-linecap="round"/>
+    </g></g>
+    <defs><linearGradient id="lost-wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f86ff"/><stop offset="1" stop-color="#22c3d3"/></linearGradient></defs>
+  </svg>
+
+  <h1 class="page-title">This page flew off.</h1>
+  <p class="page-lede">The cat nearly had it. The link may be old, or the post was moved. Search for it, or start from the home page.</p>
+  <div class="hero-links">
+    <a class="btn btn-solid" href="/">Go to the home page</a>
+    <button type="button" class="btn" data-search-open><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg> Search</button>
+  </div>
+</section>
+
+  </main>
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      
+<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+  <defs>
+    <linearGradient id="wing-sheen-f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--sheen-a)"/>
+      <stop offset=".55" stop-color="var(--sheen-b)"/>
+      <stop offset="1" stop-color="var(--sheen-c)"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#wing-sheen-f)">
+    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
+    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
+    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
+    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
+  </g>
+  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
+</svg>
+
+      <p>&copy; 2023–2026 serioton</p>
+    </div>
+    
+  </div>
+</footer>
+<button class="to-top" type="button" data-to-top aria-label="Back to top">
+  <svg class="to-top-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="to-top-fill" cx="20" cy="20" r="18" data-top-ring/></svg>
+  <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
+</button>
+
+  <div class="search" data-search hidden
+     data-index="/search.json"
+     data-empty="Type to search. Try a title, a tag, or a phrase from a post." data-none="No posts match “{q}”. Check the spelling or try a shorter phrase."
+     data-loading="Loading the index…" data-error="The search index could not be loaded.">
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-field">
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+      <input type="search" role="combobox" aria-expanded="true" aria-label="Search" placeholder="Search posts, tags and pages" autocomplete="off" spellcheck="false"
+             aria-controls="search-results" aria-autocomplete="list" data-search-input>
+      <button type="button" class="search-esc" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" data-search-results>
+      <p class="search-hint">Type to search. Try a title, a tag, or a phrase from a post.</p>
+    </div>
+    <div class="search-foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</div>
+
+  
+<script src="/js/morpho.js" defer></script>
+
+
+
+</body>
+</html>

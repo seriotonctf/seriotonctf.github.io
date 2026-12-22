@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1.1"><stop offset="0" stop-color="#5d7cff"/><stop offset="1" stop-color="#2547d0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="1" cy=".1" r="1"><stop offset="0" stop-color="#2fd0d8"/><stop offset="1" stop-color="#0e9fae" stop-opacity="0"/></radialGradient>
+    <radialGradient id="c" cx=".6" cy="1.1" r="1"><stop offset="0" stop-color="#8f63ff"/><stop offset="1" stop-color="#7a4fe0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="120" height="120" fill="#1b2a6b"/>
+  <rect width="120" height="120" fill="url(#a)"/>
+  <rect width="120" height="120" fill="url(#b)"/>
+  <rect width="120" height="120" fill="url(#c)"/>
+  <g fill="#fff" fill-opacity=".92" transform="translate(28 28)">
+    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z" transform="scale(2)"/>
+    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z" transform="scale(2)"/>
+    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z" transform="scale(2)"/>
+    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z" transform="scale(2)"/>
+  </g>
+</svg>

@@ -1,123 +1,119 @@
 
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="4; url=https://seriotonctf.github.io/RBCD-Notes/">
+<title>This page moved · serioton</title>
 <link rel="canonical" href="https://seriotonctf.github.io/RBCD-Notes/">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/img/iconcat.png">
-<title>This page moved</title>
+<meta http-equiv="refresh" content="4; url=https://seriotonctf.github.io/RBCD-Notes/">
+<meta name="theme-color" content="#f4f6fa">
+<link rel="icon" href="/img/cat-icon.png">
+<script>
+  (function () {
+    var d = document.documentElement, a = null;
+    try { a = localStorage.getItem('morpho-appearance'); } catch (e) {}
+    a = a || 'auto';
+    if (a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      d.setAttribute('data-theme', 'dark');
+      document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
+    }
+  })();
+</script>
 <style>
-  :root {
-    --night: #1b1d2a;
-    --cat: #ece6da;
-    --star: #f5d98a;
-    --nose: #e58aa5;
-    --dim: #8b8fa8;
-    --walk: 2.8s;
-  }
+  :root { --bg: #f4f6fa; --ink: #0f1629; --muted: #5d6880; --line: #cdd5e3; --a: #2547d0; --b: #0e9fae; --c: #7a4fe0; --accent: #2547d0; --walk: 1.7s; }
+  [data-theme="dark"] { --bg: #0a0e18; --ink: #e8ecf5; --muted: #8f99ae; --line: #2a3553; --a: #6f8cff; --b: #3fd3dc; --c: #ad8cff; --accent: #7d95ff; color-scheme: dark; }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
   body {
-    background: var(--night);
-    color: var(--cat);
-    font: 15px/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    display: grid;
-    place-items: center;
-    padding: 24px;
+    position: relative; margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.55 "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  main { width: min(340px, 100%); text-align: center; }
-
-  .stars span {
-    position: fixed; width: 3px; height: 3px; border-radius: 50%;
-    background: var(--star); opacity: .7;
-    animation: twinkle 3s ease-in-out infinite;
+  /* The same wing scales as the rest of the site, fading from the top right */
+  body::before {
+    --s: 28px; --k: radial-gradient(circle at 50% 100%, transparent 54%, #000 56%, #000 62%, transparent 64%);
+    --f: radial-gradient(ellipse 80% 70% at 85% 0%, #000, rgb(0 0 0 / .5) 40%, transparent 75%);
+    content: ""; position: absolute; inset: 0; opacity: .42;
+    background: linear-gradient(130deg, var(--a), var(--b) 45%, var(--c) 80%, var(--a));
+    -webkit-mask: var(--f), var(--k) 0 0 / var(--s) calc(var(--s) * .55), var(--k) calc(var(--s) / 2) calc(var(--s) * .275) / var(--s) calc(var(--s) * .55);
+    -webkit-mask-composite: source-in, source-over;
+    mask: var(--f), var(--k) 0 0 / var(--s) calc(var(--s) * .55), var(--k) calc(var(--s) / 2) calc(var(--s) * .275) / var(--s) calc(var(--s) * .55);
+    mask-composite: intersect, add;
   }
-  .stars span:nth-child(1) { top: 14%; left: 18%; }
-  .stars span:nth-child(2) { top: 22%; left: 78%; animation-delay: 1s; }
-  .stars span:nth-child(3) { top: 70%; left: 10%; animation-delay: 2s; }
-  .stars span:nth-child(4) { top: 82%; left: 86%; animation-delay: .5s; }
-  .stars span:nth-child(5) { top: 9%;  left: 55%; animation-delay: 1.5s; }
+  main { position: relative; width: min(440px, 100%); text-align: center; }
+  h1 { margin: 34px 0 6px; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; font-weight: 740; font-variation-settings: "wdth" 82; letter-spacing: -.03em; }
+  p { margin: 0; color: var(--muted); }
+  a { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-  .track { position: relative; height: 70px; margin-bottom: 28px; }
-  .track::before, .track::after {
-    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 1px;
-  }
-  .track::before { right: 0; background: #2c2f44; }
-  .track::after {
-    width: 0; background: var(--star);
-    animation: fill var(--walk) linear forwards;
-  }
-  .cat {
-    position: absolute; bottom: 2px; left: 0; width: 84px; height: 52px;
-    animation: walk var(--walk) linear forwards;
-  }
-  .cat .body { animation: bob .35s ease-in-out infinite alternate; }
-  .cat .tail { transform-origin: 12px 20px; animation: tail .7s ease-in-out infinite alternate; }
-  .cat .leg { transform-box: fill-box; transform-origin: top center; animation: step .35s ease-in-out infinite alternate; }
-  .cat .leg.b { animation-direction: alternate-reverse; }
-  .cat.sit .leg, .cat.sit .body { animation: none; }
-
-  h1 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
-  p { margin: 0; color: var(--dim); }
-  a { display: block; color: var(--star); text-decoration: none; overflow-wrap: anywhere; }
-  a:hover, a:focus-visible { text-decoration: underline; }
-
-  @keyframes walk { to { left: calc(100% - 84px); } }
-  @keyframes fill { to { width: calc(100% - 42px); } }
-  @keyframes bob { to { transform: translateY(-1px); } }
-  @keyframes tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
-  @keyframes step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
-  @keyframes twinkle { 50% { opacity: .15; } }
-
+  .path { position: relative; height: 104px; }
+  .path::before, .path::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; border-radius: 3px; background: var(--line); }
+  .path::after { background: linear-gradient(90deg, var(--a), var(--b), var(--c)); transform: scaleX(0); transform-origin: 0 50%; animation: fill var(--walk) linear forwards; }
+  .run { position: absolute; inset: 0; animation: run var(--walk) linear forwards; }
+  .cat { position: absolute; left: 0; bottom: 1px; width: 124px; height: 86px; overflow: visible; }
+  .fly { position: absolute; left: 122px; bottom: 58px; width: 34px; height: 34px; overflow: visible; animation: hover .9s ease-in-out infinite alternate; }
+  .leg { transform-box: fill-box; transform-origin: 50% 0; animation: step .2s ease-in-out infinite alternate; }
+  .leg.b { animation-direction: alternate-reverse; }
+  .bob { animation: bob .2s ease-in-out infinite alternate; }
+  .tail { transform-origin: 24px 52px; animation: tail .45s ease-in-out infinite alternate; }
+  .wing { transform-origin: 16px 16px; animation: flap .16s ease-in-out infinite alternate; }
+  .there .leg, .there .bob { animation: none; }
+  @keyframes run { to { transform: translateX(calc(100% - 158px)); } }
+  @keyframes fill { to { transform: scaleX(1); } }
+  @keyframes step { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+  @keyframes bob { to { transform: translateY(-2.5px); } }
+  @keyframes tail { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
+  @keyframes hover { from { transform: translateY(5px) rotate(8deg); } to { transform: translateY(-9px) rotate(-4deg); } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
-    .cat { left: calc(100% - 84px); }
-    .track::after { width: calc(100% - 42px); }
+    .run { transform: translateX(calc(50% - 79px)); }
+    .path::after { transform: none; }
   }
 </style>
 <meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="serioton" type="application/atom+xml">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 <body>
-<div class="stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <main>
-  <div class="track" aria-hidden="true">
-    <svg class="cat" viewBox="0 0 64 40">
-      <path class="tail" d="M12 20C4 18 3 9 8 4" fill="none" style="stroke:var(--cat)" stroke-width="4" stroke-linecap="round"/>
-      <g style="stroke:var(--cat)" stroke-width="3.5" stroke-linecap="round">
-        <line class="leg b" x1="17" y1="27" x2="17" y2="37"/>
-        <line class="leg" x1="21" y1="27" x2="21" y2="37"/>
-        <line class="leg" x1="35" y1="27" x2="35" y2="37"/>
-        <line class="leg b" x1="39" y1="27" x2="39" y2="37"/>
-      </g>
-      <g class="body" style="fill:var(--cat)">
-        <ellipse cx="28" cy="22" rx="16" ry="8.5"/>
-        <circle cx="46" cy="15" r="8"/>
-        <path d="M40 10l1-8 5 6ZM48 8l4-6 1 8Z"/>
-        <circle cx="49.5" cy="13.5" r="1.3" style="fill:var(--night)"/>
-        <circle cx="53.6" cy="16.2" r="1.1" style="fill:var(--nose)"/>
-      </g>
-    </svg>
+  <div class="path" aria-hidden="true">
+    <div class="run">
+      <svg class="cat" viewBox="0 0 124 86">
+        <g fill="none" stroke-linecap="round">
+          <g class="tail"><path d="M24 50Q6 44 9 26Q11 14 20 12" stroke="#111822" stroke-width="13"/><path d="M24 50Q6 44 9 26Q11 14 20 12" stroke="#f7f0df" stroke-width="7.5"/></g>
+          <g class="leg b"><path d="M37 58V79" stroke="#111822" stroke-width="13"/><path d="M37 58V79" stroke="#e2d8c0" stroke-width="7.5"/></g>
+          <g class="leg"><path d="M70 58V79" stroke="#111822" stroke-width="13"/><path d="M70 58V79" stroke="#e2d8c0" stroke-width="7.5"/></g>
+        </g>
+        <g class="bob"><rect x="20" y="36" width="66" height="33" rx="16.5" fill="#f7f0df" stroke="#111822" stroke-width="3"/></g>
+        <g fill="none" stroke-linecap="round">
+          <g class="leg"><path d="M31 60V80" stroke="#111822" stroke-width="13"/><path d="M31 57V80" stroke="#f7f0df" stroke-width="7.5"/></g>
+          <g class="leg b"><path d="M77 60V80" stroke="#111822" stroke-width="13"/><path d="M77 57V80" stroke="#f7f0df" stroke-width="7.5"/></g>
+        </g>
+        <g class="bob"><g transform="translate(90 34) scale(.5)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-50 15Q-60 -13 -53 -62L-24 -41Q0 -48 24 -41L53 -62Q60 -13 50 15Q30 42 0 40Q-30 42 -50 15" fill="#f7f0df" stroke="#111822" stroke-width="6"/>
+          <path d="M-44 -44L-29 -31L-46 -22ZM44 -44L29 -31L46 -22Z" fill="#e99fa8"/>
+          <ellipse cx="-13" cy="-7" rx="4.6" ry="7.6" fill="#111822"/><ellipse cx="28" cy="-7" rx="4.6" ry="7.6" fill="#111822"/>
+          <path d="M4 6H12L8 11Z" fill="#111822"/><path d="M8 11Q1 20 -4 13M8 11Q15 20 20 13" fill="none" stroke="#111822" stroke-width="3"/>
+        </g></g>
+      </svg>
+      <svg class="fly" viewBox="0 0 32 32">
+        <defs><linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f86ff"/><stop offset="1" stop-color="#22c3d3"/></linearGradient></defs>
+        <g class="wing" fill="url(#w)"><path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9zM16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9zM15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9zM16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/></g>
+        <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
+      </svg>
+    </div>
   </div>
   <h1>This page moved</h1>
-  <p>Taking you to <a id="go" href="https://seriotonctf.github.io/RBCD-Notes/">https://seriotonctf.github.io/RBCD-Notes/</a></p>
+  <p>Taking you to <a id="go" href="https://seriotonctf.github.io/RBCD-Notes/">/RBCD-Notes/</a></p>
 </main>
 <script>
   (function () {
+    // Keep ?query and #section from the old address. A timer, not an animation event,
+    // so it also works in a background tab.
     var link = document.getElementById('go');
-    var go = link.href;
-    link.textContent = decodeURI(link.pathname);
-    var cat = document.querySelector('.cat');
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function leave() { location.replace(go); }
-    if (reduced) { setTimeout(leave, 800); return; }
-    cat.addEventListener('animationend', function (e) {
-      if (e.animationName !== 'walk') return;
-      cat.classList.add('sit');
-      setTimeout(leave, 250);
-    });
+    link.href += location.search + location.hash;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) setTimeout(function () { document.querySelector('.run').classList.add('there'); }, 1700);
+    setTimeout(function () { location.replace(link.href); }, still ? 700 : 1850);
   })();
 </script>
 </body>
