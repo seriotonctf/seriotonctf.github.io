@@ -214,9 +214,9 @@
     
     
     
-    <category term="writeups" scheme="https://seriotonctf.github.io/categories/writeups/"/>
-    
     <category term="notes" scheme="https://seriotonctf.github.io/categories/notes/"/>
+    
+    <category term="writeups" scheme="https://seriotonctf.github.io/categories/writeups/"/>
     
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
