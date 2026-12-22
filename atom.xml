@@ -214,9 +214,9 @@
     
     
     
-    <category term="notes" scheme="https://seriotonctf.github.io/categories/notes/"/>
-    
     <category term="writeups" scheme="https://seriotonctf.github.io/categories/writeups/"/>
+    
+    <category term="notes" scheme="https://seriotonctf.github.io/categories/notes/"/>
     
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
@@ -576,9 +576,9 @@
     
     <category term="password spraying" scheme="https://seriotonctf.github.io/tags/password-spraying/"/>
     
-    <category term="veracrypt" scheme="https://seriotonctf.github.io/tags/veracrypt/"/>
-    
     <category term="spn-less rbcd" scheme="https://seriotonctf.github.io/tags/spn-less-rbcd/"/>
+    
+    <category term="veracrypt" scheme="https://seriotonctf.github.io/tags/veracrypt/"/>
     
   </entry>
   
