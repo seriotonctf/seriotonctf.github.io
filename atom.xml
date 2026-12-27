@@ -386,9 +386,9 @@
     
     <category term="dcsync" scheme="https://seriotonctf.github.io/tags/dcsync/"/>
     
-    <category term="delegation" scheme="https://seriotonctf.github.io/tags/delegation/"/>
-    
     <category term="vulnlab" scheme="https://seriotonctf.github.io/tags/vulnlab/"/>
+    
+    <category term="delegation" scheme="https://seriotonctf.github.io/tags/delegation/"/>
     
     <category term="constrained delegation" scheme="https://seriotonctf.github.io/tags/constrained-delegation/"/>
     
@@ -510,9 +510,9 @@
     
     <category term="windows" scheme="https://seriotonctf.github.io/tags/windows/"/>
     
-    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/tags/seimpersonateprivilege/"/>
-    
     <category term="backup operators" scheme="https://seriotonctf.github.io/tags/backup-operators/"/>
+    
+    <category term="seimpersonateprivilege" scheme="https://seriotonctf.github.io/tags/seimpersonateprivilege/"/>
     
     <category term="privilege escalation" scheme="https://seriotonctf.github.io/tags/privilege-escalation/"/>
     
@@ -576,9 +576,9 @@
     
     <category term="password spraying" scheme="https://seriotonctf.github.io/tags/password-spraying/"/>
     
-    <category term="spn-less rbcd" scheme="https://seriotonctf.github.io/tags/spn-less-rbcd/"/>
-    
     <category term="veracrypt" scheme="https://seriotonctf.github.io/tags/veracrypt/"/>
+    
+    <category term="spn-less rbcd" scheme="https://seriotonctf.github.io/tags/spn-less-rbcd/"/>
     
   </entry>
   
@@ -628,11 +628,11 @@
     
     <category term="shadow credentials" scheme="https://seriotonctf.github.io/tags/shadow-credentials/"/>
     
-    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
-    
     <category term="adcs" scheme="https://seriotonctf.github.io/tags/adcs/"/>
     
     <category term="esc1" scheme="https://seriotonctf.github.io/tags/esc1/"/>
+    
+    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
     
     <category term="certipy" scheme="https://seriotonctf.github.io/tags/certipy/"/>
     
