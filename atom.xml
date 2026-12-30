@@ -287,9 +287,9 @@
     
     <category term="netexec" scheme="https://seriotonctf.github.io/tags/netexec/"/>
     
-    <category term="password spraying" scheme="https://seriotonctf.github.io/tags/password-spraying/"/>
-    
     <category term="hackthebox" scheme="https://seriotonctf.github.io/tags/hackthebox/"/>
+    
+    <category term="password spraying" scheme="https://seriotonctf.github.io/tags/password-spraying/"/>
     
     <category term="backup operators" scheme="https://seriotonctf.github.io/tags/backup-operators/"/>
     
