@@ -39,8 +39,7 @@
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       var v = null;
-      try { v = localStorage.getItem('morpho-view'); } catch (e) {}
-      if (v === 'grid' || v === 'list') d.setAttribute('data-view', v);
+      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
       if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
@@ -48,6 +47,7 @@
     })();
   </script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
   
 <link rel="stylesheet" href="/css/morpho.css">
 
@@ -55,6 +55,7 @@
     :root { --accent: #2547d0; }
     [data-theme="dark"] { --accent: #7d95ff; }
     
+    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -65,7 +66,7 @@
 
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-page">
+<body class="is-page body-plex">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
   <div class="header-inner">
@@ -226,7 +227,7 @@
 
       <p>&copy; 2023–2026 serioton</p>
     </div>
-    
+    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
   </div>
 </footer>
 <button class="to-top" type="button" data-to-top aria-label="Back to top">

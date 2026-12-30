@@ -43,8 +43,7 @@
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
       var v = null;
-      try { v = localStorage.getItem('morpho-view'); } catch (e) {}
-      if (v === 'grid' || v === 'list') d.setAttribute('data-view', v);
+      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
       if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
@@ -52,6 +51,7 @@
     })();
   </script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
   
 <link rel="stylesheet" href="/css/morpho.css">
 
@@ -59,6 +59,7 @@
     :root { --accent: #2547d0; }
     [data-theme="dark"] { --accent: #7d95ff; }
     
+    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -69,7 +70,7 @@
 
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-post">
+<body class="is-post body-plex">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
   <div class="header-inner">
@@ -138,7 +139,7 @@
     
     
 <article class="post" style="--h: 244">
-  <header class="post-head has-cover">
+  <header class="post-head">
     <div class="post-wash" aria-hidden="true"></div>
     <div class="wrap post-head-inner">
       
@@ -147,7 +148,7 @@
         </nav>
       
       <h1 class="post-title">Abusing Unconstrained Delegation</h1>
-      <p class="post-lede">Unconstrained delegation from Linux with krbrelayx, from enumeration to DCSync</p>
+      
       
 <ul class="post-meta">
   <li><time datetime="2025-01-31T17:58:46.000Z">Jan 31, 2025</time></li>
@@ -156,8 +157,6 @@
   <li class="meta-words">84 words</li>
 </ul>
 
-      
-        <figure class="post-cover"><img src="/img/thumbnails/abusing-unconstrained-delegation-cat.svg" alt="" fetchpriority="high"></figure>
       
     </div>
   </header>
@@ -220,28 +219,20 @@
         
 
         
-          <section class="license">
-            <div class="license-row"><span>Author</span><strong>serioton</strong></div>
-            <div class="license-row"><span>Link</span>
-              <a class="license-link" href="https://seriotonctf.github.io/Abusing-Unconstrained-Delegation/">https://seriotonctf.github.io/Abusing-Unconstrained-Delegation/</a>
-              <button type="button" class="mini-btn" aria-label="Copy link" data-copy-text="https://seriotonctf.github.io/Abusing-Unconstrained-Delegation/" data-done="Copied"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span>Copy link</span></button>
-            </div>
-            <div class="license-row"><span>License</span><p>Shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a> unless noted otherwise.</p></div>
-          </section>
-        
 
         
           <nav class="adjacent" aria-label="More posts">
             
-              <a class="adjacent-link" href="/HTB-Solving-Cicada-Using-Only-NetExec/" rel="prev" style="--h: 251">
-                <span class="adjacent-dir"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg> Newer</span>
-                <span class="adjacent-title">HTB: Solving Cicada Using Only NetExec</span>
+            
+              <a class="adjacent-link" href="/BloodyAD-Cheatsheet/" rel="prev" style="--h: 258">
+                <span class="adjacent-dir"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg> Older</span>
+                <span class="adjacent-title">BloodyAD Cheatsheet</span>
               </a>
             
             
-              <a class="adjacent-link is-next" href="/BloodyAD-Cheatsheet/" rel="next" style="--h: 258">
-                <span class="adjacent-dir">Older <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-                <span class="adjacent-title">BloodyAD Cheatsheet</span>
+              <a class="adjacent-link is-next" href="/HTB-Solving-Cicada-Using-Only-NetExec/" rel="next" style="--h: 251">
+                <span class="adjacent-dir">Newer <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+                <span class="adjacent-title">HTB: Solving Cicada Using Only NetExec</span>
               </a>
             
           </nav>
@@ -341,7 +332,7 @@
 
       <p>&copy; 2023–2026 serioton</p>
     </div>
-    
+    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
   </div>
 </footer>
 <button class="to-top" type="button" data-to-top aria-label="Back to top">
