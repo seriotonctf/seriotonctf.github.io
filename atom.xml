@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>serioton</title>
   
-  <subtitle>Active Directory cheat sheets and writeups</subtitle>
+  <subtitle>Active Directory, red teaming and CTF writeups</subtitle>
   <link href="https://seriotonctf.github.io/atom.xml" rel="self"/>
   
   <link href="https://seriotonctf.github.io/"/>
@@ -87,9 +87,9 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
-    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
-    
     <category term="shadow credentials" scheme="https://seriotonctf.github.io/tags/shadow-credentials/"/>
+    
+    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
     
     <category term="kenolab" scheme="https://seriotonctf.github.io/tags/kenolab/"/>
     
@@ -122,17 +122,17 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
-    <category term="dpapi" scheme="https://seriotonctf.github.io/tags/dpapi/"/>
-    
     <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
     
-    <category term="kerberoasting" scheme="https://seriotonctf.github.io/tags/kerberoasting/"/>
+    <category term="dpapi" scheme="https://seriotonctf.github.io/tags/dpapi/"/>
     
     <category term="kenolab" scheme="https://seriotonctf.github.io/tags/kenolab/"/>
     
     <category term="sql injection" scheme="https://seriotonctf.github.io/tags/sql-injection/"/>
     
     <category term="as-rep roasting" scheme="https://seriotonctf.github.io/tags/as-rep-roasting/"/>
+    
+    <category term="kerberoasting" scheme="https://seriotonctf.github.io/tags/kerberoasting/"/>
     
   </entry>
   
@@ -153,19 +153,19 @@
     <category term="writeups" scheme="https://seriotonctf.github.io/categories/writeups/"/>
     
     
-    <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
-    
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
+    
+    <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
+    
+    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
+    
+    <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
     
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
     
     <category term="coercion" scheme="https://seriotonctf.github.io/tags/coercion/"/>
     
-    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
-    
     <category term="dpapi" scheme="https://seriotonctf.github.io/tags/dpapi/"/>
-    
-    <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
     
   </entry>
   
@@ -186,9 +186,9 @@
     <category term="writeups" scheme="https://seriotonctf.github.io/categories/writeups/"/>
     
     
-    <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
-    
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
+    
+    <category term="hack.lu ctf" scheme="https://seriotonctf.github.io/tags/hack-lu-ctf/"/>
     
     <category term="adcs" scheme="https://seriotonctf.github.io/tags/adcs/"/>
     
@@ -343,11 +343,11 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
-    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
-    
     <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
     
     <category term="shadow credentials" scheme="https://seriotonctf.github.io/tags/shadow-credentials/"/>
+    
+    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
     
     <category term="bloodyad" scheme="https://seriotonctf.github.io/tags/bloodyad/"/>
     
@@ -417,13 +417,13 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
-    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
-    
     <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
     
     <category term="shadow credentials" scheme="https://seriotonctf.github.io/tags/shadow-credentials/"/>
     
     <category term="targeted kerberoasting" scheme="https://seriotonctf.github.io/tags/targeted-kerberoasting/"/>
+    
+    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
     
     <category term="dcsync" scheme="https://seriotonctf.github.io/tags/dcsync/"/>
     
@@ -477,11 +477,11 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
-    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
+    <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
     
     <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
     
-    <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
+    <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
     
     <category term="vulnlab" scheme="https://seriotonctf.github.io/tags/vulnlab/"/>
     
@@ -568,9 +568,9 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
-    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
-    
     <category term="acl abuse" scheme="https://seriotonctf.github.io/tags/acl-abuse/"/>
+    
+    <category term="rbcd" scheme="https://seriotonctf.github.io/tags/rbcd/"/>
     
     <category term="vulnlab" scheme="https://seriotonctf.github.io/tags/vulnlab/"/>
     
@@ -626,13 +626,13 @@
     
     <category term="active directory" scheme="https://seriotonctf.github.io/tags/active-directory/"/>
     
+    <category term="shadow credentials" scheme="https://seriotonctf.github.io/tags/shadow-credentials/"/>
+    
     <category term="adcs" scheme="https://seriotonctf.github.io/tags/adcs/"/>
     
     <category term="esc1" scheme="https://seriotonctf.github.io/tags/esc1/"/>
     
     <category term="ntlm relay" scheme="https://seriotonctf.github.io/tags/ntlm-relay/"/>
-    
-    <category term="shadow credentials" scheme="https://seriotonctf.github.io/tags/shadow-credentials/"/>
     
     <category term="certipy" scheme="https://seriotonctf.github.io/tags/certipy/"/>
     
