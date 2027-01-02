@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-appearance="auto" data-view="list">
+<html lang="en" data-appearance="auto">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>certipy · serioton</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#fafafa">
   <link rel="canonical" href="https://seriotonctf.github.io/tags/certipy/">
   <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
   
@@ -33,27 +33,22 @@
     (function () {
       var d = document.documentElement, s = null;
       d.classList.add('js');
-      try { s = localStorage.getItem('morpho-appearance'); } catch (e) {}
+      try { s = localStorage.getItem('sumi-appearance') || localStorage.getItem('morpho-appearance'); } catch (e) {}
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-      var v = null;
-      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
-      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
-      
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#151617';
     })();
   </script>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2">
   
-<link rel="stylesheet" href="/css/morpho.css">
+<link rel="stylesheet" href="/css/sumi.css">
 
   <style>
-    :root { --accent: #2547d0; }
-    [data-theme="dark"] { --accent: #7d95ff; }
     
-    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -62,45 +57,25 @@
 
 
 
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-page body-plex">
+<body class="is-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
-  <div class="header-inner">
+  <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="serioton">
       
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-h" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-h)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
       <span class="brand-name">serioton</span>
     </a>
     <nav class="site-nav" aria-label="Primary" data-nav>
       <ul>
         
-          <li><a href="/">Home</a></li>
+          <li><a href="/">Posts</a></li>
         
           <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
         
-          <li><a href="/archives/">Archives</a></li>
-        
           <li><a href="/tags/" aria-current="page">Tags</a></li>
-        
-          <li><a href="/categories/">Categories</a></li>
         
           <li><a href="/about/">About</a></li>
         
@@ -108,10 +83,8 @@
     </nav>
     <div class="header-actions">
       
-      <button class="search-trigger" type="button" data-search-open>
+      <button class="icon-btn" type="button" data-search-open aria-keyshortcuts="/" aria-label="Search" title="Search ( / )">
         <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-        <span class="search-trigger-label">Search</span>
-        <kbd class="search-trigger-kbd" data-mod-key aria-hidden="true">Ctrl K</kbd>
       </button>
       
       <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
@@ -126,308 +99,48 @@
       </button>
     </div>
   </div>
-  <div class="read-progress" data-progress aria-hidden="true"></div>
 </header>
 
   <main id="main" class="main" tabindex="-1">
     
-    
-<header class="page-head" data-sheen-field>
-  <div class="wrap">
-    <p class="page-eyebrow">Tags</p>
-    <h1 class="page-title">#certipy</h1>
-    <p class="page-lede">1 post</p>
-  </div>
+<div class="wrap column">
+  <header class="page-head">
+  <h1>certipy</h1>
+  <p>1 post</p>
 </header>
 
-<div class="wrap grid">
-  <div class="col-main">
-    <div class="timeline">
-      
-        <section class="year">
-          <h2 class="year-label"><span>2024</span><small>1 post</small></h2>
-          <ol class="year-list">
-            
-              <li style="--h: 298">
-                <time datetime="2024-06-26T15:42:13.000Z">Jun 26</time>
-                <a href="/ADCS-Attacks-with-Certipy/">ADCS Attacks with Certipy</a>
-                <span class="year-tags"><span>#active directory</span><span>#shadow credentials</span></span>
-              </li>
-            
-          </ol>
-        </section>
-      
+  
+  
+<ul class="rows">
+  
+  <li class="row">
+    <div class="row-text">
+      <h2><a href="/ADCS-Attacks-with-Certipy/">ADCS Attacks with Certipy</a></h2>
+      <p>Abusing ADCS with Certipy, from ESC1 to ESC17</p>
+      <ul class="row-meta">
+        <li>Updated <time datetime="2026-11-29T17:55:39.000Z">Nov 29, 2026</time></li>
+        <li>6 min read</li>
+        <li class="row-tag"><a href="/tags/active-directory/">#active directory</a></li><li class="row-tag"><a href="/tags/shadow-credentials/">#shadow credentials</a></li><li class="row-tag"><a href="/tags/adcs/">#adcs</a></li>
+      </ul>
     </div>
-    
-
-  </div>
-  <aside class="col-side" aria-label="Sidebar">
-  <div class="side-stack">
-    
-      
-<section class="widget widget-author" data-sheen-field>
-  <div class="author-band" aria-hidden="true"></div>
-  <img class="author-avatar" src="/img/cat.webp" alt="" width="72" height="72">
-  <h2 class="author-name">serioton</h2>
-  <p class="author-bio">Red teaming, Active Directory and CTF writeups</p>
-  <ul class="author-stats">
-    <li><a href="/archives/"><strong>28</strong><span>Posts</span></a></li>
-    <li><a href="/tags/"><strong>84</strong><span>Tags</span></a></li>
-    <li><a href="/categories/"><strong>3</strong><span>Categories</span></a></li>
-  </ul>
+    <img class="row-cover" src="/img/thumbnails/adcs-attacks-with-certipy-flat.svg" alt="" width="144" height="81" decoding="async">
+  </li>
   
-    <ul class="social">
-      
-        <li><a href="https://github.com/seriotonctf" aria-label="github" title="github" rel="me noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-      
-        <li><a href="https://x.com/seriotonctf" aria-label="twitter" title="twitter" rel="me noopener" target="_blank"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
-      
-        <li><a href="/atom.xml" aria-label="rss" title="rss"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg></a></li>
-      
-    </ul>
+</ul>
+
   
-</section>
-
-    
-      
-
-    
-      
-<section class="widget">
-  <h2 class="widget-title">Recent posts</h2>
-  <ul class="recent">
-    
-      <li>
-        <a href="/SugarCrash-Kenolab/" style="--h: 204">
-          <span class="recent-thumb">
-
-
-  <img class="cover-img" src="/img/thumbnails/sugarcrash-kenolab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-          <span class="recent-text">
-            <span class="recent-title">SugarCrash - Kenolab</span>
-            <time datetime="2026-12-19T21:01:24.000Z">Dec 19, 2026</time>
-          </span>
-        </a>
-      </li>
-    
-      <li>
-        <a href="/HackTheBox-AD-Machines/" style="--h: 324">
-          <span class="recent-thumb">
-
-
-  <img class="cover-img" src="/img/thumbnails/hackthebox-ad-machines-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-          <span class="recent-text">
-            <span class="recent-title">HackTheBox AD Machines</span>
-            <time datetime="2026-12-14T13:51:24.000Z">Dec 14, 2026</time>
-          </span>
-        </a>
-      </li>
-    
-      <li>
-        <a href="/TicketTak-Kenolab/" style="--h: 213">
-          <span class="recent-thumb">
-
-
-  <img class="cover-img" src="/img/thumbnails/tickettak-kenolab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-          <span class="recent-text">
-            <span class="recent-title">TicketTak - Kenolab</span>
-            <time datetime="2026-11-18T22:46:47.000Z">Nov 18, 2026</time>
-          </span>
-        </a>
-      </li>
-    
-      <li>
-        <a href="/GameMaster-Kenolab/" style="--h: 189">
-          <span class="recent-thumb">
-
-
-  <img class="cover-img" src="/img/thumbnails/gamemaster-kenolab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-          <span class="recent-text">
-            <span class="recent-title">GameMaster - Kenolab</span>
-            <time datetime="2026-11-18T22:46:44.000Z">Nov 18, 2026</time>
-          </span>
-        </a>
-      </li>
-    
-      <li>
-        <a href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/" style="--h: 295">
-          <span class="recent-thumb">
-
-
-  <img class="cover-img" src="/img/thumbnails/aktivkatalog-2-hack-lu-ctf-2025-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-          <span class="recent-text">
-            <span class="recent-title">AKTIVKATALOG 2 - Hack.lu CTF 2025</span>
-            <time datetime="2025-10-20T16:30:27.000Z">Oct 20, 2025</time>
-          </span>
-        </a>
-      </li>
-    
-  </ul>
-</section>
-
-
-    
-      
-<section class="widget">
-  <h2 class="widget-title">Categories</h2>
-  <ul class="count-list">
-    
-      <li><a href="/categories/writeups/"><span>writeups</span><span class="count">19</span></a></li>
-    
-      <li><a href="/categories/cheatsheet/"><span>cheatsheet</span><span class="count">6</span></a></li>
-    
-      <li><a href="/categories/notes/"><span>notes</span><span class="count">4</span></a></li>
-    
-  </ul>
-</section>
-
-
-    
-      
-<section class="widget">
-  <h2 class="widget-title">Tags</h2>
-  <ul class="chips">
-    
-      <li><a href="/tags/acl-abuse/">#acl abuse<sup>9</sup></a></li>
-    
-      <li><a href="/tags/active-directory/">#active directory<sup>20</sup></a></li>
-    
-      <li><a href="/tags/adcs/">#adcs<sup>5</sup></a></li>
-    
-      <li><a href="/tags/backup-operators/">#backup operators<sup>2</sup></a></li>
-    
-      <li><a href="/tags/coercion/">#coercion<sup>3</sup></a></li>
-    
-      <li><a href="/tags/constrained-delegation/">#constrained delegation<sup>2</sup></a></li>
-    
-      <li><a href="/tags/dcsync/">#dcsync<sup>3</sup></a></li>
-    
-      <li><a href="/tags/delegation/">#delegation<sup>3</sup></a></li>
-    
-      <li><a href="/tags/dpapi/">#dpapi<sup>2</sup></a></li>
-    
-      <li><a href="/tags/esc1/">#esc1<sup>3</sup></a></li>
-    
-      <li><a href="/tags/gmsa/">#gmsa<sup>2</sup></a></li>
-    
-      <li><a href="/tags/hack-lu-ctf/">#hack.lu ctf<sup>2</sup></a></li>
-    
-      <li><a href="/tags/hackthebox/">#hackthebox<sup>2</sup></a></li>
-    
-      <li><a href="/tags/kenolab/">#kenolab<sup>3</sup></a></li>
-    
-      <li><a href="/tags/kerberoasting/">#kerberoasting<sup>2</sup></a></li>
-    
-      <li><a href="/tags/krbrelayx/">#krbrelayx<sup>1</sup></a></li>
-    
-      <li><a href="/tags/linux/">#linux<sup>2</sup></a></li>
-    
-      <li><a href="/tags/mssql/">#mssql<sup>3</sup></a></li>
-    
-      <li><a href="/tags/netexec/">#netexec<sup>3</sup></a></li>
-    
-      <li><a href="/tags/ntlm-relay/">#ntlm relay<sup>6</sup></a></li>
-    
-      <li><a href="/tags/password-spraying/">#password spraying<sup>4</sup></a></li>
-    
-      <li><a href="/tags/pre-windows-2000-computers/">#pre-windows 2000 computers<sup>2</sup></a></li>
-    
-      <li><a href="/tags/rbcd/">#rbcd<sup>6</sup></a></li>
-    
-      <li><a href="/tags/seimpersonateprivilege/">#seimpersonateprivilege<sup>3</sup></a></li>
-    
-      <li><a href="/tags/shadow-credentials/">#shadow credentials<sup>4</sup></a></li>
-    
-      <li><a href="/tags/spn-less-rbcd/">#spn-less rbcd<sup>2</sup></a></li>
-    
-      <li><a href="/tags/targeted-kerberoasting/">#targeted kerberoasting<sup>1</sup></a></li>
-    
-      <li><a href="/tags/unconstrained-delegation/">#unconstrained delegation<sup>1</sup></a></li>
-    
-      <li><a href="/tags/vulnlab/">#vulnlab<sup>14</sup></a></li>
-    
-      <li><a href="/tags/windows/">#windows<sup>5</sup></a></li>
-    
-  </ul>
-</section>
-
-
-    
-      
-
-<section class="widget">
-  <h2 class="widget-title">Archives</h2>
-  <ul class="count-list">
-    
-      <li><a href="/archives/2026/12/"><span>December 2026</span><span class="count">2</span></a></li>
-    
-      <li><a href="/archives/2026/11/"><span>November 2026</span><span class="count">2</span></a></li>
-    
-      <li><a href="/archives/2025/10/"><span>October 2025</span><span class="count">2</span></a></li>
-    
-      <li><a href="/archives/2025/06/"><span>June 2025</span><span class="count">1</span></a></li>
-    
-      <li><a href="/archives/2025/04/"><span>April 2025</span><span class="count">1</span></a></li>
-    
-      <li><a href="/archives/2025/02/"><span>February 2025</span><span class="count">1</span></a></li>
-    
-      <li><a href="/archives/2025/01/"><span>January 2025</span><span class="count">1</span></a></li>
-    
-      <li><a href="/archives/2024/12/"><span>December 2024</span><span class="count">1</span></a></li>
-    
-  </ul>
-  <a class="widget-more" href="/archives/">All archives <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-</section>
-
-
-    
-  </div>
-</aside>
 
 </div>
 
   </main>
   
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-f)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
-      <p>&copy; 2023–2027 serioton</p>
-    </div>
-    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
+  <div class="wrap">
+    <p>&copy; 2023–2027 serioton</p>
+    
   </div>
 </footer>
-<button class="to-top" type="button" data-to-top aria-label="Back to top">
-  <svg class="to-top-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="to-top-fill" cx="20" cy="20" r="18" data-top-ring/></svg>
-  <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
-</button>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 
   <div class="search" data-search hidden
      data-index="/search.json"
@@ -453,7 +166,7 @@
 </div>
 
   
-<script src="/js/morpho.js" defer></script>
+<script src="/js/sumi.js" defer></script>
 
 
 

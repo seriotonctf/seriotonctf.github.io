@@ -1,4 +1,4 @@
-/* Morpho for Hexo. No dependencies. */
+/* Sumi for Hexo. No dependencies. */
 (function () {
   'use strict';
 
@@ -7,10 +7,8 @@
   var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
   var ICON = {
-    copy: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
     check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
   };
 
@@ -20,40 +18,12 @@
 
   var dark = matchMedia('(prefers-color-scheme: dark)');
 
-  /* The hero can have a picture per theme. The one on screen stays until the other is ready. */
-  function loadScene(isDark) {
-    var pic = $('[data-scene="' + (isDark ? 'dark' : 'light') + '"]');
-    if (!pic) return null;
-    var img = $('img', pic), source = $('source', pic);
-    if (!img.getAttribute('src')) {
-      if (source) source.srcset = source.getAttribute('data-srcset');
-      img.src = img.getAttribute('data-src');
-    }
-    return pic;
-  }
-
-  function showScene(isDark) {
-    var night = $('[data-scene="dark"]');
-    if (!night || night.classList.contains('is-on') === isDark) return;
-    var pic = loadScene(isDark);
-    var swap = function () {
-      // The theme may have changed again while the picture was loading.
-      if ((root.getAttribute('data-theme') === 'dark') !== isDark) return;
-      $$('[data-scene]').forEach(function (p) { p.classList.toggle('is-on', p === pic); });
-    };
-    var img = $('img', pic);
-    if (img.decode) img.decode().then(swap, swap);
-    else if (img.complete) swap();
-    else img.onload = img.onerror = swap;
-  }
-
   function applyAppearance(mode) {
     var isDark = mode === 'dark' || (mode === 'auto' && dark.matches);
     root.setAttribute('data-appearance', mode);
     root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    showScene(isDark);
     var bar = $('meta[name="theme-color"]');
-    if (bar) bar.content = isDark ? '#0a0e18' : '#f4f6fa';
+    if (bar) bar.content = isDark ? '#151617' : '#fafafa';
     var btn = $('[data-appearance-toggle]');
     if (btn) {
       var label = btn.getAttribute(isDark ? 'data-label-light' : 'data-label-dark');
@@ -75,14 +45,10 @@
       // before the first change is drawn.
       var toDark = !(mode === 'dark' || (mode === 'auto' && dark.matches));
       var next = mode = toDark === dark.matches ? 'auto' : (toDark ? 'dark' : 'light');
-      try { localStorage.setItem('morpho-appearance', next); } catch (e) {}
+      try { localStorage.setItem('sumi-appearance', next); } catch (e) {}
       var swap = function () { applyAppearance(next); };
       if (doc.startViewTransition && !reduceMotion.matches) doc.startViewTransition(swap);
       else swap();
-    });
-    // Reaching for the button is enough of a hint to fetch the other picture.
-    if (btn) ['pointerenter', 'touchstart', 'focus'].forEach(function (type) {
-      btn.addEventListener(type, function () { loadScene(root.getAttribute('data-theme') !== 'dark'); }, { passive: true, once: true });
     });
     dark.addEventListener('change', function () {
       if (mode === 'auto') applyAppearance('auto');
@@ -90,54 +56,23 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Sheen: the pointer moves the gradient in the hero title           */
-  /* Written on the hero only, so nothing else restyles. Desktop only.   */
-  /* ---------------------------------------------------------------- */
-
-  function initSheen() {
-    var field = $('[data-sheen-field]');
-    if (!field || reduceMotion.matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var tx = 0.5, ty = 0.3, x = tx, y = ty, raf = 0, visible = true;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(field);
-    }
-    function tick() {
-      x += (tx - x) * 0.12;
-      y += (ty - y) * 0.12;
-      field.style.setProperty('--sx', x.toFixed(3));
-      field.style.setProperty('--sy', y.toFixed(3));
-      raf = Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002 ? requestAnimationFrame(tick) : 0;
-    }
-    addEventListener('pointermove', function (e) {
-      if (!visible) return;
-      tx = e.clientX / innerWidth;
-      ty = e.clientY / innerHeight;
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* Scrolling: header, progress, back to top, table of contents         */
+  /* Scrolling: header, back to top, table of contents                  */
   /* One passive listener and one frame callback. Positions are measured */
   /* once and again only when the page size changes, never per frame.    */
   /* ---------------------------------------------------------------- */
 
   function initScroll() {
     var header = $('[data-header]');
-    var bar = $('[data-progress]');
     var toTop = $('[data-to-top]');
-    var ring = $('[data-top-ring]');
     var prose = $('.is-post [data-prose]');
     var search = $('[data-search]');
     var toc = $('[data-toc]');
-    var tocBar = toc && $('[data-toc-bar]', toc);
     var tocScroll = toc && $('[data-toc-scroll]', toc);
-    var tocInner = toc && $('[data-toc-inner]', toc);
     var tocBtn = $('[data-toc-open]');
     var tocItems = [];
-    var proseTop = 0, proseEnd = 1, docEnd = 1;
+    var proseTop = 0;
     var lastY = -1, anchorY = 0, ticking = false;
-    var state = { scrolled: null, hidden: null, top: null, active: null, progress: -1, tocBtn: null };
+    var state = { scrolled: null, hidden: null, top: null, active: null, tocBtn: null };
 
     if (toc) {
       tocItems = $$('.toc-link', toc).map(function (a) {
@@ -148,12 +83,7 @@
 
     function measure() {
       var sy = scrollY;
-      docEnd = Math.max(1, root.scrollHeight - innerHeight);
-      if (prose) {
-        var r = prose.getBoundingClientRect();
-        proseTop = r.top + sy;
-        proseEnd = Math.max(1, r.height - innerHeight * 0.6);
-      }
+      if (prose) proseTop = prose.getBoundingClientRect().top + sy;
       for (var i = 0; i < tocItems.length; i++) tocItems[i].y = tocItems[i].target.getBoundingClientRect().top + sy;
       lastY = -1;
       if (toc) followToc();
@@ -177,13 +107,6 @@
         if (hidden !== state.hidden) { header.classList.toggle('is-hidden', hidden); state.hidden = hidden; }
       }
 
-      var p = prose ? Math.min(1, Math.max(0, (y - proseTop) / proseEnd)) : Math.min(1, y / docEnd);
-      p = Math.round(p * 500) / 500;
-      if (p !== state.progress) {
-        state.progress = p;
-        if (bar) bar.style.transform = 'scaleX(' + p + ')';
-        if (ring) ring.style.strokeDashoffset = (113.1 * (1 - p)).toFixed(1);
-      }
       var showTop = y > 600;
       if (toTop && showTop !== state.top) { toTop.classList.toggle('is-visible', showTop); state.top = showTop; }
 
@@ -205,12 +128,10 @@
       }
     }
 
-    // The rail is as tall as the list and scrolls with it, so it always ends at the
-    // active entry, which is kept in view inside a long table of contents.
+    // The active entry is kept in view inside a long table of contents.
     function followToc() {
       if (state.active === null) return;
       var l = tocItems[state.active].link;
-      if (tocBar) tocBar.style.transform = 'scaleY(' + ((l.offsetTop + l.offsetHeight) / Math.max(1, tocInner.offsetHeight)).toFixed(4) + ')';
       var off = l.offsetTop - tocScroll.scrollTop;
       if (off < 40 || off > tocScroll.clientHeight - 60) tocScroll.scrollTop = l.offsetTop - tocScroll.clientHeight / 2;
     }
@@ -336,7 +257,7 @@
     var lines;
     if (fig.classList.contains('is-terminal')) {
       // Commands only, without their prompts.
-      lines = $$('.line.is-cmd', fig).map(function (l) {
+      lines = $$('.is-cmd', fig).map(function (l) {
         var c = l.cloneNode(true);
         $$('.m-prompt', c).forEach(function (p) { p.remove(); });
         return c.textContent;
@@ -394,7 +315,7 @@
 
     doc.addEventListener('click', function (e) {
       var t = e.target;
-      var btn = t.closest && t.closest('[data-copy-code], [data-expand-code], [data-copy-text]');
+      var btn = t.closest && t.closest('[data-copy-code], [data-expand-code]');
       if (btn) {
         if (btn.hasAttribute('data-copy-code')) {
           copyText(codeText(btn.closest('figure'))).then(function () { flash(btn, copied); });
@@ -404,8 +325,6 @@
           btn.textContent = folded ? btn.getAttribute('data-label') : collapse;
           btn.setAttribute('aria-expanded', String(!folded));
           if (folded) fig.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-        } else {
-          copyText(btn.getAttribute('data-copy-text')).then(function () { flash(btn, btn.getAttribute('data-done') || copied); });
         }
         return;
       }
@@ -481,33 +400,6 @@
   }
 
   /* ---------------------------------------------------------------- */
-  /* Grid or list view for the post list, remembered between visits     */
-  /* ---------------------------------------------------------------- */
-
-  function initLayoutToggle() {
-    var group = $('[data-view-toggle]');
-    if (!group) return;
-    var buttons = $$('[data-view]', group);
-    var view = root.getAttribute('data-view');
-    function sync() {
-      var v = root.getAttribute('data-view');
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });
-    }
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-view');
-        if (v === view) return;
-        view = v;
-        try { localStorage.setItem('morpho-view', v); } catch (e) {}
-        var swap = function () { root.setAttribute('data-view', v); sync(); };
-        if (doc.startViewTransition && !reduceMotion.matches) doc.startViewTransition(swap);
-        else swap();
-      });
-    });
-    sync();
-  }
-
-  /* ---------------------------------------------------------------- */
   /* Search                                                            */
   /* ---------------------------------------------------------------- */
 
@@ -521,8 +413,6 @@
     var selected = -1;
     var lastFocus = null;
     var msg = function (key) { return box.getAttribute('data-' + key) || ''; };
-
-    $$('[data-mod-key]').forEach(function (k) { k.textContent = isMac ? '⌘ K' : 'Ctrl K'; });
 
     function load() {
       if (index) return Promise.resolve(index);
@@ -625,7 +515,7 @@
       };
       results.innerHTML = hits.map(function (h) {
         var it = h.item;
-        var meta = [it.date].concat(it.tags.slice(0, 3).map(function (t) { return '#' + t; })).filter(Boolean);
+        var meta = [it.date].concat(it.tags.slice(0, 3).map(function (t) { return t; })).filter(Boolean);
         // The post itself, then up to three sections that match best.
         var subs = h.parts.filter(function (p) { return p.part.id; }).slice(0, 3);
         var intro = subs.length ? '' : snippet(h.parts[0] ? h.parts[0].part : it.parts[0], terms, 60);
@@ -748,10 +638,8 @@
     initClicks();
     initScrollers();
     initTabs();
-    initLayoutToggle();
     initSearch();
     initComments();
-    initSheen();
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

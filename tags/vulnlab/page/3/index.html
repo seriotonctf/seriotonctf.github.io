@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-appearance="auto">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>vulnlab · serioton</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="canonical" href="https://seriotonctf.github.io/tags/vulnlab/page/3/">
+  <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
+  
+  <link rel="icon" href="/img/cat-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="serioton" href="/atom.xml">
+  
+  <meta name="description" content="Posts tagged vulnlab on serioton.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="vulnlab">
+<meta property="og:url" content="https://seriotonctf.github.io/tags/vulnlab/page/3/">
+<meta property="og:site_name" content="serioton">
+<meta property="og:description" content="Posts tagged vulnlab on serioton.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://seriotonctf.github.io/img/cat.webp">
+<meta property="article:author" content="serioton">
+<meta property="article:tag" content="ctf,writeups,vulnlab,hackthebox,htb,thm,cheatsheet">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://seriotonctf.github.io/img/cat.webp">
+  
+
+
+
+  <script>
+    (function () {
+      var d = document.documentElement, s = null;
+      d.classList.add('js');
+      try { s = localStorage.getItem('sumi-appearance') || localStorage.getItem('morpho-appearance'); } catch (e) {}
+      var a = s || d.getAttribute('data-appearance');
+      var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      d.setAttribute('data-appearance', a);
+      d.setAttribute('data-theme', dark ? 'dark' : 'light');
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#151617';
+    })();
+  </script>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2">
+  
+<link rel="stylesheet" href="/css/sumi.css">
+
+  <style>
+    
+    
+    @view-transition { navigation: auto; }
+  </style>
+  <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
+  
+
+
+
+
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
+<meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
+
+<body class="is-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="serioton">
+      
+      <span class="brand-name">serioton</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary" data-nav>
+      <ul>
+        
+          <li><a href="/">Posts</a></li>
+        
+          <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
+        
+          <li><a href="/tags/" aria-current="page">Tags</a></li>
+        
+          <li><a href="/about/">About</a></li>
+        
+      </ul>
+    </nav>
+    <div class="header-actions">
+      
+      <button class="icon-btn" type="button" data-search-open aria-keyshortcuts="/" aria-label="Search" title="Search ( / )">
+        <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+      </button>
+      
+      <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
+              data-label-light="Switch to light" data-label-dark="Switch to dark"
+              aria-label="Color scheme">
+        <span class="ap ap-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></span>
+        <span class="ap ap-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"
+              data-label-open="Open menu" data-label-close="Close menu">
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main id="main" class="main" tabindex="-1">
+    
+<div class="wrap column">
+  <header class="page-head">
+  <h1>vulnlab</h1>
+  <p>14 posts</p>
+</header>
+
+  
+  
+<ul class="rows">
+  
+  <li class="row">
+    <div class="row-text">
+      <h2><a href="/Job-Vulnlab/">Job - Vulnlab</a></h2>
+      <p>LibreOffice macro for RCE, SeImpersonatePrivilege for SYSTEM</p>
+      <ul class="row-meta">
+        <li><time datetime="2023-10-25T12:19:27.000Z">Oct 25, 2023</time></li>
+        <li>2 min read</li>
+        <li class="row-tag"><a href="/tags/vulnlab/">#vulnlab</a></li><li class="row-tag"><a href="/tags/windows/">#windows</a></li><li class="row-tag"><a href="/tags/libreoffice-macro/">#libreoffice macro</a></li>
+      </ul>
+    </div>
+    <img class="row-cover" src="/img/thumbnails/job-vulnlab-flat.svg" alt="" width="144" height="81" decoding="async">
+  </li>
+  
+  <li class="row">
+    <div class="row-text">
+      <h2><a href="/Media-Vulnlab/">Media - Vulnlab</a></h2>
+      <p>NTLM theft with a Windows Media Player file, symlink abuse for privesc</p>
+      <ul class="row-meta">
+        <li><time datetime="2023-10-19T18:08:57.000Z">Oct 19, 2023</time></li>
+        <li>3 min read</li>
+        <li class="row-tag"><a href="/tags/vulnlab/">#vulnlab</a></li><li class="row-tag"><a href="/tags/windows/">#windows</a></li><li class="row-tag"><a href="/tags/seimpersonateprivilege/">#seimpersonateprivilege</a></li>
+      </ul>
+    </div>
+    <img class="row-cover" src="/img/thumbnails/media-vulnlab-flat.svg" alt="" width="144" height="81" decoding="async">
+  </li>
+  
+</ul>
+
+  
+<nav class="pager" aria-label="Pagination">
+  <a class="pager-prev" href="/tags/vulnlab/page/2/" rel="prev" aria-label="Previous"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg><span>Previous</span></a>
+  <ol>
+    <li><a href="/tags/vulnlab/">1</a></li><li><a href="/tags/vulnlab/page/2/">2</a></li><li><a href="/tags/vulnlab/page/3/" aria-current="page">3</a></li>
+  </ol>
+  
+</nav>
+
+
+</div>
+
+  </main>
+  
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2023–2027 serioton</p>
+    
+  </div>
+</footer>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
+
+  <div class="search" data-search hidden
+     data-index="/search.json"
+     data-empty="Type to search. Try a title, a tag, or a phrase from a post." data-none="No posts match “{q}”. Check the spelling or try a shorter phrase."
+     data-loading="Loading the index…" data-error="The search index could not be loaded.">
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-field">
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+      <input type="search" role="combobox" aria-expanded="true" aria-label="Search" placeholder="Search posts, tags and pages" autocomplete="off" spellcheck="false"
+             aria-controls="search-results" aria-autocomplete="list" data-search-input>
+      <button type="button" class="search-esc" data-search-close>Esc</button>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" data-search-results>
+      <p class="search-hint">Type to search. Try a title, a tag, or a phrase from a post.</p>
+    </div>
+    <div class="search-foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+      <span><kbd>↵</kbd> to open</span>
+      <span><kbd>Esc</kbd> to close</span>
+    </div>
+  </div>
+</div>
+
+  
+<script src="/js/sumi.js" defer></script>
+
+
+
+</body>
+</html>

